@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>管理端-销司客户字典</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:16px;color:#222b38;background:#f5f7fa;font:14px/1.5 "Microsoft YaHei",sans-serif}
+    main{background:#fff;border:1px solid #e5e9ef;border-radius:5px;overflow:auto}
+    .page-heading{padding:13px 16px;border-bottom:1px solid #e8ebf1}
+    h1,h2,p{margin:0}
+    h1{font-size:16px}
+    table{width:100%;min-width:560px;border-collapse:collapse;text-align:left}
+    th,td{padding:12px 16px;border-bottom:1px solid #edf0f3;white-space:nowrap}
+    th{background:#f6f7f9;font-weight:600}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible{outline:2px solid #1677ff;outline-offset:2px}
+    .edit-button{border:0;background:none;color:#0958d9;padding:2px 0}
+    .edit-button:hover{text-decoration:underline}
+    #notice{margin:10px 16px;color:#16724b}
+    dialog{width:min(650px,calc(100% - 32px));max-height:calc(100% - 24px);padding:0;border:0;border-radius:4px;color:inherit;box-shadow:0 10px 28px #10182845}
+    dialog::backdrop{background:#17191acc}
+    form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+    .dialog-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f3f4fc;border-bottom:1px solid #ebedf3;padding:10px 16px}
+    h2{font-size:16px;font-weight:500}
+    .close{border:0;background:none;color:#606873;padding:0 4px;font-size:23px;line-height:1}
+    .fields{min-height:65px;overflow:auto;margin:12px 20px 0;padding:0 8px 1px 0;scrollbar-width:thin;scrollbar-color:#c4c6cb #f6f7f8}
+    .row,.mode-setting{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:10px;align-items:center}
+    .row{margin-bottom:16px}
+    .row label,.mode-setting label{text-align:right}
+    .row input,.select-look{width:100%;min-width:0;height:32px;padding:5px 10px;border:1px solid #d9d9d9;border-radius:3px;background:#fff;color:#30333a;font:inherit}
+    .select-look{display:flex;justify-content:space-between;align-items:center}
+    .select-look span{color:#87909e;font-size:12px}
+    .mode-setting{flex:none;margin:0 20px;padding:12px 8px 9px 0;align-items:start}
+    .toggle{position:relative;display:inline-flex;align-items:center}
+    .toggle input{position:absolute;opacity:0;width:46px;height:24px;margin:0;cursor:pointer}
+    .track{pointer-events:none;display:inline-flex;align-items:center;width:46px;height:24px;padding:0 6px;border-radius:14px;background:#737d8c;color:#fff;font-size:12px;justify-content:flex-end}
+    .track::before{content:"关"}
+    .track::after{content:"";position:absolute;left:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+    .toggle input:checked+.track{justify-content:flex-start;background:#1689fb}
+    .toggle input:checked+.track::before{content:"开"}
+    .toggle input:checked+.track::after{left:auto;right:3px}
+    .toggle input:focus-visible+.track{outline:2px solid #1677ff;outline-offset:2px}
+    .hint{margin-top:4px;color:#5e6878;font-size:12px}
+    footer{display:flex;flex:none;justify-content:center;gap:22px;padding:12px 16px;border-top:1px solid #f0f1f4}
+    footer button{min-width:108px;padding:6px 14px;border:0;border-radius:4px;background:#e4e5e7;color:#3f454d}
+    footer .primary{background:#1689fb;color:#fff}
+    @media(max-width:480px){.fields,.mode-setting{margin-inline:10px}.row,.mode-setting{gap:6px}.row label,.mode-setting label{font-size:12px}}
+    @media(max-width:320px){.row,.mode-setting{grid-template-columns:minmax(0,1fr)}.row label,.mode-setting label{text-align:left}footer{gap:6px;padding-inline:8px}footer button{min-width:0;flex:1;padding-inline:4px}}
+  </style>
+  <script defer src="../WPS文档链接.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-heading"><h1>销司 / 客户字典</h1></header>
+    <table>
+      <thead><tr><th scope="col">操作</th><th scope="col">销售公司</th><th scope="col">业务模式</th><th scope="col">商用工程新模式</th></tr></thead>
+      <tbody><tr><td><button type="button" id="edit" class="edit-button">编辑</button></td><td>粤东销售公司</td><td>网批4.0</td><td id="mode"></td></tr></tbody>
+    </table>
+    <p id="notice" role="status" hidden></p>
+  </main>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form method="dialog">
+      <header class="dialog-header">
+        <h2 id="editorTitle">编辑</h2>
+        <button type="submit" value="cancel" class="close" aria-label="关闭编辑">×</button>
+      </header>
+      <div class="fields" role="group" aria-label="销司基础资料">
+        <div class="row"><label for="hqShort">总部代管库存货主简称(经销商订单用)</label><input id="hqShort" value="Test data" readonly></div>
+        <div class="row"><label for="hqCode">总部代管库存货主编码</label><input id="hqCode" value="TEST001" readonly></div>
+        <div class="row"><label for="ownerName">销司小库库存货主名称</label><input id="ownerName" value="测试名称" readonly></div>
+        <div class="row"><label for="ownerShort">销司小库库存货主简称(经销商订单用)</label><input id="ownerShort" value="Test data" readonly></div>
+        <div class="row"><label for="ownerCode">销司小库库存货主编码</label><input id="ownerCode" value="TEST001" readonly></div>
+        <div class="row"><label for="warehouseCode">销司小库编码</label><input id="warehouseCode" value="TEST001" readonly></div>
+        <div class="row"><label for="invoicing">销司货权是否恒信开票</label><div class="select-look"><output id="invoicing">86</output><span aria-hidden="true">⌄</span></div></div>
+        <div class="row"><label for="shipping">销司小库订单运费是否线下收取</label><div class="select-look"><output id="shipping">7</output><span aria-hidden="true">⌄</span></div></div>
+        <div class="row"><label for="vendorCode">金蝶销司订货供应商编码</label><input id="vendorCode" value="TEST001" readonly></div>
+        <div class="row"><label for="inventory">延期发货锁库存</label><div class="select-look"><output id="inventory">43</output><span aria-hidden="true">⌄</span></div></div>
+        <div class="row"><label for="operation">运营模式</label><div class="select-look"><output id="operation">品类模式</output><span aria-hidden="true">⌄</span></div></div>
+      </div>
+      <div class="mode-setting">
+        <label for="newMode">商用工程新模式切换</label>
+        <div>
+          <div class="toggle"><input type="checkbox" id="newMode" role="switch" aria-describedby="modeHint" autofocus><span class="track" aria-hidden="true"></span></div>
+          <p class="hint" id="modeHint">APP/H5 首页按销司配置显示「项目」或「工程」页签。PC 首页同时显示两个 Tab。</p>
+        </div>
+      </div>
+      <footer><button type="submit" class="primary" value="save">保存</button><button type="submit" value="cancel">取消</button></footer>
+    </form>
+  </dialog>
+  <script>
+    const modeKey = 'commercial-demo-yuedong-new-mode';
+    const mode = document.getElementById('mode');
+    const editor = document.getElementById('editor');
+    const field = document.getElementById('newMode');
+    const notice = document.getElementById('notice');
+    let savedMode = true;
+    try { savedMode = localStorage.getItem(modeKey) !== 'off'; } catch {}
+
+    function render() { mode.textContent = savedMode ? '开启' : '关闭'; }
+
+    function openEditor() {
+      field.checked = savedMode;
+      editor.returnValue = '';
+      editor.showModal();
+      const fields = editor.querySelector('.fields');
+      fields.scrollTop = fields.scrollHeight;
+    }
+
+    document.getElementById('edit').addEventListener('click', openEditor);
+    editor.addEventListener('close', () => {
+      if (editor.returnValue !== 'save') return;
+      savedMode = field.checked;
+      try { localStorage.setItem(modeKey, savedMode ? 'on' : 'off'); } catch {}
+      render();
+      notice.hidden = false;
+      notice.textContent = '演示配置已保存';
+    });
+    render();
+    if (location.hash === '#edit') openEditor();
+  </script>
+</body>
+</html>

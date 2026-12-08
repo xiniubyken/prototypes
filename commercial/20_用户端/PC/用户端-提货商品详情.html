@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>用户端-提货商品详情</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#1b2433;font:14px 'Microsoft YaHei',sans-serif}
+    .nav{display:flex;align-items:center;gap:14px;min-height:52px;padding:9px 16px;background:#fff;border-bottom:1px solid #e0e7f0}
+    h1{font-size:18px;margin:0}.nav button{background:#fff;color:#175cd3;border:1px solid #d9e2f0;border-radius:5px;padding:5px 9px}
+    main{max-width:900px;margin:22px auto;padding:0 18px}article{padding:22px 24px;background:#fff;border-radius:8px;border:1px solid #e0e7f0}
+    .title{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.kind{background:#e6f4ff;color:#0958d9;border-radius:4px;padding:3px 7px;font-size:12px}h2{margin:0;font-size:22px}
+    .price{color:#bd2428;font-size:24px;font-weight:700;margin:12px 0 16px}.price span{font-size:13px;color:#526075;font-weight:400;margin-right:8px}
+    dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;padding:16px;background:#f6f8fb;border-radius:5px}dt{color:#4d6080}dd{margin:0;overflow-wrap:anywhere}.bad{color:#bc212a;font-weight:600}
+    form{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}.count{display:flex;border:1px solid #d5deec;border-radius:5px;overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}.count button{width:32px;background:#f4f7fb;border:0;color:#234367}.count input{width:56px;text-align:center;border:0;padding:5px 2px;appearance:textfield}.count input::-webkit-inner-spin-button{appearance:none}.primary{background:#1677ff;color:#fff;border:0;border-radius:5px;padding:7px 13px}
+    #message{margin:12px 0 0;color:#174579}#empty{padding:24px;text-align:center}
+    @media(max-width:560px){main{margin:12px auto;padding:0 10px}article{padding:15px}h2{font-size:19px}dl{gap:8px 12px;padding:12px}form{gap:10px}}
+  </style>
+</head>
+<body>
+  <header class="nav"><button type="button" class="back-btn">‹ 返回</button><h1 class="nav-title">商品详情</h1></header>
+  <main>
+    <p id="empty" hidden>请选择一件提货商品。</p>
+    <article id="product" hidden>
+      <div class="title"><span class="kind">工程</span><h2 id="productName"></h2></div>
+      <p class="price"><span>批复价格</span><strong id="price"></strong></p>
+      <dl>
+        <dt>批价单</dt><dd id="order"></dd>
+        <dt>型号</dt><dd id="model"></dd>
+        <dt>SKU</dt><dd id="sku"></dd>
+        <dt>货源情况</dt><dd id="stockState"></dd>
+        <dt>库存</dt><dd id="stock"></dd>
+        <dt>可提货</dt><dd id="pickable"></dd>
+        <dt>特批方案名称</dt><dd id="scheme"></dd>
+      </dl>
+      <form id="pickupForm">
+        <label for="quantity">本次提货</label>
+        <div class="count"><button type="button" id="decrease" aria-label="减少数量">−</button><input type="number" id="quantity" min="0" step="1" value="0"><button type="button" id="increase" aria-label="增加数量">+</button></div>
+        <button type="submit" class="primary" id="add">加入购物车</button>
+      </form>
+      <p id="message" role="status" hidden></p>
+    </article>
+  </main>
+  <script src="../../00_入口/页面跳转.js"></script>
+  <script defer src="../../00_入口/WPS文档链接.js"></script>
+  <script>
+    const data = new URLSearchParams(location.search);
+    const field = id => document.getElementById(id);
+    const integer = value => Math.max(0, Math.trunc(Number(value) || 0));
+    const item = data.get('product');
+    const sample = !item && !data.has('from') && !data.has('systemEmbed');
+    if (sample) {
+      for (const [key, value] of Object.entries({product:'GMV5多联机 10HP',model:'GMV-450WM/A',sku:'SKU-GMV5-10HP',price:'40000',pickable:'5',stock:'5',no:'粤东GCDT202606250001-PJ001'})) data.set(key, value);
+    }
+    if (!data.get('product')) {
+      field('empty').hidden = false;
+    } else {
+      field('product').hidden = false;
+      const price = data.get('price');
+      const stock = data.has('stock') ? integer(data.get('stock')) : null;
+      const pickable = integer(data.get('pickable'));
+      const saleState = data.get('saleState');
+      const limit = saleState === '停售' || saleState === '售罄' ? 0 : Math.min(stock ?? pickable, pickable);
+      const state = saleState || (stock === null ? '—' : stock > 0 ? '有货' : '售罄');
+      const values = {productName:data.get('product'),order:data.get('no'),model:data.get('model'),sku:data.get('sku'),
+        price:price ? new Intl.NumberFormat('zh-CN',{style:'currency',currency:'CNY'}).format(Number(price)) : '待定价',
+        stockState:state,stock,pickable,scheme:data.get('scheme')};
+      for (const [id, value] of Object.entries(values)) field(id).textContent = value ?? '—';
+      field('stockState').classList.toggle('bad', /售罄|停售/.test(state));
+      const quantity = field('quantity');
+      quantity.max = limit;
+      quantity.disabled = limit === 0;
+      function setQuantity(value) {
+        const next = Math.min(limit, integer(value));
+        quantity.value = next;
+        field('decrease').disabled = next === 0;
+        field('increase').disabled = next === limit;
+        field('add').disabled = next === 0;
+      }
+      quantity.addEventListener('input', () => setQuantity(quantity.value));
+      field('decrease').addEventListener('click', () => setQuantity(Number(quantity.value) - 1));
+      field('increase').addEventListener('click', () => setQuantity(Number(quantity.value) + 1));
+      field('pickupForm').addEventListener('submit', event => {
+        event.preventDefault();
+        if (!Number(quantity.value)) return;
+        field('message').textContent = '已模拟加入购物车 ' + quantity.value + ' 件';
+        field('message').hidden = false;
+        setQuantity(0);
+      });
+      setQuantity(0);
+    }
+  </script>
+</body>
+</html>

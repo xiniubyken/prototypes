@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>管理端-二次批价审批页_查看版</title>
+
+<style>
+/* 商用工程 · 共用样式（精简自二次批价审批页 + 批价单审批页查看版） */
+:root{
+  --primary:#3b5998; --primary-light:#4a72c3;
+  --danger:#D32F2F; --success:#2E7D32; --warning:#ED6C02; --info:#0288D1;
+  --bg:#fff; --bg-card:#fff; --bg-header:#F7F8FA; --bg-hover:#f0f2f5;
+  --border:#e8eaed; --border-light:#f0f0f0;
+  --text:#1f2329; --text-secondary:#646a73; --text-aux:#8f959e;
+  --font-body:14px; --font-card-title:14px; --font-aux:12px;
+  --radius:4px; --radius-card:6px;
+  --gap:4px; --gap8:8px; --gap12:12px; --gap16:16px; --gap24:24px;
+  --row-h:36px; --header-h:40px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:var(--font-body);color:var(--text);background:#f0f2f5;line-height:1.6;}
+
+/* 页面根 */
+html,body{height:100%;margin:0;overflow:hidden;}
+.page-root{display:flex;flex-direction:column;height:100%;background:#f0f2f5;overflow:hidden;}
+.form-page-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 12px;background:#fff;border-bottom:1px solid #e8eaed;flex-shrink:0;}
+.form-page-title{font-size:17px;font-weight:700;color:#1f2329;}
+.form-header-right{display:flex;align-items:center;gap:16px;font-size:12px;color:#8f959e;}
+.back-btn{display:flex;align-items:center;gap:5px;font-size:13px;color:#646a73;cursor:pointer;padding:5px 10px;border-radius:4px;border:1px solid #e8eaed;background:#fff;transition:.15s;margin-right:8px;}
+.back-btn:hover{color:#3b5998;border-color:#3b5998;}
+.back-btn svg{width:14px;height:14px;}
+
+/* 滚动区 */
+.form-page-scroll{flex:1;overflow-y:auto;background:#f0f2f5;}
+.form-page-inner{padding:12px 24px 0 24px;}
+
+/* 卡片 */
+.form-card{background:#fff;border:1px solid #e8eaed;border-radius:6px;margin-bottom:12px;overflow:hidden;}
+.form-card-header{padding:11px 16px;font-size:14px;font-weight:700;border-bottom:1px solid #f0f0f0;background:#f7f8fa;display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.form-card-header:hover{background:#f0f2f5;}
+.form-card-title{display:flex;align-items:center;gap:8px;}
+.fct-accent{width:4px;height:16px;background:#3b5998;border-radius:2px;flex-shrink:0;}
+.fct-text{font-size:14px;font-weight:700;color:#1f2329;}
+.form-card-body{padding:12px 16px;}
+
+/* 项目信息展示 */
+.proj-no-display{font-size:13px;color:#646a73;background:#f5f6fa;padding:4px 10px;border-radius:4px;}
+.biz-tag{display:inline-block;padding:2px 10px;border-radius:3px;font-size:12px;font-weight:500;background:#FFF8E1;color:#B45309;border:1px solid #FDE68A;}
+.status-badge{display:inline-block;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:600;}
+.st-approve{background:#E3F2FD;color:#1565C0;}
+.st-reject{background:#FFEBEE;color:#C62828;}
+.st-part{background:#FFF3E0;color:#E65100;}
+.st-closed{background:#ECEFF1;color:#78909C;}
+/* 价格类型只读标签 */
+.price-type-badge{display:inline-block;padding:2px 10px;border-radius:3px;font-size:12px;font-weight:500;background:#E8F4FD;color:#0652DD;border:1px solid #B3D9F2;}
+
+/* 项目已选态（工程项目单信息内） */
+.project-selected-info{display:flex;flex-direction:column;gap:4px;}
+.project-selected-name{font-size:15px;font-weight:700;color:#1f2329;}
+.project-selected-meta{font-size:12px;color:#646a73;display:flex;align-items:center;flex-wrap:wrap;}
+.project-meta-item{display:inline-flex;align-items:center;}
+.project-meta-sep{color:#d0d3da;margin:0 8px;font-size:11px;}
+
+/* 信息网格（参考区/项目信息） */
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 24px;}
+.info-item{font-size:13px;}
+.info-label{color:var(--text-aux);font-size:12px;margin-bottom:2px;}
+.info-value{color:var(--text);font-weight:500;}
+
+/* 表单网格 */
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 24px;}
+.form-item{display:flex;flex-direction:column;gap:4px;}
+.form-item.span3{grid-column:span 3;}
+.form-label{font-size:12px;color:#646a73;display:flex;align-items:center;gap:4px;}
+.form-ctrl{height:32px;border:1px solid #e0e3ea;border-radius:4px;padding:0 10px;font-size:13px;color:#1f2329;outline:none;transition:.15s;background:#fff;width:100%;}
+.form-ctrl:focus{border-color:#3b5998;box-shadow:0 0 0 2px rgba(59,89,152,.08);}
+.form-ctrl[readonly]{background:#f5f6fa;color:#8f959e;cursor:not-allowed;}
+textarea.form-ctrl{height:72px;resize:vertical;padding-top:7px;line-height:1.5;}
+
+/* 字段只读 */
+.field-readonly{font-size:13px;color:#1f2329;display:flex;align-items:center;gap:6px;}
+
+/* 设备清单表格 */
+.equip-table-wrap{overflow-x:auto;max-height:350px;overflow-y:auto;border:1px solid #e8eaed;border-radius:4px;}
+.equip-table{width:100%;border-collapse:collapse;font-size:13px;min-width:2000px;}
+.equip-table thead{position:sticky;top:0;z-index:10;}
+.equip-table th{background:#f7f8fa;height:36px;padding:0 10px;text-align:left;font-weight:600;font-size:12px;color:#646a73;border-bottom:2px solid #e8eaed;white-space:nowrap;}
+.equip-table td{height:38px;padding:4px 8px;border-bottom:1px solid #f0f0f0;font-size:13px;vertical-align:middle;}
+.equip-table tr:hover td{background:rgba(59,89,152,.02);}
+.equip-table .td-num{text-align:left;}
+.equip-table .td-muted{color:#8f959e;}
+
+.equip-card-hd{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:#f7f8fa;border-bottom:1px solid #f0f0f0;}
+.equip-card-hd-left{display:flex;align-items:center;gap:8px;}
+.equip-table-foot{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;background:#fafbfc;border-top:1px solid #f0f0f0;}
+.equip-summary-item{font-size:12px;color:#646a73;}
+.equip-summary-item span{color:#1f2329;font-weight:700;}
+
+/* 非标标签 */
+.nonstd-badge{color:#E65100;font-weight:700;font-size:11px;background:#FFF3E0;padding:1px 5px;border-radius:3px;white-space:nowrap;display:inline-block;}
+
+/* 非标绑定双行型号（查看版保留只读结构） */
+.bind-model-wrap{display:flex;flex-direction:column;gap:2px;}
+.bind-model-real{font-size:13px;color:#1f2329;font-weight:500;}
+.bind-model-orig{font-size:11px;color:#8f959e;line-height:1.3;}
+
+/* 附件只读区 */
+.attach-read-list{display:flex;flex-direction:column;gap:6px;}
+.attach-read-item{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f5f6fa;border-radius:4px;font-size:13px;}
+.attach-read-item .at-icon{width:32px;height:32px;border-radius:4px;background:#e8eaed;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;}
+.attach-read-item .at-icon.img-icon{background:#E3F2FD;color:#1565C0;}
+.attach-read-item .at-icon.doc-icon{background:#FFF3E0;color:#E65100;}
+.attach-read-item .at-icon.xls-icon{background:#E8F5E9;color:#2E7D32;}
+.attach-read-item .at-icon.pdf-icon{background:#FFEBEE;color:#C62828;}
+.attach-read-item .at-name{color:#3b5998;cursor:pointer;text-decoration:none;}
+.attach-read-item .at-name:hover{text-decoration:underline;}
+.attach-read-item .at-size{font-size:12px;color:#8f959e;margin-left:auto;}
+
+/* 审批记录 */
+.approval-record-header{padding:12px 16px;font-size:14px;font-weight:700;border-bottom:1px solid #f0f0f0;background:#f7f8fa;display:flex;align-items:center;justify-content:space-between;}
+.approval-record-header .arh-left{display:flex;align-items:center;gap:8px;}
+.td-center{text-align:center;}
+.td-muted{color:#8f959e;}
+.arh-toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:#646a73;user-select:none;}
+.toggle-switch{position:relative;width:44px;height:22px;display:inline-block;vertical-align:middle;}
+.toggle-switch input{opacity:0;width:0;height:0;position:absolute;}
+.toggle-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:#c0c4cc;border-radius:11px;transition:.25s;}
+.toggle-slider:before{position:absolute;content:"";height:18px;width:18px;left:2px;bottom:2px;background:#fff;border-radius:50%;transition:.25s;}
+.toggle-switch input:checked + .toggle-slider{background-color:#3370ff;}
+.toggle-switch input:checked + .toggle-slider:before{transform:translateX(22px);}
+.toggle-label-on{color:#3370ff;font-weight:600;font-size:12px;}
+.record-table-wrap{overflow-x:auto;padding:20px 16px 16px;}
+.record-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto;}
+.record-table th{background:#fafbfc;height:38px;padding:8px 10px;text-align:left;font-weight:600;font-size:12px;color:#646a73;border-bottom:1px solid #e8eaed;white-space:nowrap;}
+.record-table td{height:42px;padding:6px 10px;border-bottom:1px solid #f0f0f0;font-size:12px;color:#1f2329;vertical-align:middle;}
+.record-table tr:last-child td{border-bottom:none;}
+.record-table tr:hover td{background:rgba(59,89,152,.02);}
+.record-table.compact th:nth-child(6),.record-table.compact td:nth-child(6),
+.record-table.compact th:nth-child(7),.record-table.compact td:nth-child(7){
+  width:0!important;min-width:0!important;max-width:0!important;
+  padding:0!important;border-left:0!important;border-right:0!important;
+  overflow:hidden;white-space:nowrap;font-size:0;
+}
+.status-pass{color:#2E7D32;font-weight:500;}
+.status-reject{color:#D32F2F;font-weight:500;}
+.opinion-truncate{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:default;display:inline-block;}
+
+/* 审批记录使用方只读网格 */
+.readonly-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 24px;}
+.readonly-grid .rg-item{display:flex;flex-direction:column;gap:4px;}
+.readonly-grid .rg-label{font-size:12px;color:#646a73;}
+.readonly-grid .rg-value{font-size:13px;color:#1f2329;display:flex;align-items:center;gap:6px;}
+.readonly-grid .span2{grid-column:span 2;}
+
+/* ====== 弹窗（共用） ====== */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center;}
+.modal-overlay.show{display:flex;}
+.modal-content{background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.15);width:520px;max-height:80vh;display:flex;flex-direction:column;overflow:hidden;}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #e8eaed;flex-shrink:0;}
+.modal-title{font-size:15px;font-weight:700;color:#1f2329;}
+.modal-close{font-size:22px;color:#8f959e;cursor:pointer;line-height:1;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:4px;}
+.modal-close:hover{color:#1f2329;background:#f5f6fa;}
+.modal-body{padding:16px 20px;overflow-y:auto;flex:1;}
+.modal-content.modal-lg{width:780px;max-height:88vh;}
+.modal-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:12px 20px;border-top:1px solid #e8eaed;flex-shrink:0;}
+.btn{padding:5px 16px;font-size:13px;border:1px solid #d0d3da;border-radius:4px;cursor:pointer;background:#fff;color:#1f2329;transition:.15s;}
+.btn:hover{border-color:#3b5998;color:#3b5998;}
+.btn-primary{background:#3b5998;color:#fff;border-color:#3b5998;}
+.btn-primary:hover{background:#2e477a;color:#fff;}
+.btn-sm{padding:4px 12px;font-size:12px;border-radius:3px;cursor:pointer;border:1px solid #d0d3da;background:#fff;color:#1f2329;transition:.15s;}
+.btn-sm:hover{border-color:#3b5998;color:#3b5998;background:#f0f2f5;}
+
+/* 商品选择表格 */
+.filter-row{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.filter-item{display:flex;flex-direction:column;gap:4px;}
+.filter-label{font-size:11px;color:#646a73;}
+.filter-input{width:160px;height:32px;}
+.filter-actions{display:flex;gap:6px;padding-bottom:1px;}
+.product-table-wrap{overflow-x:auto;max-height:280px;overflow-y:auto;border:1px solid #e8eaed;border-radius:4px;margin-bottom:10px;}
+.product-select-table{width:100%;border-collapse:collapse;font-size:13px;min-width:800px;}
+.product-select-table thead{position:sticky;top:0;z-index:10;}
+.product-select-table th{background:#f7f8fa;height:34px;padding:0 8px;text-align:left;font-weight:600;font-size:12px;color:#646a73;border-bottom:2px solid #e8eaed;white-space:nowrap;}
+.product-select-table td{height:42px;padding:4px 8px;border-bottom:1px solid #f0f0f0;font-size:13px;vertical-align:middle;}
+.product-select-table tr:hover td{background:rgba(59,89,152,.02);}
+.prod-thumb{width:48px;height:48px;background:#f5f6fa;border-radius:4px;margin:0 auto;display:flex;align-items:center;justify-content:center;color:#c5cae9;font-size:10px;}
+.pagination-bar{display:flex;align-items:center;justify-content:space-between;background:#fafbfc;padding:8px 12px;border:1px solid #e8eaed;border-radius:4px;margin-top:0;}
+.page-info{font-size:12px;color:#8f959e;}
+.page-controls{display:flex;gap:4px;align-items:center;}
+.page-btn{padding:4px 10px;font-size:12px;color:#646a73;background:#fff;border:1px solid #e0e3ea;border-radius:3px;cursor:pointer;transition:.1s;user-select:none;}
+.page-btn:hover:not(.disabled):not(.active){border-color:#3b5998;color:#3b5998;}
+.page-btn.active{background:#3b5998;color:#fff;border-color:#3b5998;}
+.page-btn.disabled{color:#c5cae9;cursor:default;}
+
+/* 导入控件 */
+.import-notice{background:#f5f6fa;border-radius:5px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:#646a73;}
+.import-notice-item{padding:3px 0;}
+.import-file-zone{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.import-file-name{font-size:13px;color:#8f959e;}
+.import-result{background:#f0f4ff;border:1px solid #c5cae9;border-radius:5px;padding:12px 14px;margin-bottom:10px;}
+.import-result-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:13px;color:#646a73;}
+.import-result-label{width:80px;color:#8f959e;flex-shrink:0;}
+.progress-bar{width:200px;height:8px;background:#e8eaed;border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;background:#2E7D32;border-radius:4px;transition:width .4s;}
+.progress-text{font-size:12px;color:#2E7D32;font-weight:600;}
+.import-summary{padding:6px 0;font-size:13px;color:#1f2329;}
+.import-fail-table-wrap{margin-top:12px;}
+.import-fail-table{width:100%;border-collapse:collapse;font-size:13px;}
+.import-fail-table th{background:#f7f8fa;height:34px;padding:0 10px;text-align:left;font-weight:600;font-size:12px;color:#646a73;border-bottom:2px solid #e8eaed;white-space:nowrap;}
+.import-fail-table td{height:36px;padding:4px 10px;border-bottom:1px solid #f0f0f0;font-size:13px;}
+
+/* 审批意见 */
+.opinion-content-box{background:#f5f5f5;border-radius:6px;padding:16px;font-size:13px;color:#1f2329;line-height:1.8;white-space:pre-wrap;word-break:break-all;}
+.modal-attach-section{margin-top:16px;}
+.modal-attach-label{font-size:13px;color:#646a73;margin-bottom:8px;}
+.modal-attach-list{display:flex;flex-direction:column;gap:6px;}
+.modal-attach-item{color:#3b5998;font-size:13px;cursor:pointer;text-decoration:none;}
+.modal-attach-item:hover{text-decoration:underline;}
+
+
+/* ====== 底部操作栏（查看版：仅显示审批流程按钮） ====== */
+.approval-footer{position:sticky;bottom:0;background:#fff;border-top:2px solid #e8eaed;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;z-index:40;box-shadow:0 -2px 8px rgba(0,0,0,.06);}
+.approval-footer-left{font-size:12px;color:#8f959e;}
+.approval-footer-right{display:flex;gap:12px;align-items:center;}
+.btn-quick-view{padding:8px 20px;font-size:13px;font-weight:600;background:#fff;color:#3370ff;border:1.5px solid #3370ff;border-radius:5px;cursor:pointer;transition:.15s;}
+.btn-quick-view:hover{background:#eef2ff;box-shadow:0 2px 8px rgba(51,112,255,.2);}
+
+/* ====== 审批流程弹窗 ====== */
+.af-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:200;display:none;align-items:center;justify-content:center;}
+.af-modal{background:#fff;border-radius:10px;box-shadow:0 8px 40px rgba(0,0,0,.18);width:820px;max-width:92vw;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;}
+.af-header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid #e8eaed;flex-shrink:0;}
+.af-title{font-size:15px;font-weight:700;color:#1f2329;}
+.af-close{font-size:22px;color:#bbb;cursor:pointer;line-height:1;padding:2px 6px;border-radius:4px;}
+.af-close:hover{color:#666;background:#f5f5f5;}
+.af-tabs{display:flex;padding:0 24px;border-bottom:1px solid #e8eaed;flex-shrink:0;gap:0;}
+.af-tab{padding:12px 20px;font-size:14px;font-weight:500;color:#666;cursor:pointer;position:relative;border:none;background:none;margin-bottom:-1px;transition:.15s;}
+.af-tab.active{color:#3370ff;font-weight:600;}
+.af-tab.active::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2.5px;background:#3370ff;border-radius:3px 3px 0 0;}
+.af-tab:hover:not(.active){color:#3370ff;}
+.af-body{flex:1;overflow:auto;padding:20px 24px;}
+.af-flow-wrap{overflow-x:auto;padding:10px 0;}
+.af-flow-svg{min-width:700px;height:420px;display:block;}
+.af-node-type{font-size:13px;font-weight:600;color:#333;margin-bottom:12px;}
+.af-node-table{width:100%;border-collapse:collapse;border:1px solid #e0e0e0;font-size:13px;}
+.af-node-table th{background:#fafafa;padding:10px 14px;text-align:left;font-weight:600;color:#333;border-bottom:1px solid #e0e0e0;white-space:nowrap;}
+.af-node-table td{padding:10px 14px;border-bottom:1px solid #f0f0f0;color:#555;line-height:1.5;vertical-align:top;}
+.af-node-table tr:last-child td{border-bottom:none;}
+.af-footer-btn{padding:12px 24px;border-top:1px solid #e8eaed;display:flex;justify-content:flex-end;flex-shrink:0;}
+
+/* 辅助类 */
+.text-aux{color:#8f959e!important;}
+.text-muted{color:#646a73!important;}
+
+/* ====== 【新增 · 2026-10-20】NEW 角标（仅标识本次新增列，非 UI 需求） ====== */
+
+</style>
+</head>
+<body>
+
+<div class="page-root" id="pageRoot">
+
+<!-- ========== 页面头部 ========== -->
+<div class="form-page-header">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="back-btn" onclick="history.back()">
+      <svg viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      返回
+    </div>
+    <span class="form-page-title">查看-二次批价</span>
+    <span class="proj-no-display" id="headerProjNo">粤东GCDT202506250001-PJ001 (希望小学A项目)</span>
+    <span class="biz-tag" id="headerBizTag">中央空调</span>
+    <span class="status-badge st-approve" id="headerStatusBadge">审批中</span>
+    <span class="price-type-badge" id="headerSalesType">常规价</span>
+  </div>
+  <div class="form-header-right">
+  </div>
+</div>
+
+<div class="form-page-scroll">
+<div class="form-page-inner">
+
+  <!-- ==================== 一、工程项目单信息（只读） ==================== -->
+  <div class="form-card">
+    <div class="form-card-header" style="cursor:default;">
+      <div class="form-card-title"><div class="fct-accent"></div><span class="fct-text">工程项目单信息</span></div>
+    </div>
+    <div class="form-card-body">
+      <div class="project-selected-info">
+        <div class="project-selected-name" id="pjDispName">某商业综合体空调项目</div>
+        <div class="project-selected-meta">
+          <span class="project-meta-item" id="pjDispNo">项目单号：粤东GCDT202606250001</span>
+          <span class="project-meta-sep">|</span>
+          <span class="project-meta-item" id="pjDispDealer">经销商：珠海华鸿电器销售有限公司</span>
+          <span class="project-meta-sep">|</span>
+          <span class="project-meta-item" id="pjDispBiz">业务线：中央空调</span>
+          <span class="project-meta-sep">|</span>
+          <span class="project-meta-item" id="pjDispStatus">状态：审批中</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 二、表单区 ==================== -->
+
+  <!-- 2.1 设备清单 -->
+  <div class="form-card">
+    <div class="equip-card-hd">
+      <div class="equip-card-hd-left">
+        <div class="fct-accent"></div>
+        <span style="font-size:14px;font-weight:700;color:#1f2329;">设备清单</span>
+        <span style="font-size:12px;color:#8f959e;" id="equipCountLabel">已添加 5 项</span>
+      </div>
+    </div>
+    <div style="padding:12px 16px;">
+      <div class="equip-table-wrap" style="max-height:350px;">
+        <table class="equip-table" style="min-width:1900px;">
+          <thead>
+            <tr>
+              <th style="width:44px;text-align:center;">序号</th>
+              <th style="width:36px;text-align:center;"></th>
+              <th style="min-width:75px;">品类</th>
+              <th style="min-width:120px;">商品名称</th>
+              <th style="min-width:90px;">型号</th>
+              <th style="min-width:100px;">SKU编码</th>
+              <th style="min-width:85px;">商品ID</th>
+              <th style="min-width:75px;">申请数量</th>
+              <th style="min-width:80px;">申请价格</th>
+              <th style="min-width:72px;">申请点位%</th>
+              <th style="min-width:80px;">批复价格</th>
+              <th style="min-width:110px;">权限区间</th>
+              <th style="min-width:70px;">批复点位%</th>
+              <th style="min-width:72px;">定金比例</th>
+              <th style="min-width:112px;">返利比例上限%</th>
+              <th style="min-width:85px;">网批挂网价</th>
+              <th style="min-width:70px;">预估价</th>
+              <th style="min-width:85px;">备注</th>
+            </tr>
+          </thead>
+          <tbody id="equipTbody">
+            <!-- 标准行1：多联机 -->
+            <tr data-nonstd="false">
+              <td style="text-align:center;color:#8f959e;">1</td>
+              <td></td>
+              <td>多联机</td>
+              <td>GMV5多联机 10HP</td>
+              <td>GMV-450WM/A</td>
+              <td>SKU-GMV5-10HP</td>
+              <td>P100001</td>
+              <td>5</td>
+              <td>¥42,000.00</td>
+              <td>8.5%</td>
+              <td>¥41,500.00</td>
+              <td>¥41,500 ~ ¥48,000</td>
+              <td>1.5%</td>
+              <td>10%</td>
+              <td>7.5%</td>
+              <td>¥48,000.00</td>
+              <td>¥43,200.00</td>
+              <td>--</td>
+            </tr>
+            <!-- 非标未绑定行2 -->
+            <tr data-nonstd="true">
+              <td style="text-align:center;color:#8f959e;">2</td>
+              <td style="text-align:center;"><span class="nonstd-badge">非</span></td>
+              <td>定制设备</td>
+              <td>定制机-非标控制柜</td>
+              <td>非标-DZ-001</td>
+              <td style="font-size:12px;color:#8f959e;">--</td>
+              <td>P100100</td>
+              <td>1</td>
+              <td>¥38,000.00</td>
+              <td>--</td>
+              <td style="font-size:12px;color:#8f959e;">待绑定商品后填写</td>
+              <td style="font-size:12px;color:#8f959e;">--</td>
+              <td>--</td>
+              <td>15%</td>
+              <td>6.5%</td>
+              <td>--</td>
+              <td style="font-size:12px;color:#8f959e;">待绑定商品后填写</td>
+              <td>按图纸定制</td>
+            </tr>
+            <!-- 标准行3：中央空调 -->
+            <tr data-nonstd="false">
+              <td style="text-align:center;color:#8f959e;">3</td>
+              <td></td>
+              <td>中央空调</td>
+              <td>格力 KFRd-120LW/NhGb1B 柜机</td>
+              <td>KFRd-120LW/NhGb1B</td>
+              <td>SKU-GJ-120GB</td>
+              <td>P100002</td>
+              <td>8</td>
+              <td>¥7,600.00</td>
+              <td>9%</td>
+              <td>¥7,500.00</td>
+              <td>¥7,500 ~ ¥8,500</td>
+              <td>2%</td>
+              <td>10%</td>
+              <td>7%</td>
+              <td>¥8,500.00</td>
+              <td>¥7,650.00</td>
+              <td></td>
+            </tr>
+            <!-- 标准行4：新风 -->
+            <tr data-nonstd="false">
+              <td style="text-align:center;color:#8f959e;">4</td>
+              <td></td>
+              <td>新风</td>
+              <td>格力 FGR5Pd/NhBa1 吊顶式新风</td>
+              <td>FGR5Pd/NhBa1</td>
+              <td>SKU-XF-5NBA1</td>
+              <td>P100003</td>
+              <td>10</td>
+              <td>¥4,200.00</td>
+              <td>11%</td>
+              <td>¥4,000.00</td>
+              <td>¥4,000 ~ ¥5,000</td>
+              <td>2.5%</td>
+              <td>10%</td>
+              <td>7%</td>
+              <td>¥5,000.00</td>
+              <td>¥4,500.00</td>
+              <td></td>
+            </tr>
+            <!-- 标准行5：多联机 -->
+            <tr data-nonstd="false">
+              <td style="text-align:center;color:#8f959e;">5</td>
+              <td></td>
+              <td>多联机</td>
+              <td>格力 GMV-H224WL/A1 多联机组</td>
+              <td>GMV-H224WL/A1</td>
+              <td>SKU-MLJ-224A1</td>
+              <td>P100004</td>
+              <td>3</td>
+              <td>¥19,800.00</td>
+              <td>13%</td>
+              <td>¥19,500.00</td>
+              <td>¥19,500 ~ ¥22,500</td>
+              <td>3%</td>
+              <td>15%</td>
+              <td>7%</td>
+              <td>¥22,500.00</td>
+              <td>¥20,250.00</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- 汇总行 -->
+      <div class="equip-table-foot">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div class="equip-summary-item">总数量：<span id="equipTotalQty">27</span> 台&nbsp;&nbsp;|&nbsp;&nbsp;总申请金额：<span id="equipTotalAmt">¥ 478,600.00</span>&nbsp;&nbsp;|&nbsp;&nbsp;批复总金额：<span id="equipApproveAmt">¥ 466,500.00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.2 附件与备注 -->
+  <div class="form-card">
+    <div class="form-card-header" style="cursor:default;">
+      <div class="form-card-title">
+        <div class="fct-accent"></div>
+        <span class="fct-text">附件与备注</span>
+      </div>
+    </div>
+    <div class="form-card-body">
+      <div class="form-grid">
+        <!-- 备注 -->
+        <div class="form-item span3">
+          <label class="form-label">备注</label>
+          <textarea class="form-ctrl" style="height:80px;background:#f5f6fa;color:#646a73;cursor:default;" readonly>代客申请批价，由销司管理者协助经销商录入。</textarea>
+        </div>
+        <!-- 附件 -->
+        <div class="form-item span3">
+          <label class="form-label">附件上传</label>
+          <div class="attach-read-list">
+            <div class="attach-read-item">
+              <span class="at-icon pdf-icon">PDF</span>
+              <span class="at-name">批价申请说明_附件.pdf</span>
+              <span class="at-size">2.3MB</span>
+            </div>
+            <div class="attach-read-item">
+              <span class="at-icon img-icon">JPG</span>
+              <span class="at-name">设备照片_现场勘察.jpg</span>
+              <span class="at-size">1.8MB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.3 审批记录 -->
+  <div class="form-card">
+    <div class="approval-record-header">
+      <div class="arh-left">
+        <div class="fct-accent"></div>
+        <span>审批记录</span>
+      </div>
+      <div class="arh-toggle">
+        <span>展示所有信息：</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggleShowAll" checked onchange="toggleRecordColumns(this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+        <span class="toggle-label-on">开</span>
+      </div>
+    </div>
+    <div class="record-table-wrap">
+      <table class="record-table">
+        <colgroup>
+          <col span="5">
+          <col class="col-hide" data-col="internal-note">
+          <col class="col-hide" data-col="internal-attach">
+          <col>
+        </colgroup>
+        <thead>
+          <tr>
+            <th>序号</th>
+            <th>审批人</th>
+            <th>审批状态</th>
+            <th>审批意见</th>
+            <th>附件</th>
+            <th>内部备注</th>
+            <th>内部附件</th>
+            <th>审批时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-center td-muted">1</td>
+            <td>张富贵</td>
+            <td class="td-center"><span class="status-pass">已通过</span></td>
+            <td><span class="opinion-truncate" title="获取备注信息...显示前20字符，鼠标移入则显示全部">获取备注信息...显示前20字符，鼠标移入则显示全部</span></td>
+            <td class="td-center">-</td>
+            <td><span class="opinion-truncate" title="获取备注信息...显示前20字符，鼠标移入则显示全部">获取备注信息...显示前20字符，鼠标移入则显示全部</span></td>
+            <td class="td-center">-</td>
+            <td>2026-06-25 09:30</td>
+          </tr>
+          <tr>
+            <td class="td-center td-muted">2</td>
+            <td>张富贵</td>
+            <td class="td-center"><span class="status-pass">已通过</span></td>
+            <td><span class="opinion-truncate" title="获取备注信息...显示前20字符，鼠标移入则显示全部">获取备注信息...显示前20字符，鼠标移入则显示全部</span></td>
+            <td class="td-center"><span class="view-link" onclick="showAttachModal('张富贵','file')">查看</span></td>
+            <td><span class="opinion-truncate" title="获取备注信息...显示前20字符，鼠标移入则显示全部">获取备注信息...显示前20字符，鼠标移入则显示全部</span></td>
+            <td class="td-center"><span class="view-link" onclick="showAttachModal('张富贵','inner')">查看</span></td>
+            <td>2026-06-25 10:15</td>
+          </tr>
+          <tr>
+            <td class="td-center td-muted">3</td>
+            <td>李明辉</td>
+            <td class="td-center"><span class="status-pass">已通过</span></td>
+            <td><span class="opinion-truncate" title="项目资料齐全，设备配置合理，同意登录">项目资料齐全，设备配置合理，同意登录</span></td>
+            <td class="td-center"><span class="view-link" onclick="showAttachModal('李明辉','file')">查看</span></td>
+            <td><span class="opinion-truncate" title="该经销商信用良好，历史合作无违约记录">该经销商信用良好，历史合作无违约记录</span></td>
+            <td class="td-center"><span class="view-link" onclick="showAttachModal('李明辉','inner')">查看</span></td>
+            <td>2026-06-26 11:20</td>
+          </tr>
+          <tr>
+            <td class="td-center td-muted">4</td>
+            <td>王芳</td>
+            <td class="td-center"><span class="status-pass">已通过</span></td>
+            <td><span class="opinion-truncate" title="现场勘察确认完毕，与申报内容一致">现场勘察确认完毕，与申报内容一致</span></td>
+            <td class="td-center"><span class="view-link" onclick="showAttachModal('王芳','file')">查看</span></td>
+            <td><span class="opinion-truncate" title="建议关注后续安装进度">建议关注后续安装进度</span></td>
+            <td class="td-center">-</td>
+            <td>2026-06-27 14:45</td>
+          </tr>
+          <tr>
+            <td class="td-center td-muted">5</td>
+            <td>陈建国</td>
+            <td class="td-center"><span class="status-reject">已驳回</span></td>
+            <td><span class="opinion-truncate" title="缺少消防验收报告，请补充后重新提交">缺少消防验收报告，请补充后重新提交</span></td>
+            <td class="td-center"><span class="view-link" onclick="showAttachModal('陈建国','file')">查看</span></td>
+            <td><span class="opinion-truncate" title="驳回后需重新走流程">驳回后需重新走流程</span></td>
+            <td class="td-center"><span class="view-link" onclick="showAttachModal('陈建国','inner')">查看</span></td>
+            <td>2026-06-28 16:00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="height:68px;"></div>
+</div><!-- end form-page-inner -->
+</div><!-- end form-page-scroll -->
+
+<!-- ========== 底部操作栏（查看版：仅保留审批流程按钮） ========== -->
+<div class="approval-footer">
+  <div class="approval-footer-left">
+    <button class="btn-quick-view" onclick="openApprovalFlowModal()">审批流程</button>
+  </div>
+  <div class="approval-footer-right">
+  </div>
+</div>
+
+</div><!-- /page-root -->
+
+<!-- ========== 审批流程弹窗 ========== -->
+<div class="af-overlay" id="afOverlay" style="display:none;">
+<div class="af-modal">
+  <div class="af-header">
+    <span class="af-title">审批流程</span>
+    <span class="af-close" onclick="closeApprovalFlowModal()">&times;</span>
+  </div>
+  <div class="af-tabs">
+    <button class="af-tab active" data-tab="flow" onclick="switchAfTab('flow',this)">审批流程</button>
+    <button class="af-tab" data-tab="node" onclick="switchAfTab('node',this)">当前节点</button>
+  </div>
+  <div class="af-body">
+    <div id="afFlowPanel" class="af-flow-wrap">
+      <svg class="af-flow-svg" viewBox="0 0 720 400">
+        <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f0f0f0" stroke-width=".5"/></pattern></defs>
+        <rect width="100%" height="100%" fill="#fff"/>
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+        <defs>
+          <marker id="arrowGray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#999"/></marker>
+          <marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#4CAF50"/></marker>
+          <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3370ff"/></marker>
+        </defs>
+        <path d="M90 130 L130 130" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+        <path d="M170 110 L170 60 L280 60 L280 80" stroke="#4CAF50" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+        <text x="200" y="52" font-size="11" fill="#4CAF50" font-weight="600">省内跨区</text>
+        <path d="M340 100 L380 100" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+        <path d="M420 100 L480 100" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+        <path d="M540 100 L595 100" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+        <path d="M190 130 L240 130" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/><text x="195" y="148" font-size="11" fill="#666">省外跨区</text>
+        <path d="M300 130 L350 130" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+        <path d="M390 130 L450 130" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+        <path d="M510 130 L565 130" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+        <path d="M150 150 L150 270 L280 270 L280 290" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/><text x="158" y="260" font-size="11" fill="#666">省外跨区</text>
+        <path d="M340 310 L390 310" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+        <path d="M430 310 L490 310" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+        <path d="M550 310 L595 310" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+
+        <!-- 回退虚线 -->
+        <path d="M400 78 L400 45 L50 45 L50 120 L55 125" stroke="#ccc" stroke-width="1" fill="none" stroke-dasharray="4 3" marker-end="url(#arrowGray)"/>
+        <path d="M370 148 L370 180 L30 180 L30 135 L53 132" stroke="#ccc" stroke-width="1" fill="none" stroke-dasharray="4 3" marker-end="url(#arrowGray)"/>
+        <path d="M410 330 L410 365 L15 365 L15 138 L53 133" stroke="#ccc" stroke-width="1" fill="none" stroke-dasharray="4 3" marker-end="url(#arrowGray)"/>
+
+        <!-- ===== 节点（上层）===== -->
+        <circle cx="70" cy="130" r="16" fill="none" stroke="#4CAF50" stroke-width="2"/>
+        <path d="M62 130 L68 136 L78 124" stroke="#4CAF50" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="92" y="112" width="56" height="36" rx="4" fill="#E8F5E9" stroke="#4CAF50" stroke-width="1.8"/>
+        <circle cx="104" cy="122" r="7" fill="#FFE0B2"/><text x="101" y="126" font-size="9" fill="#E65100">👤</text>
+        <text x="102" y="142" font-size="10" fill="#333" text-anchor="middle">经销商提交</text>
+
+        <polygon points="170,108 192,130 170,152 148,130" fill="#fff" stroke="#D32F2F" stroke-width="1.8"/>
+        <text x="170" y="134" font-size="14" fill="#D32F2F" text-anchor="middle">×</text>
+
+        <rect x="276" y="82" width="64" height="38" rx="4" fill="#FFF3E0" stroke="#E65100" stroke-width="2"/>
+        <circle cx="290" cy="94" r="7" fill="#FFE0B2"/><text x="287" y="98" font-size="9" fill="#E65100">👤</text>
+        <text x="308" y="106" font-size="10" fill="#333" text-anchor="middle">办事处内勤</text>
+
+        <polygon points="400,78 420,100 400,122 380,100" fill="#fff" stroke="#333" stroke-width="1.5"/>
+        <text x="400" y="105" font-size="14" fill="#333" text-anchor="middle">×</text>
+
+        <rect x="482" y="81" width="58" height="38" rx="4" fill="#fff" stroke="#999" stroke-width="1.3"/>
+        <circle cx="496" cy="93" r="7" fill="#E3F2FD"/><text x="493" y="97" font-size="9" fill="#1976D2">👤</text>
+        <text x="511" y="106" font-size="10" fill="#666" text-anchor="middle">工程科内勤</text>
+        <circle cx="612" cy="100" r="14" fill="none" stroke="#bbb" stroke-width="1.5"/>
+
+        <!-- ===== 节点（中层）===== -->
+        <rect x="246" y="111" width="54" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1.3"/>
+        <circle cx="258" cy="121" r="7" fill="#FFE0B2"/><text x="255" y="125" font-size="9" fill="#E65100">👤</text>
+        <text x="273" y="134" font-size="10" fill="#666" text-anchor="middle">办事处内勤</text>
+        <polygon points="370,110 390,130 370,150 350,130" fill="#fff" stroke="#333" stroke-width="1.5"/>
+        <text x="370" y="134" font-size="13" fill="#333" text-anchor="middle">×</text>
+        <rect x="454" y="111" width="56" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1.3"/>
+        <circle cx="466" cy="121" r="7" fill="#E3F2FD"/><text x="463" y="125" font-size="9" fill="#1976D2">👤</text>
+        <text x="482" y="134" font-size="10" fill="#666" text-anchor="middle">工程科内勤</text>
+        <circle cx="582" cy="130" r="14" fill="none" stroke="#bbb" stroke-width="1.5"/>
+
+        <!-- ===== 节点（下层）===== -->
+        <rect x="282" y="292" width="54" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1.3"/>
+        <circle cx="294" cy="302" r="7" fill="#FFE0B2"/><text x="291" y="306" font-size="9" fill="#E65100">👤</text>
+        <text x="309" y="315" font-size="10" fill="#666" text-anchor="middle">办事处内勤</text>
+        <polygon points="410,292 430,310 410,328 390,310" fill="#fff" stroke="#333" stroke-width="1.5"/>
+        <text x="410" y="315" font-size="13" fill="#333" text-anchor="middle">×</text>
+        <rect x="494" y="292" width="56" height="36" rx="4" fill="#fff" stroke="#999" stroke-width="1.3"/>
+        <circle cx="506" cy="302" r="7" fill="#E3F2FD"/><text x="503" y="307" font-size="9" fill="#1976D2">👤</text>
+        <text x="522" y="315" font-size="10" fill="#666" text-anchor="middle">工程科内勤</text>
+        <circle cx="612" cy="310" r="14" fill="none" stroke="#bbb" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <!-- 当前节点Tab -->
+    <div id="afNodePanel" style="display:none;">
+      <div class="af-node-type">节点类型：岗位</div>
+      <table class="af-node-table">
+        <thead><tr><th>岗位编号</th><th>岗位名称</th><th>员工</th></tr></thead>
+        <tbody>
+          <tr><td>XXX</td><td>部门名称二</td><td>员工1（账号1）、员工2（账号2）、员工3（账号3）</td></tr>
+          <tr><td>XXX</td><td>部门名称三</td><td>员工1（账号1）、员工2（账号2）、员工3（账号3）</td></tr>
+          <tr><td>XXX</td><td>...</td><td>员工1（账号1）、员工2（账号2）、员工3（账号3）</td></tr>
+          <tr><td>XXX</td><td>部门名称xxx</td><td>员工1（账号1）、员工2（账号2）、员工3（账号3）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="af-footer-btn">
+    <button class="btn-quick-view" onclick="closeApprovalFlowModal()" style="color:#666;border-color:#c0c4cc;">关闭</button>
+  </div>
+</div>
+</div>
+
+<!-- ========== 审批意见查看弹窗 ========== -->
+<div class="modal-overlay" id="opinionModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span class="modal-title" id="opinionModalTitle">审批意见-张富贵</span>
+      <div class="modal-close" onclick="closeOpinionModal()">&times;</div>
+    </div>
+    <div class="modal-body">
+      <div class="opinion-content-box" id="opinionModalContent">我是备注信息...</div>
+      <div class="modal-attach-section" id="opinionModalAttachSection">
+        <div class="modal-attach-label">附件：</div>
+        <div class="modal-attach-list" id="opinionModalAttachList">
+          <div class="modal-attach-item">文件A.docx</div>
+          <div class="modal-attach-item">文件B.docx</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 添加标准商品弹窗 ===== -->
+<div class="modal-overlay" id="addStdModal" style="display:none;" onclick="if(event.target===this)closeAddStdModal()">
+  <div class="modal-content modal-lg">
+    <div class="modal-header">
+      <span class="modal-title">添加商品</span>
+      <span class="modal-close" onclick="closeAddStdModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="filter-row">
+        <div class="filter-item">
+          <label class="filter-label">商品名称</label>
+          <input type="text" class="form-ctrl filter-input" placeholder="模糊搜索" maxlength="100">
+        </div>
+        <div class="filter-item">
+          <label class="filter-label">SKU编码</label>
+          <input type="text" class="form-ctrl filter-input" placeholder="模糊搜索" maxlength="100">
+        </div>
+        <div class="filter-item">
+          <label class="filter-label">产品型号</label>
+          <input type="text" class="form-ctrl filter-input" placeholder="模糊搜索" maxlength="100">
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-primary btn-sm">查询</button>
+          <button class="btn btn-sm">重置</button>
+        </div>
+      </div>
+      <div class="product-table-wrap">
+        <table class="product-select-table">
+          <thead>
+            <tr>
+              <th style="width:40px;text-align:center;"><input type="checkbox"></th>
+              <th style="width:64px;text-align:center;">商品图片</th>
+              <th>商品名称</th>
+              <th style="width:120px;">SKU编码</th>
+              <th style="width:90px;">产品类型</th>
+              <th style="width:100px;">产品型号</th>
+              <th style="width:90px;">产品系列</th>
+              <th style="width:100px;text-align:right;">网批售价</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox"></td>
+              <td style="text-align:center;"><div class="prod-thumb">图片</div></td>
+              <td>格力 GMV-H140WL/A1 多联式空调</td>
+              <td>SKU-CEN-140A1</td>
+              <td>中央空调</td>
+              <td>GMV-H140WL/A1</td>
+              <td>GMV系列</td>
+              <td style="text-align:right;">¥ 18,500.00</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox"></td>
+              <td style="text-align:center;"><div class="prod-thumb">图片</div></td>
+              <td>格力 GMV-H280WL/A1 多联机组</td>
+              <td>SKU-MLJ-280A1</td>
+              <td>多联机</td>
+              <td>GMV-H280WL/A1</td>
+              <td>GMV系列</td>
+              <td style="text-align:right;">¥ 22,000.00</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox"></td>
+              <td style="text-align:center;"><div class="prod-thumb">图片</div></td>
+              <td>格力 FGR3.5Pd/C1N 新风机</td>
+              <td>SKU-XF-35C1N</td>
+              <td>新风</td>
+              <td>FGR3.5Pd/C1N</td>
+              <td>FGR系列</td>
+              <td style="text-align:right;">¥ 3,800.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination-bar">
+        <div class="page-info">共 3 条</div>
+        <div class="page-controls">
+          <span class="page-btn disabled">上一页</span>
+          <span class="page-btn active">1</span>
+          <span class="page-btn disabled">下一页</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeAddStdModal()">取消</button>
+      <button class="btn btn-primary" onclick="confirmAddStd()">添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 批量导入弹窗 ===== -->
+<div class="modal-overlay" id="importModal" style="display:none;" onclick="if(event.target===this)closeImportModal()">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span class="modal-title">批量添加商品</span>
+      <span class="modal-close" onclick="closeImportModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="import-notice">
+        <div class="import-notice-item">① 单次最多导入 <b>500</b> 条商品记录</div>
+        <div class="import-notice-item">② 导入将<b>覆盖</b>当前已添加的旧数据</div>
+        <div class="import-notice-item">③ <a href="#" style="color:#3b5998;text-decoration:underline;" onclick="alert('演示：下载模板')">下载批量导入模板</a></div>
+      </div>
+      <div class="import-file-zone">
+        <button class="btn" onclick="document.getElementById('importFileInput').click()">选择文件</button>
+        <button class="btn" onclick="mockUpload()">上传文件</button>
+        <input type="file" id="importFileInput" style="display:none;" accept=".xlsx,.xls">
+        <span class="import-file-name" id="importFileName">未选择文件</span>
+      </div>
+      <div class="import-result" id="importResultArea" style="display:none;">
+        <div class="import-result-row">
+          <span class="import-result-label">文件名：</span>
+          <span>批量导入模板.xlsx</span>
+        </div>
+        <div class="import-result-row">
+          <span class="import-result-label">上传进度：</span>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%;"></div></div>
+          <span class="progress-text">100%</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeImportModal()">取消</button>
+      <button class="btn btn-primary" onclick="confirmImport()">确认导入</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ==================== 审批记录toggle ====================
+function toggleRecordColumns(showAll){
+  const tbl = document.querySelector('.record-table');
+  if(!tbl) return;
+  tbl.classList.toggle('compact', !showAll);
+  const label = document.querySelector('.toggle-label-on');
+  if(label) label.textContent = showAll ? '开' : '关';
+}
+
+// ==================== 审批意见弹窗 ====================
+function showAttachModal(name,type){
+  document.getElementById('opinionModalTitle').textContent = '审批意见-'+name;
+  var contentMap = {
+    '张富贵': '我是备注信息...',
+    '李明辉': '项目资料齐全，设备配置符合要求，现场情况与申报描述一致，同意通过本次登录审批。',
+    '王芳': '已完成现场实地勘察，建筑结构、安装条件均满足设备安装要求，平面布置方案可行，同意登录。',
+    '陈建国': '经核查，该项目的消防验收报告缺失，不符合登录要求。请在补充完整相关材料后重新提交审批流程。'
+  };
+  document.getElementById('opinionModalContent').textContent = contentMap[name] || name+'的审批意见内容...';
+  var attachSec = document.getElementById('opinionModalAttachSection');
+  attachSec.style.display = (type==='inner' || name!=='张富贵') ? '' : 'none';
+  document.getElementById('opinionModal').classList.add('show');
+}
+
+function closeOpinionModal(){
+  document.getElementById('opinionModal').classList.remove('show');
+}
+
+// ==================== 审批流程弹窗 ====================
+function openApprovalFlowModal(){
+  var o=document.getElementById('afOverlay');
+  o.style.display='flex';
+  switchAfTab('flow',document.querySelector('.af-tab[data-tab="flow"]'));
+}
+function closeApprovalFlowModal(){
+  document.getElementById('afOverlay').style.display='none';
+}
+function switchAfTab(tabName,btnEl){
+  document.querySelectorAll('.af-tab').forEach(function(t){t.classList.remove('active');});
+  if(btnEl) btnEl.classList.add('active');
+  document.getElementById('afFlowPanel').style.display=tabName==='flow'?'block':'none';
+  document.getElementById('afNodePanel').style.display=tabName==='node'?'block':'none';
+}
+
+// ==================== 初始化 ====================
+document.addEventListener('DOMContentLoaded', function(){
+  toggleRecordColumns(true);
+});
+</script>
+
+<script src="../../00_入口/页面跳转.js"></script>
+<script defer src="../../00_入口/WPS文档链接.js"></script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>用户端-首页</title>
+  <style>
+    :root{color-scheme:light;--blue:#1677ff;--ink:#172338;--muted:#667389;--line:#e7ebf1;--surface:#f3f4f6}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;background:var(--surface);color:var(--ink);font:14px/1.5 "Microsoft YaHei",sans-serif}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    .bar{background:#fff;border-bottom:1px solid var(--line)}
+    .bar-inner,.dashboard{width:min(1200px,100%);margin:auto;padding-inline:20px}
+    .bar-inner{display:flex;align-items:center;min-height:72px;gap:30px}
+    .utility{background:#202633;color:#e7ebf2;font-size:12px}
+    .utility .bar-inner{min-height:32px;justify-content:space-between;gap:12px}
+    .utility-links{white-space:nowrap;color:#d1d8e3}
+    .main-nav{border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:700;color:#124b88;white-space:nowrap}
+    .gree-logo{font-style:italic;color:#1359ac;font-size:25px;letter-spacing:-1.3px}
+    .cart{margin-inline-start:auto;color:#e85219;border:1px solid #f9a17e;border-radius:5px;padding:6px 10px;white-space:nowrap}
+    .tabs{display:flex;flex-wrap:wrap;gap:22px}
+    .tabs button{background:transparent;border:0;border-bottom:2px solid transparent;padding:12px 5px;color:var(--ink);white-space:nowrap}
+    .tabs button[aria-selected=true]{color:#0958d9;border-color:var(--blue);font-weight:600}
+    .top-tabs button{padding:16px 12px;font-size:16px}
+    .dashboard{display:grid;grid-template-columns:minmax(0,1fr) clamp(196px,23%,284px);align-items:start;gap:16px;padding-block:22px 34px}
+    .primary-column{min-width:0}
+    h1,h2,h3,p{margin:0}
+    h2{margin:0 0 10px;font-size:17px}
+    h3{font-size:14px}
+    .block+.block{margin-top:24px}
+    .surface{background:#fff;border:1px solid #edf0f4;border-radius:8px}
+    .shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 4px}
+    .shortcut{display:grid;justify-items:center;align-content:start;gap:8px;min-height:96px;border:0;background:none;color:#0958d9;padding:12px 4px;text-align:center;line-height:1.35}
+    .shortcut:hover:not(:disabled){background:#f0f6ff;border-radius:6px}
+    .shortcut:disabled{cursor:default;color:#697582}
+    .shortcut-icon{position:relative;display:grid;place-items:center;width:34px;height:34px;margin:0 0 2px;border-radius:7px;background:linear-gradient(145deg,#0865ed,#64a0ff);color:#fff;font:700 22px/1 sans-serif;box-shadow:4px -4px #ff7c3b}
+    .shortcut:disabled .shortcut-icon{opacity:.45}
+    .shortcut small{color:#697582}
+    .search-box{background:#e9ebf8;border-radius:6px;padding:16px;margin-bottom:18px}
+    .search-form{display:flex;min-width:0}
+    .search-form input{min-width:0;width:100%;height:34px;border:1px solid #d7deea;border-radius:5px 0 0 5px;background:#fff;padding:0 9px;color:inherit}
+    .search-form button,.primary{color:#fff;background:var(--blue);border:1px solid var(--blue);padding:5px 12px;white-space:nowrap}
+    .search-form button{border-radius:0 5px 5px 0}
+    .hint{color:var(--muted);margin-top:7px;font-size:12px}
+    .lists{padding:0 12px 12px}
+    .list-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:3px 0 9px}
+    .list-toolbar .tabs{gap:14px}
+    .part-tabs{border-bottom:1px solid var(--line);margin-bottom:10px}
+    .record{overflow:hidden;border:1px solid #e2e8ef;border-radius:7px;margin-bottom:8px}
+    .record:last-child{margin-bottom:0}
+    .record header{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;background:#f5f7fa;padding:8px 10px;color:#35445a}
+    .record header strong{font-size:13px;overflow-wrap:anywhere}
+    .badge,.status{border-radius:12px;padding:2px 6px;font-size:12px;white-space:nowrap}
+    .badge{background:#e9eef8;color:#20508d}
+    .login{font-size:12px;color:#087a55}
+    .date{margin-inline-start:auto;color:var(--muted);font-size:12px}
+    .record-body{display:grid;grid-template-columns:minmax(115px,1fr) auto auto;align-items:center;gap:10px;padding:12px 10px;min-height:70px}
+    .record-body h3{overflow-wrap:anywhere}
+    .record-body p,.record-body small{color:var(--muted)}
+    .record-summary{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;font-size:12px}
+    .status{background:#e6f4ff;color:#0958b6}
+    .status.rejected{background:#fff0f2;color:#a80d26}
+    .status.closed{background:#f0f0f0;color:#595959}
+    .operations{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px 7px;max-width:126px}
+    .text-button{border:0;background:none;color:#0958d9;padding:2px 0;white-space:nowrap}
+    .text-button:hover{text-decoration:underline}
+    .rejection{border-top:1px solid #ffe0b3;background:#fff7e7;color:#a12b11;padding:6px 10px;font-size:12px}
+    .empty{color:var(--muted);text-align:center;padding:22px}
+    aside{display:grid;gap:12px}
+    aside .surface{padding:14px}
+    .balance{border-radius:7px;background:linear-gradient(120deg,#fbe5b9,#fcf8df);color:#865010;margin:12px 0;padding:10px}
+    .balance strong{display:block;margin-top:5px;letter-spacing:.12em}
+    .metrics h3{margin-top:12px}
+    .metrics-grid{display:flex;justify-content:space-around;gap:4px;margin-top:7px;text-align:center}
+    .metrics-grid span{font-size:11px;color:var(--muted)}
+    .metrics-grid strong{display:block;color:#1668dc;font-size:16px}
+    .announcements .tabs{gap:12px}
+    .announcements p{padding-top:9px;color:var(--muted);font-size:12px}
+    dialog{max-width:min(440px,calc(100% - 32px));min-width:min(310px,calc(100% - 32px));border:1px solid var(--line);border-radius:8px;padding:18px 20px;color:inherit}
+    dialog::backdrop{background:#14213965}
+    dialog p{margin:8px 0 16px}
+    dialog footer{display:flex;justify-content:flex-end;gap:8px}
+    dialog button{border:1px solid #d9dfe9;border-radius:5px;background:#fff;padding:5px 13px;color:inherit}
+    dialog .primary{background:var(--blue);color:white;border-color:var(--blue)}
+    @media(max-width:850px){.bar-inner,.dashboard{padding-inline:12px}.dashboard{gap:10px}.shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}.record-body{grid-template-columns:minmax(0,1fr) auto}.operations{grid-column:1/-1;max-width:none}}
+    @media(max-width:630px){.dashboard{grid-template-columns:minmax(0,1fr)}.bar-inner{gap:16px}.top-tabs{gap:7px}.shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}.utility-links{overflow:hidden;text-overflow:ellipsis}.cart{display:none}}
+  </style>
+  <script defer src="../../00_入口/页面跳转.js"></script>
+  <script defer src="../../00_入口/WPS文档链接.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="utility"><div class="bar-inner"><span>格力 · 让世界爱上中国造　|　格力网批首页</span><span class="utility-links">V6600016　|　消息中心　客户服务　购物车　|　下载移动端</span></div></div>
+    <div class="main-nav"><div class="bar-inner">
+      <div class="brand"><span class="gree-logo">GREE</span><span>格力网批</span></div>
+      <span class="hint" aria-hidden="true">活动　零售</span>
+      <div class="tabs top-tabs" role="tablist" aria-label="用户端首页">
+        <button id="engineering-tab" type="button" role="tab" aria-controls="engineering" aria-selected="false" tabindex="-1" data-mode="engineering">工程</button>
+        <button id="project-tab" type="button" role="tab" aria-controls="project" aria-selected="true" data-mode="project">项目</button>
+      </div>
+      <span class="cart">🛒 购物车　①</span>
+    </div></div>
+  </header>
+  <main class="dashboard">
+    <div class="primary-column">
+      <section id="engineering" role="tabpanel" aria-labelledby="engineering-tab" hidden>
+        <section class="block">
+          <h2>工程待办</h2>
+          <div class="surface shortcuts" id="engineering-shortcuts"></div>
+        </section>
+        <section class="block">
+          <h2>工程清单</h2>
+          <div class="surface lists">
+            <div class="list-toolbar">
+              <div class="tabs" role="tablist" aria-label="工程清单筛选">
+                <button type="button" role="tab" aria-selected="true" data-filter="recent">近期项目</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="large">大额项目</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="exception">异常项目</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="all">全部</button>
+              </div>
+              <form class="search-form" id="engineering-search" role="search">
+                <input type="search" name="keyword" aria-label="搜索工程清单" placeholder="请输入关键词">
+                <button>搜索</button>
+              </form>
+            </div>
+            <div id="engineering-records" aria-live="polite"></div>
+          </div>
+        </section>
+      </section>
+      <section id="project" role="tabpanel" aria-labelledby="project-tab">
+        <div class="search-box">
+          <form class="search-form" id="project-search" role="search">
+            <input type="search" name="keyword" aria-label="搜索项目及工程单据" placeholder="请输入单号、经销商、使用单位或项目名称">
+            <button>搜索</button>
+          </form>
+          <p class="hint">支持搜索工程项目单、批价单、工程单和工程备货。</p>
+        </div>
+        <section class="block">
+          <h2>工程待办</h2>
+          <div class="surface shortcuts" id="project-shortcuts"></div>
+        </section>
+        <section class="block surface lists">
+          <div class="tabs part-tabs" role="tablist" aria-label="项目首页单据类型">
+            <button type="button" role="tab" aria-selected="true" data-kind="project">项目单(99+)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-kind="price">批价单(99+)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-kind="engineering">工程单(99+)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-kind="stock">工程备货(99+)</button>
+          </div>
+          <h2 id="search-heading" hidden></h2>
+          <div id="project-records" aria-live="polite"></div>
+        </section>
+      </section>
+    </div>
+    <aside aria-label="账户与事项">
+      <section class="surface">
+        <h3>Hi, V6600016</h3>
+        <p class="hint">浙江老城测试销售公司</p>
+        <div class="balance">货款账户余额<strong>********</strong></div>
+        <div class="metrics" id="metrics"></div>
+      </section>
+      <section class="surface metrics" id="warehouse">
+        <h3>仓储费事项</h3>
+        <div class="metrics-grid"><span><strong>0.00</strong>预计收费金额</span><span><strong>0</strong>未提货数量</span></div>
+      </section>
+      <section class="surface announcements">
+        <div class="tabs" role="tablist" aria-label="公告与系统信息">
+          <button type="button" role="tab" aria-selected="true" data-message="公告">公告</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-message="系统信息">系统信息</button>
+        </div>
+        <p id="announcement">测试公告附件</p>
+      </section>
+    </aside>
+  </main>
+  <dialog id="feedback" aria-labelledby="feedback-title">
+    <form method="dialog">
+      <h2 id="feedback-title"></h2>
+      <p id="feedback-text"></p>
+      <footer><button type="submit" value="cancel" id="feedback-cancel">取消</button><button type="submit" value="confirm" class="primary" id="feedback-confirm">确定</button></footer>
+    </form>
+  </dialog>
+  <script>
+    const routes = {
+      newProject:'用户端-新建工程项目单',
+      newPrice:'用户端-新建工程批价单',
+      projects:'用户端-工程项目单列表',
+      prices:'用户端-批价单列表',
+      pickup:'用户端-批价单-去提货',
+      projectDetail:'用户端-工程项目单详情',
+      priceDetail:'用户端-批价单详情'
+    };
+    const shortcuts = {
+      engineering:[
+        ['新建工程','＋'],['新建周转机','↻'],['工程提货','✓'],['提交工程资料','↑'],['工程保证金','¥'],
+        ['收差查询','⌕'],['全部工程','▤','all'],['样板工程申报','≡','disabled'],
+        ['项目授权申请','✓','disabled'],['申请商务支持资料','▣','disabled']
+      ],
+      project:[
+        ['新建工程项目单','＋','newProject'],['新建批价单','↻','newPrice'],['新增工程备货','✓'],
+        ['批价单提货','↑','pickup'],['全部工程项目单','¥','projects'],['全部批价单','⌕','prices'],
+        ['全部工程单','▤','engineering'],['全部工程备货','≡','stock']
+      ]
+    };
+    const dealer = '浙江老城测试销售公司';
+    const records = {
+      project:[
+        {no:'粤东GCDT202606250001', name:'某商业综合体空调项目', dealer:'珠海华鸿电器销售有限公司', category:'中央空调', date:'2026-06-25 09:30', status:'跟进中', bought:0, shipped:0, priceAllowed:true},
+        {no:'粤东GCDT202606260010', name:'深圳前海某写字楼多联机采购项目', category:'多联机', date:'2026-06-26 10:20', status:'审批中', subtype:'工程登录', bought:0, shipped:0},
+        {no:'粤东GCDT202606240002', name:'深圳前海某写字楼多联机采购项目', category:'多联机', date:'2026-06-24 14:15', status:'已驳回', bought:0, shipped:0, validity:'剩余 1 天可重提', rejection:'设备清单中型号与工程项目单不一致，请核对后重新提交。'},
+        {no:'粤东GCDT202606150007', name:'佛山某医院空调工程项目', category:'中央空调', date:'2026-06-15 09:20', status:'跟进中', bought:0, shipped:0}
+      ],
+      price:[
+        {no:'粤东GCDT202606250001-PJ01', name:'汕头市某中学空调改造项目', category:'中央空调', date:'2026-06-25 09:30', status:'审批中', subtype:'价格审批', bought:0, shipped:0},
+        {no:'粤东GCDT202606240002-PJ01', name:'深圳前海某写字楼多联机采购项目', category:'多联机', date:'2026-06-24 14:15', status:'已驳回', bought:0, shipped:0, validity:'剩余 1 天可重提', rejection:'设备清单中型号与工程项目单不一致，请核对后重新提交。'},
+        {no:'粤东GCDT202606150007-PJ02', name:'佛山某医院空调工程项目', category:'中央空调', date:'2026-06-15 09:20', status:'待提货', bought:0, shipped:0, validity:'有效期至 2026-07-12'},
+        {no:'安徽-GCDT2026-06220001-PJ01', name:'珠海横琴新区中央空调设备采购', category:'中央空调', status:'部分提货', bought:100, shipped:60}
+      ],
+      engineering:[
+        {no:'GC41202503260003', name:'测试省外工程单xf003', category:'常规', date:'2025-03-26 09:22:17', status:'工程已失效', subtype:'未开始', user:'测试省外工程单xf003', buyer:'测试', filters:['recent','exception']},
+        {no:'GC41202503260002', name:'测试省外工程单xf002', category:'常规', date:'2025-03-26 09:15:32', status:'审批中', user:'测试省外工程单xf002', buyer:'测试', filters:['recent','large']},
+        {no:'XG2111188-001', name:'希望小学A项目', category:'常规', status:'登录成功', user:'希望小学', bought:100, shipped:100, filters:['large']}
+      ],
+      stock:[
+        {no:'备供-2026-06220001', name:'备供应项目', category:'工程备货', status:'待提货', shipped:5},
+        {no:'备供-2026-06220002', name:'备供应项目', category:'工程备货', status:'部分提货', shipped:25},
+        {no:'备供-2026-06220003', name:'备供应项目', category:'工程备货', status:'已完结', shipped:100}
+      ]
+    };
+    const orderTypes = {project:'项目单',price:'批价单',engineering:'工程单',stock:'工程备货'};
+    const byId = id => document.getElementById(id);
+    const feedback = byId('feedback');
+    const preference = 'commercial-home-pc-mode';
+    const closedKey = 'commercial-home-pc-closed';
+    const query = new URLSearchParams(location.search);
+    const closedOrders = new Set();
+    try {
+      for (const key of JSON.parse(sessionStorage.getItem(closedKey) || '[]')) closedOrders.add(key);
+    } catch {}
+    for (const [type, orders] of Object.entries(records)) {
+      for (const order of orders) {
+        if (closedOrders.has(type + ':' + order.no)) order.status = '已关闭';
+      }
+    }
+    let kind = 'project';
+    let filter = 'recent';
+    let projectKeyword = '';
+    let engineeringKeyword = '';
+
+    function selectTab(tabs, active) {
+      for (const tab of tabs.querySelectorAll('[role=tab]')) {
+        tab.setAttribute('aria-selected', String(tab === active));
+        tab.tabIndex = tab === active ? 0 : -1;
+      }
+    }
+
+    function setMode(mode) {
+      mode = mode === 'engineering' ? mode : 'project';
+      selectTab(document.querySelector('.top-tabs'), byId(mode + '-tab'));
+      for (const panel of document.querySelectorAll('[role=tabpanel]')) panel.hidden = panel.id !== mode;
+      byId('warehouse').hidden = mode !== 'engineering';
+      const orderGroups = mode === 'engineering' ? ['工程单事项'] : ['工程项目事项','批价单事项'];
+      byId('metrics').replaceChildren(...[...orderGroups,'订单事项'].map(title => {
+        const group = document.createElement('section');
+        const names = title === '订单事项' ? ['待付款','待发货','待签收'] : ['审批中','待商家处理','已完结'];
+        const values = title === '订单事项' ? [0,2390,808] : [1956,43,2087];
+        group.innerHTML = '<h3>' + title + '</h3><div class="metrics-grid">' +
+          names.map((name,index) => '<span><strong>' + values[index] + '</strong>' + name + '</span>').join('') + '</div>';
+        return group;
+      }));
+      try { sessionStorage.setItem(preference, mode); } catch {}
+    }
+
+    function showFeedback(label, message, confirmAction) {
+      byId('feedback-title').textContent = label;
+      byId('feedback-text').textContent = message;
+      byId('feedback-cancel').hidden = !confirmAction;
+      feedback.returnValue = '';
+      feedback.onclose = () => {
+        if (feedback.returnValue === 'confirm') confirmAction?.();
+      };
+      feedback.showModal();
+    }
+
+    function go(action, context) {
+      CommercialNavigation.go(routes[action], context);
+    }
+
+    function selectKind(next, scroll = false) {
+      kind = next;
+      projectKeyword = '';
+      byId('project-search').elements.keyword.value = '';
+      selectTab(document.querySelector('.part-tabs'), document.querySelector('[data-kind="' + next + '"]'));
+      renderProject();
+      if (scroll) byId('project-records').scrollIntoView({block:'nearest'});
+    }
+
+    function renderShortcuts(mode) {
+      const container = byId(mode + '-shortcuts');
+      for (const [label, icon, action] of shortcuts[mode]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'shortcut';
+        button.innerHTML = '<span class="shortcut-icon" aria-hidden="true">' + icon + '</span><span>' + label + '</span>';
+        if (action === 'disabled') {
+          button.disabled = true;
+          button.insertAdjacentHTML('beforeend','<small>敬请期待</small>');
+        } else {
+          button.addEventListener('click', () => {
+            if (routes[action]) go(action);
+            else if (action === 'all') {
+              applyEngineeringFilter(action);
+              byId('engineering-records').scrollIntoView({block:'nearest'});
+            } else if (action) selectKind(action, true);
+            else showFeedback(label, label === '新增工程备货' ? '暂无新建工程备货原型。' : '当前 Axure 导出未提供此入口的目标页面。');
+          });
+        }
+        container.append(button);
+      }
+    }
+
+    function matches(record, keyword) {
+      if (!keyword) return true;
+      const matchesText = [record.name,record.user,record.dealer || dealer].some(value => value?.toLowerCase().includes(keyword));
+      return record.no.toLowerCase() === keyword || matchesText;
+    }
+
+    function createCard(type, record, classic = false) {
+      const closed = record.status === '已关闭';
+      const newMode = type === 'project' || type === 'price';
+      const context = {no:record.no,name:record.name,status:record.status};
+      const article = document.createElement('article');
+      article.className = 'record';
+      const isRejected = record.status === '已驳回';
+      const badge = newMode || classic ? record.category : orderTypes[type];
+      const counts = record.bought === undefined && record.shipped === undefined ? '' :
+        [record.bought === undefined ? '' : '购买数量 ' + record.bought, record.shipped === undefined ? '' : '发货数量 ' + record.shipped].filter(Boolean).join('　');
+      article.innerHTML =
+        '<header><strong>' + record.no + '</strong><span class="badge">' + badge + '</span>' +
+        (type === 'project' ? '<span class="login">登录顺序：1 登录成功</span>' : '') +
+        (record.date ? '<span class="date">' + (classic ? '登录时间：' : '创建：') + record.date + '</span>' : '') + '</header>' +
+        '<div class="record-body"><div><h3>' + record.name + '</h3>' +
+        (classic && record.user ? '<p>使用单位：' + record.user + '</p>' : '') +
+        (record.buyer ? '<p>采购单位：' + record.buyer + '</p>' : '') +
+        (record.validity && !closed ? '<small>' + record.validity + '</small>' : '') +
+        '</div><div class="record-summary">' + counts + '<span class="status ' +
+        (isRejected ? 'rejected' : closed || record.status === '工程已失效' ? 'closed' : '') + '">' + record.status + '</span>' +
+        (record.subtype && !closed ? '<small>' + record.subtype + '</small>' : '') +
+        '</div><div class="operations"></div></div>' +
+        (record.rejection && isRejected ? '<p class="rejection">驳回原因：' + record.rejection + '</p>' : '');
+      function addOperation(label, action) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'text-button';
+        button.textContent = label;
+        button.addEventListener('click', action);
+        article.querySelector('.operations').append(button);
+      }
+      if (!newMode) {
+        addOperation('查看', () => showFeedback(orderTypes[type] + ' ' + record.no, record.name + ' · ' + record.status));
+        return article;
+      }
+      const detail = type === 'project' ? 'projectDetail' : 'priceDetail';
+      const editor = type === 'project' ? 'newProject' : 'newPrice';
+      if (isRejected) addOperation('重新提交', () => go(editor, {...context,scene:'reject'}));
+      if (type === 'price' && ['待提货','部分提货'].includes(record.status)) addOperation('去提货', () => go('pickup',context));
+      if (type === 'project' && record.priceAllowed && !closed) {
+        addOperation('申请批价单', () => go('newPrice',{projectNo:record.no}));
+      }
+      addOperation('查看', () => go(detail,context));
+      addOperation('复制新建', () => go(editor,{...context,scene:'copy'}));
+      if (!closed && record.bought === 0) {
+        const label = type === 'project' ? '放弃登录' : '放弃提货';
+        addOperation(label, () => showFeedback(label, '确定' + label + '吗？此操作无法撤销。', () => {
+          record.status = '已关闭';
+          closedOrders.add(type + ':' + record.no);
+          try { sessionStorage.setItem(closedKey, JSON.stringify([...closedOrders])); } catch {}
+          renderProject();
+        }));
+      }
+      return article;
+    }
+
+    function fillRecords(target, entries, classic = false) {
+      if (entries.length) {
+        target.replaceChildren(...entries.map(([type, record]) => createCard(type,record,classic)));
+        return;
+      }
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = '暂无匹配单据';
+      target.replaceChildren(empty);
+    }
+
+    function renderProject() {
+      const types = projectKeyword ? Object.keys(records) : [kind];
+      const entries = types.flatMap(type => records[type].filter(record => matches(record,projectKeyword)).map(record => [type,record]));
+      const heading = byId('search-heading');
+      heading.hidden = !projectKeyword;
+      heading.textContent = projectKeyword ? '搜索结果（' + entries.length + '）' : '';
+      fillRecords(byId('project-records'),entries);
+    }
+
+    function renderEngineering() {
+      const entries = records.engineering.filter(record =>
+        (filter === 'all' || record.filters.includes(filter)) && matches(record,engineeringKeyword)
+      ).map(record => ['engineering',record]);
+      fillRecords(byId('engineering-records'),entries,true);
+    }
+
+    function applyEngineeringFilter(next) {
+      filter = next;
+      const tab = document.querySelector('[data-filter="' + next + '"]');
+      selectTab(tab.parentElement,tab);
+      renderEngineering();
+    }
+
+    document.querySelectorAll('[role=tablist]').forEach(tabs => {
+      tabs.addEventListener('click', event => {
+        const tab = event.target.closest('[role=tab]');
+        if (!tab) return;
+        selectTab(tabs,tab);
+        if (tab.dataset.mode) setMode(tab.dataset.mode);
+        if (tab.dataset.kind) selectKind(tab.dataset.kind);
+        if (tab.dataset.filter) applyEngineeringFilter(tab.dataset.filter);
+        if (tab.dataset.message) byId('announcement').textContent = tab.dataset.message === '公告' ? '测试公告附件' : '暂无系统信息';
+      });
+      tabs.addEventListener('keydown', event => {
+        if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+        const tabList = [...tabs.querySelectorAll('[role=tab]')];
+        const index = tabList.indexOf(event.target);
+        if (index < 0) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabList.length - 1 :
+          (index + (event.key === 'ArrowRight' ? 1 : -1) + tabList.length) % tabList.length;
+        tabList[next].focus();
+        tabList[next].click();
+      });
+    });
+    byId('project-search').addEventListener('submit', event => {
+      event.preventDefault();
+      projectKeyword = event.currentTarget.elements.keyword.value.trim().toLowerCase();
+      renderProject();
+      if (projectKeyword) byId('search-heading').scrollIntoView({block:'start'});
+    });
+    byId('engineering-search').addEventListener('submit', event => {
+      event.preventDefault();
+      engineeringKeyword = event.currentTarget.elements.keyword.value.trim().toLowerCase();
+      renderEngineering();
+    });
+    let initialMode = query.get('tab');
+    try { initialMode ||= sessionStorage.getItem(preference); } catch {}
+    setMode(initialMode);
+    renderShortcuts('engineering');
+    renderShortcuts('project');
+    renderProject();
+    renderEngineering();
+  </script>
+</body>
+</html>

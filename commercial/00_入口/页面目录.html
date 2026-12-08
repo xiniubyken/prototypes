@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>商用工程页面导航</title>
+  <style>
+    :root{font-family:Inter,"Microsoft YaHei",sans-serif;color:#182230;background:#f5f7fa;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}.topbar{background:#fff;border-bottom:1px solid #e3e8ef}
+    .topbar-inner{max-width:1180px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:10px;background:#174ea6;color:#fff;display:grid;place-items:center;font-size:19px;font-weight:700}
+    h1{font-size:20px;line-height:1.3;margin:0;font-weight:650}.sub{font-size:12px;color:#728096;margin-top:3px}.demo-link{font-size:13px;color:#175cd3;text-decoration:none;white-space:nowrap}.demo-link:hover{text-decoration:underline}
+    main{max-width:1180px;margin:auto;padding:26px 24px 48px}.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+    .role-tabs,.device-tabs{display:flex;padding:4px;background:#e9eef5;border-radius:9px;gap:3px}.role-tab,.device-tab{border:0;background:transparent;border-radius:6px;padding:9px 16px;color:#536277;font:inherit;font-size:13px;cursor:pointer}
+    .role-tab[aria-selected="true"],.device-tab[aria-selected="true"]{background:#fff;color:#172b4d;box-shadow:0 1px 3px #172b4d1c}
+    .search{height:40px;flex:1;min-width:220px;max-width:430px;border:1px solid #d6deea;border-radius:8px;background:#fff;padding:0 12px;font:inherit;font-size:13px;outline:none}
+    .search:focus{border-color:#528bdf;box-shadow:0 0 0 3px #dceaff}.summary{margin-left:auto;font-size:12px;color:#728096}
+    .section[hidden]{display:none}.section-heading{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}.section-heading h2{font-size:15px;margin:0;font-weight:650}.count{font-size:12px;color:#7c899b}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.page-link{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:#fff;border:1px solid #e5eaf1;border-radius:8px;color:#25354a;text-decoration:none;font-size:13px;line-height:1.4;transition:border-color .15s,box-shadow .15s}
+    .page-link:hover{border-color:#9cbce8;box-shadow:0 2px 8px #142d4b0d}.page-link span:first-child{overflow-wrap:anywhere}.open{flex:none;color:#8a97a8;font-size:11px}
+    .empty{display:none;padding:32px;text-align:center;color:#728096;background:#fff;border:1px solid #e5eaf1;border-radius:8px}.empty.show{display:block}
+    .resources{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid #e0e6ee;margin-top:32px;padding-top:18px}.resources a{font-size:12px;color:#52647c;text-decoration:none;padding:7px 10px;background:#eaf0f7;border-radius:6px}
+    .resources[hidden]{display:none}.resources a:hover{color:#175cd3;background:#e3edfb}@media(max-width:700px){.topbar-inner{padding:16px}main{padding:18px 16px 36px}.summary{width:100%;margin-left:0}.grid{grid-template-columns:1fr}}
+  
+    .section{display:grid;grid-template-columns:188px minmax(0,1fr);align-items:start;gap:20px}
+    .menu,.group{background:#fff;border:1px solid #e5eaf1;border-radius:8px}
+    .menu{position:sticky;top:14px;padding:8px}
+    .menu a{display:block;color:#263951;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:13px}
+    .menu a:hover,.menu a:focus-visible{color:#175cd3;background:#e8f2ff}
+    .group{padding:16px 18px;margin-bottom:12px;scroll-margin-top:12px}
+    .group h2{font-size:16px;margin:0 0 9px}.branch h3{font-size:13px;margin:13px 0 3px;color:#53657d}
+    .branch ul{padding-left:14px;margin:0;list-style:none;border-left:1px solid #e3eaf3}
+    .branch li{position:relative;margin:3px 0}
+    .branch li::before{content:"";height:1px;width:8px;background:#e3eaf3;position:absolute;left:-14px;top:16px}
+    .group .page-link{min-height:32px;max-width:520px;border:0;border-radius:5px;padding:5px 7px;box-shadow:none}
+    .group .page-link:hover,.group .page-link:focus-visible{background:#eaf3ff;color:#175cd3}
+    .group .page-link span{font-size:11px;color:#71839a}
+    [hidden]{display:none!important}
+    @media(max-width:700px){.section{grid-template-columns:1fr;gap:12px}.menu{position:static;display:flex;flex-wrap:wrap}.group{padding:13px 14px}}
+    .reference-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <div class="brand"><div class="mark" aria-hidden="true">商</div><div><h1>商用工程页面目录</h1></div></div>
+    <nav class="reference-links" aria-label="项目导航"><a class="demo-link" href="流程参考.html">流程参考</a><a class="demo-link" href="index.html">返回系统首页</a></nav>
+  </div></header>
+  <main>
+    <div class="toolbar">
+      <div class="role-tabs" role="tablist" aria-label="使用端">
+        <button class="role-tab" type="button" role="tab" aria-selected="true" data-role="admin">管理端</button><button class="role-tab" type="button" role="tab" aria-selected="false" data-role="user">用户端</button>
+      </div>
+      <div class="device-tabs" role="tablist" aria-label="设备类型">
+        <button class="device-tab" type="button" role="tab" aria-selected="true" data-device="pc">PC</button>
+        <button class="device-tab" type="button" role="tab" aria-selected="false" data-device="mobile">移动端</button>
+      </div>
+      <input class="search" id="search" type="search" placeholder="搜索页面名称" aria-label="搜索页面名称">
+      <span class="summary" id="summary"></span>
+    </div>
+<section class="section" data-section="admin-pc" hidden><nav class="menu" aria-label="业务菜单"><a href="#admin-pc-group-1" data-group="admin-pc-group-1">工程项目单</a><a href="#admin-pc-group-2" data-group="admin-pc-group-2">批价单</a><a href="#admin-pc-group-3" data-group="admin-pc-group-3">工程审批</a><a href="#admin-pc-group-4" data-group="admin-pc-group-4">关联项目单</a><a href="#admin-pc-group-5" data-group="admin-pc-group-5">参数配置</a><a href="#admin-pc-group-6" data-group="admin-pc-group-6">系统设置</a></nav><div class="groups"><section class="group" id="admin-pc-group-1"><h2>工程项目单</h2><div class="branch"><h3>列表与申请</h3><ul><li><a class="page-link" href="../10_管理端/PC/管理端-工程项目列表.html" data-name="管理端-工程项目列表 工程项目列表 工程项目列表">工程项目列表<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-代建项目单.html" data-name="管理端-代建项目单 代建项目单 代建项目单">代建项目单<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-申请作废.html" data-name="管理端-申请作废 申请作废 申请作废">申请作废<span aria-hidden="true">↗</span></a></li></ul></div><div class="branch"><h3>详情与审批进度</h3><ul><li><a class="page-link" href="../10_管理端/PC/管理端-工程项目单详情.html" data-name="管理端-工程项目单详情 工程项目单详情 工程项目单详情">工程项目单详情<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-审批进度-工程登录.html" data-name="管理端-审批进度-工程登录 审批进度-工程登录 审批进度-工程登录">审批进度-工程登录<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-审批进度-登录延期.html" data-name="管理端-审批进度-登录延期 审批进度-登录延期 审批进度-登录延期">审批进度-登录延期<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-审批进度-解除地址限制.html" data-name="管理端-审批进度-解除地址限制 审批进度-解除地址限制 审批进度-解除地址限制">审批进度-解除地址限制<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-审批进度-工程作废.html" data-name="管理端-审批进度-工程作废 审批进度-工程作废 审批进度-工程作废">审批进度-工程作废<span aria-hidden="true">↗</span></a></li></ul></div></section><section class="group" id="admin-pc-group-2"><h2>批价单</h2><div class="branch"><h3>列表与申请</h3><ul><li><a class="page-link" href="../10_管理端/PC/管理端-批价单列表.html" data-name="管理端-批价单列表 批价单列表 批价单列表">批价单列表<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-批价单代客申请.html" data-name="管理端-批价单代客申请 批价单代客申请 批价单代客申请">批价单代客申请<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-新建二次批价.html" data-name="管理端-新建二次批价 新建二次批价 新建二次批价">新建二次批价<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-批价单申请作废.html" data-name="管理端-批价单申请作废 批价单申请作废 批价单申请作废">批价单申请作废<span aria-hidden="true">↗</span></a></li></ul></div><div class="branch"><h3>详情与审批进度</h3><ul><li><a class="page-link" href="../10_管理端/PC/管理端-批价单详情.html" data-name="管理端-批价单详情 批价单详情 批价单详情">批价单详情<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-批价单-审批进度-工程批价.html" data-name="管理端-批价单-审批进度-工程批价 批价单-审批进度-工程批价 批价单-审批进度-工程批价">批价单-审批进度-工程批价<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-批价单-审批进度-二次批价.html" data-name="管理端-批价单-审批进度-二次批价 批价单-审批进度-二次批价 批价单-审批进度-二次批价">批价单-审批进度-二次批价<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-审批进度-提货延期.html" data-name="管理端-审批进度-提货延期 审批进度-提货延期 审批进度-提货延期">审批进度-提货延期<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-审批进度-批价单作废.html" data-name="管理端-审批进度-批价单作废 审批进度-批价单作废 审批进度-批价单作废">审批进度-批价单作废<span aria-hidden="true">↗</span></a></li></ul></div></section><section class="group" id="admin-pc-group-3"><h2>工程审批</h2><div class="branch"><h3>审批列表</h3><ul><li><a class="page-link" href="../10_管理端/PC/管理端-工程审批.html" data-name="管理端-工程审批 工程审批 工程审批">工程审批<span aria-hidden="true">↗</span></a></li></ul></div><div class="branch"><h3>登录审批</h3><ul><li><a class="page-link" href="../10_管理端/PC/管理端-非跨区审批页.html" data-name="管理端-非跨区审批页 非跨区审批页 非跨区审批页">非跨区审批页<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../10_管理端/PC/管理端-非跨区审批页_查看版.html" data-name="管理端-非跨区审批页_查看版 非跨区审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a></li></ul></li><li><a class="page-link" href="../10_管理端/PC/管理端-省内跨区审批页.html" data-name="管理端-省内跨区审批页 省内跨区审批页 省内跨区审批页">省内跨区审批页<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../10_管理端/PC/管理端-省内跨区审批页_查看版.html" data-name="管理端-省内跨区审批页_查看版 省内跨区审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a></li></ul></li><li><a class="page-link" href="../10_管理端/PC/管理端-省外跨区审批页.html" data-name="管理端-省外跨区审批页 省外跨区审批页 省外跨区审批页">省外跨区审批页<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../10_管理端/PC/管理端-省外跨区审批页_查看版.html" data-name="管理端-省外跨区审批页_查看版 省外跨区审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a></li></ul></li><li><a class="page-link" href="../10_管理端/PC/管理端-登录延期审批页.html" data-name="管理端-登录延期审批页 登录延期审批页 登录延期审批页">登录延期审批页<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../10_管理端/PC/管理端-登录延期审批页_查看版.html" data-name="管理端-登录延期审批页_查看版 登录延期审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a></li></ul></li><li><a class="page-link" href="../10_管理端/PC/管理端-解除地址限制审批页.html" data-name="管理端-解除地址限制审批页 解除地址限制审批页 解除地址限制审批页">解除地址限制审批页<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../10_管理端/PC/管理端-解除地址限制审批页_查看版.html" data-name="管理端-解除地址限制审批页_查看版 解除地址限制审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a></li></ul></li><li><a class="page-link" href="../10_管理端/PC/管理端-作废审批页.html" data-name="管理端-作废审批页 作废审批页 作废审批页">作废审批页<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../10_管理端/PC/管理端-作废审批页_查看版.html" data-name="管理端-作废审批页_查看版 作废审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a></li></ul></li></ul></div><div class="branch"><h3>价格审批</h3><ul><li><a class="page-link" href="../10_管理端/PC/管理端-批价单审批页.html" data-name="管理端-批价单审批页 批价单审批页 批价单审批页">批价单审批页<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../10_管理端/PC/管理端-批价单审批页_查看版.html" data-name="管理端-批价单审批页_查看版 批价单审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a></li></ul></li><li><a class="page-link" href="../10_管理端/PC/管理端-二次批价审批页.html" data-name="管理端-二次批价审批页 二次批价审批页 二次批价审批页">二次批价审批页<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../10_管理端/PC/管理端-二次批价审批页_查看版.html" data-name="管理端-二次批价审批页_查看版 二次批价审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a></li></ul></li><li><a class="page-link" href="../10_管理端/PC/管理端-提货延期审批页.html" data-name="管理端-提货延期审批页 提货延期审批页 提货延期审批页">提货延期审批页<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../10_管理端/PC/管理端-提货延期审批页_查看版.html" data-name="管理端-提货延期审批页_查看版 提货延期审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a></li></ul></li><li><a class="page-link" href="../10_管理端/PC/管理端-批价单作废审批页.html" data-name="管理端-批价单作废审批页 批价单作废审批页 批价单作废审批页">批价单作废审批页<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../10_管理端/PC/管理端-批价单作废审批页_查看版.html" data-name="管理端-批价单作废审批页_查看版 批价单作废审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a></li></ul></li></ul></div></section><section class="group" id="admin-pc-group-4"><h2>关联项目单</h2><div class="branch"><ul><li><a class="page-link" href="../10_管理端/PC/管理端-关联项目单.html" data-name="管理端-关联项目单 关联项目单 关联项目单">关联项目单<span aria-hidden="true">↗</span></a></li></ul></div></section><section class="group" id="admin-pc-group-5"><h2>参数配置</h2><div class="branch"><ul><li><a class="page-link" href="../10_管理端/PC/管理端-工程参数配置.html" data-name="管理端-工程参数配置 工程参数配置 工程参数配置">工程参数配置<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../10_管理端/PC/管理端-返利通用配置.html" data-name="管理端-返利通用配置 返利通用配置 返利通用配置">返利通用配置<span aria-hidden="true">↗</span></a></li></ul></div></section><section class="group" id="admin-pc-group-6"><h2>系统设置</h2><div class="branch"><ul><li><a class="page-link" href="../10_管理端/PC/管理端-销司客户字典.html" data-name="销司 客户字典 商用工程新模式">销司 / 客户字典<span aria-hidden="true">↗</span></a></li></ul></div></section></div></section>
+    <section class="section" data-section="admin-mobile" hidden>
+<nav class="menu" aria-label="业务菜单">
+<a href="#admin-mobile-group-1" data-group="admin-mobile-group-1">工程项目单</a>
+<a href="#admin-mobile-group-2" data-group="admin-mobile-group-2">批价单</a>
+<a href="#admin-mobile-group-3" data-group="admin-mobile-group-3">工程审批</a>
+</nav>
+<div class="groups">
+<section class="group" id="admin-mobile-group-1">
+<h2>工程项目单</h2>
+<div class="branch">
+<h3>列表与申请</h3>
+<ul>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-工程项目列表_移动端.html" data-name="管理端-工程项目列表_移动端 工程项目列表 工程项目列表">工程项目列表<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-代建项目单_移动端.html" data-name="管理端-代建项目单_移动端 代建项目单 代建项目单">代建项目单<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-申请作废_移动端.html" data-name="管理端-申请作废_移动端 申请作废 申请作废">申请作废<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+<div class="branch">
+<h3>详情与审批进度</h3>
+<ul>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-工程项目单详情_移动端.html" data-name="管理端-工程项目单详情_移动端 工程项目单详情 工程项目单详情">工程项目单详情<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+</section>
+<section class="group" id="admin-mobile-group-2">
+<h2>批价单</h2>
+<div class="branch">
+<h3>列表与申请</h3>
+<ul>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-批价单列表_移动端.html" data-name="管理端-批价单列表_移动端 批价单列表 批价单列表">批价单列表<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-批价单代客申请_移动端.html" data-name="管理端-批价单代客申请_移动端 批价单代客申请 批价单代客申请">批价单代客申请<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-新建二次批价_移动端.html" data-name="管理端-新建二次批价_移动端 新建二次批价 新建二次批价">新建二次批价<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-批价单申请作废_移动端.html" data-name="管理端-批价单申请作废_移动端 批价单申请作废 批价单申请作废">批价单申请作废<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+<div class="branch">
+<h3>详情与审批进度</h3>
+<ul>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-批价单详情_移动端.html" data-name="管理端-批价单详情_移动端 批价单详情 批价单详情">批价单详情<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-批价单-审批进度-工程批价_移动端.html" data-name="管理端-批价单-审批进度-工程批价_移动端 批价单-审批进度-工程批价 批价单-审批进度-工程批价">批价单-审批进度-工程批价<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-批价单-审批进度-二次批价_移动端.html" data-name="管理端-批价单-审批进度-二次批价_移动端 批价单-审批进度-二次批价 批价单-审批进度-二次批价">批价单-审批进度-二次批价<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+</section>
+<section class="group" id="admin-mobile-group-3">
+<h2>工程审批</h2>
+<div class="branch">
+<h3>审批列表</h3>
+<ul>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-工程审批_移动端.html" data-name="管理端-工程审批_移动端 工程审批 工程审批">工程审批<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-工程审批_批价单_移动端.html" data-name="管理端-工程审批_批价单_移动端 工程审批_批价单 工程审批 · 批价单">工程审批 · 批价单<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+<div class="branch">
+<h3>登录审批</h3>
+<ul>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-非跨区审批页_移动端.html" data-name="管理端-非跨区审批页_移动端 非跨区审批页 非跨区审批页">非跨区审批页<span aria-hidden="true">↗</span></a>
+<ul>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-非跨区审批页_查看版_移动端.html" data-name="管理端-非跨区审批页_查看版_移动端 非跨区审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-省内跨区审批页_移动端.html" data-name="管理端-省内跨区审批页_移动端 省内跨区审批页 省内跨区审批页">省内跨区审批页<span aria-hidden="true">↗</span></a>
+<ul>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-省内跨区审批页_查看版_移动端.html" data-name="管理端-省内跨区审批页_查看版_移动端 省内跨区审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-省外跨区审批页_移动端.html" data-name="管理端-省外跨区审批页_移动端 省外跨区审批页 省外跨区审批页">省外跨区审批页<span aria-hidden="true">↗</span></a>
+<ul>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-省外跨区审批页_查看版_移动端.html" data-name="管理端-省外跨区审批页_查看版_移动端 省外跨区审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-登录延期审批页_移动端.html" data-name="管理端-登录延期审批页_移动端 登录延期审批页 登录延期审批页">登录延期审批页<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-解除地址限制审批页_移动端.html" data-name="管理端-解除地址限制审批页_移动端 解除地址限制审批页 解除地址限制审批页">解除地址限制审批页<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-作废审批页_移动端.html" data-name="管理端-作废审批页_移动端 作废审批页 作废审批页">作废审批页<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+<div class="branch">
+<h3>价格审批</h3>
+<ul>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-批价单审批页_查看版_移动端.html" data-name="管理端-批价单审批页_查看版_移动端 批价单审批页_查看版 批价单审批页 · 查看版">批价单审批页 · 查看版<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-二次批价审批页_移动端.html" data-name="管理端-二次批价审批页_移动端 二次批价审批页 二次批价审批页">二次批价审批页<span aria-hidden="true">↗</span></a>
+<ul>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-二次批价审批页_查看版_移动端.html" data-name="管理端-二次批价审批页_查看版_移动端 二次批价审批页_查看版 查看版">查看版<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-提货延期审批页_移动端.html" data-name="管理端-提货延期审批页_移动端 提货延期审批页 提货延期审批页">提货延期审批页<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../10_管理端/移动端/管理端-批价单作废审批页_移动端.html" data-name="管理端-批价单作废审批页_移动端 批价单作废审批页 批价单作废审批页">批价单作废审批页<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+</section>
+</div>
+</section>
+    <section class="section" data-section="user-pc" hidden>
+<nav class="menu" aria-label="业务菜单">
+<a href="#user-pc-home" data-group="user-pc-home">首页</a>
+<a href="#user-pc-group-2" data-group="user-pc-group-2">工程项目单</a>
+<a href="#user-pc-group-3" data-group="user-pc-group-3">批价单</a>
+<a href="#user-pc-group-4" data-group="user-pc-group-4">商品详情</a></nav>
+<div class="groups">
+<section class="group" id="user-pc-home">
+<h2>首页</h2>
+<div class="branch"><ul><li><a class="page-link" href="../20_用户端/PC/用户端-首页.html" data-name="首页 工程 项目">首页<span aria-hidden="true">↗</span></a></li></ul></div>
+</section>
+<section class="group" id="user-pc-group-2">
+<h2>工程项目单</h2>
+<div class="branch">
+<h3>列表与申请</h3>
+<ul>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-工程项目单列表.html" data-name="用户端-工程项目单列表 工程项目单列表 工程项目单列表">工程项目单列表<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-新建工程项目单.html" data-name="用户端-新建工程项目单 新建工程项目单 新建工程项目单">新建工程项目单<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-新建登录延期.html" data-name="用户端-新建登录延期 新建登录延期 新建登录延期">新建登录延期<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-新建解除地址限制.html" data-name="用户端-新建解除地址限制 新建解除地址限制 新建解除地址限制">新建解除地址限制<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+<div class="branch">
+<h3>详情与审批进度</h3>
+<ul>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-工程项目单详情.html" data-name="用户端-工程项目单详情 工程项目单详情 工程项目单详情">工程项目单详情<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-审批进度-工程登录.html" data-name="用户端-审批进度-工程登录 审批进度-工程登录 审批进度-工程登录">审批进度-工程登录<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-审批进度-登录延期.html" data-name="用户端-审批进度-登录延期 审批进度-登录延期 审批进度-登录延期">审批进度-登录延期<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-审批进度-解除地址限制.html" data-name="用户端-审批进度-解除地址限制 审批进度-解除地址限制 审批进度-解除地址限制">审批进度-解除地址限制<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-审批进度-工程作废.html" data-name="用户端-审批进度-工程作废 审批进度-工程作废 审批进度-工程作废">审批进度-工程作废<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+</section>
+<section class="group" id="user-pc-group-3">
+<h2>批价单</h2>
+<div class="branch">
+<h3>列表与申请</h3>
+<ul>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-批价单列表.html" data-name="用户端-批价单列表 批价单列表 批价单列表">批价单列表<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-新建工程批价单.html" data-name="用户端-新建工程批价单 新建工程批价单 新建工程批价单">新建工程批价单<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-新建二次批价.html" data-name="用户端-新建二次批价 新建二次批价 新建二次批价">新建二次批价<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-批价单提货延期申请.html" data-name="用户端-批价单提货延期申请 批价单提货延期申请 批价单提货延期申请">批价单提货延期申请<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-批价单-去提货.html" data-name="用户端-批价单-去提货 批价单-去提货 批价单-去提货">批价单-去提货<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../20_用户端/PC/用户端-提货商品详情.html" data-name="提货商品详情 商品详情">商品详情<span aria-hidden="true">↗</span></a></li></ul>
+</li>
+</ul>
+</div>
+<div class="branch">
+<h3>详情与审批进度</h3>
+<ul>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-批价单详情.html" data-name="用户端-批价单详情 批价单详情 批价单详情">批价单详情<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-批价单-审批进度-工程批价.html" data-name="用户端-批价单-审批进度-工程批价 批价单-审批进度-工程批价 批价单-审批进度-工程批价">批价单-审批进度-工程批价<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-批价单-审批进度-二次批价.html" data-name="用户端-批价单-审批进度-二次批价 批价单-审批进度-二次批价 批价单-审批进度-二次批价">批价单-审批进度-二次批价<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-审批进度-提货延期.html" data-name="用户端-审批进度-提货延期 审批进度-提货延期 审批进度-提货延期">审批进度-提货延期<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/PC/用户端-审批进度-批价单作废.html" data-name="用户端-审批进度-批价单作废 审批进度-批价单作废 审批进度-批价单作废">审批进度-批价单作废<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+</section>
+<section class="group" id="user-pc-group-4"><h2>商品详情</h2><div class="branch"><ul><li><a class="page-link" href="../20_用户端/PC/用户端-商品详情-工程.html" data-name="商品详情 工程">工程<span aria-hidden="true">↗</span></a></li><li><a class="page-link" href="../20_用户端/PC/用户端-商品详情-工程批价单.html" data-name="商品详情 工程批价单">工程批价单<span aria-hidden="true">↗</span></a></li></ul></div></section>
+</div>
+</section>
+    <section class="section" data-section="user-mobile" hidden>
+<nav class="menu" aria-label="业务菜单">
+<a href="#user-mobile-group-1" data-group="user-mobile-group-1">首页</a>
+<a href="#user-mobile-group-2" data-group="user-mobile-group-2">工程项目单</a>
+<a href="#user-mobile-group-3" data-group="user-mobile-group-3">批价单</a>
+</nav>
+<div class="groups">
+<section class="group" id="user-mobile-group-1">
+<h2>首页</h2>
+<div class="branch">
+<ul>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-首页_移动端.html" data-name="用户端-首页_移动端 首页 首页">首页<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+</section>
+<section class="group" id="user-mobile-group-2">
+<h2>工程项目单</h2>
+<div class="branch">
+<h3>列表与申请</h3>
+<ul>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-工程项目单列表_移动端.html" data-name="用户端-工程项目单列表_移动端 工程项目单列表 工程项目单列表">工程项目单列表<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-新建工程项目单_移动端.html" data-name="用户端-新建工程项目单_移动端 新建工程项目单 新建工程项目单">新建工程项目单<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-新建登录延期_移动端.html" data-name="用户端-新建登录延期_移动端 新建登录延期 新建登录延期">新建登录延期<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-新建解除地址限制_移动端.html" data-name="用户端-新建解除地址限制_移动端 新建解除地址限制 新建解除地址限制">新建解除地址限制<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+<div class="branch">
+<h3>详情与审批进度</h3>
+<ul>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-工程项目单详情_移动端.html" data-name="用户端-工程项目单详情_移动端 工程项目单详情 工程项目单详情">工程项目单详情<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+</section>
+<section class="group" id="user-mobile-group-3">
+<h2>批价单</h2>
+<div class="branch">
+<h3>列表与申请</h3>
+<ul>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-批价单列表_移动端.html" data-name="用户端-批价单列表_移动端 批价单列表 批价单列表">批价单列表<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-新建工程批价单_移动端.html" data-name="用户端-新建工程批价单_移动端 新建工程批价单 新建工程批价单">新建工程批价单<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-新建二次批价_移动端.html" data-name="用户端-新建二次批价_移动端 新建二次批价 新建二次批价">新建二次批价<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-批价单提货延期申请_移动端.html" data-name="用户端-批价单提货延期申请_移动端 批价单提货延期申请 批价单提货延期申请">批价单提货延期申请<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-批价单-去提货_移动端.html" data-name="用户端-批价单-去提货_移动端 批价单-去提货 批价单-去提货">批价单-去提货<span aria-hidden="true">↗</span></a><ul><li><a class="page-link" href="../20_用户端/移动端/用户端-提货商品详情_移动端.html" data-name="提货商品详情 商品详情">商品详情<span aria-hidden="true">↗</span></a></li></ul>
+</li>
+</ul>
+</div>
+<div class="branch">
+<h3>详情与审批进度</h3>
+<ul>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-批价单详情_移动端.html" data-name="用户端-批价单详情_移动端 批价单详情 批价单详情">批价单详情<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-批价单-审批进度-工程批价_移动端.html" data-name="用户端-批价单-审批进度-工程批价_移动端 批价单-审批进度-工程批价 批价单-审批进度-工程批价">批价单-审批进度-工程批价<span aria-hidden="true">↗</span></a>
+</li>
+<li>
+<a class="page-link" href="../20_用户端/移动端/用户端-批价单-审批进度-二次批价_移动端.html" data-name="用户端-批价单-审批进度-二次批价_移动端 批价单-审批进度-二次批价 批价单-审批进度-二次批价">批价单-审批进度-二次批价<span aria-hidden="true">↗</span></a>
+</li>
+</ul>
+</div>
+</section>
+</div>
+</section>
+    <div class="empty" id="empty">没有找到匹配的页面</div>
+  </main>
+  <script>
+    const roleTabs = [...document.querySelectorAll('[data-role]')];
+    const deviceTabs = [...document.querySelectorAll('[data-device]')];
+    const sections = [...document.querySelectorAll('[data-section]')];
+    const search = document.getElementById('search');
+    const empty = document.getElementById('empty');
+    const summary = document.getElementById('summary');
+    let role = 'admin';
+    let device = 'pc';
+
+    function render() {
+      roleTabs.forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.role === role)));
+      deviceTabs.forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.device === device)));
+      let visibleCount = 0;
+      const activeSection = `${role}-${device}`;
+      sections.forEach(section => {
+        const active = section.dataset.section === activeSection;
+        let count = 0;
+        const query = search.value.trim().toLocaleLowerCase();
+        section.querySelectorAll('.page-link').forEach(link => {
+          const matches = !query || link.dataset.name.toLocaleLowerCase().includes(query);
+          link.hidden = !matches;
+          if (matches) count += 1;
+        });
+
+        section.querySelectorAll('.branch li').forEach(item => {
+          item.hidden = !item.querySelector('.page-link:not([hidden])');
+        });
+        section.querySelectorAll('.branch').forEach(branch => {
+          branch.hidden = !branch.querySelector('.page-link:not([hidden])');
+        });
+        section.querySelectorAll('.group').forEach(group => {
+          group.hidden = !group.querySelector('.page-link:not([hidden])');
+          section.querySelector(`[data-group="${group.id}"]`).hidden = group.hidden;
+        });
+        section.hidden = !active || count === 0;
+        if (active) visibleCount = count;
+      });
+      empty.classList.toggle('show', visibleCount === 0);
+      summary.textContent = `显示 ${visibleCount} 个页面`;
+    }
+
+    roleTabs.forEach(tab => tab.addEventListener('click', () => { role = tab.dataset.role; render(); }));
+    deviceTabs.forEach(tab => tab.addEventListener('click', () => { device = tab.dataset.device; render(); }));
+    search.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

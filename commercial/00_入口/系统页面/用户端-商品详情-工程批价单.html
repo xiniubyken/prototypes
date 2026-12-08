@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>用户端-商品详情-工程批价单</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#182333;font:14px 'Microsoft YaHei',sans-serif}[hidden]{display:none!important}
+    main{max-width:1130px;margin:20px auto;padding:0 14px}h1,h2,p{margin:0}h1{font-size:20px}h2{font-size:17px}
+    .head,.panel{background:#fff;border:1px solid #e2e8f1;border-radius:8px}.head{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    .head label{display:flex;align-items:center;gap:7px;color:#52627a}select,input,button{font:inherit}select,input{border:1px solid #cfd9e7;border-radius:5px;padding:6px 8px;background:#fff;color:inherit}input[type=number]{width:70px}
+    .panel{padding:16px;display:grid;grid-template-columns:minmax(190px,310px) minmax(0,1fr);gap:22px}.panel img{width:100%;border-radius:5px;aspect-ratio:1;object-fit:cover;background:#f4f6fa}
+    nav{display:flex;gap:8px;border-bottom:1px solid #e2e8f1;margin:15px 0 13px}button{padding:6px 10px;background:#fff;border:1px solid #cfd9e7;color:#164078;border-radius:5px;cursor:pointer}button:disabled{opacity:.52;cursor:default}nav button{border-color:transparent;border-radius:5px 5px 0 0}nav button[aria-current]{border-color:#98bffe;background:#e8f2ff;color:#0958d9}
+    .record{margin:10px 0;padding:12px;background:#f7f9fc;border-radius:5px}.card-fields{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 13px;margin:0}dt{color:#5a6d89}dd{margin:0}.sold{color:#b72828}.price{color:#b72828;font-weight:650}.summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px}.primary{border-color:#1677ff;background:#1677ff;color:#fff}.hint{color:#536781;line-height:1.55}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}#message{margin-top:9px;color:#1c579b}
+    @media(max-width:620px){main{margin:10px auto}.panel{grid-template-columns:1fr;gap:12px}.panel img{max-width:230px}.head label{font-size:12px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header class="head">
+      <h1>商品详情</h1>
+      <label for="scene">关联场景<select id="scene"><option value="multiple">多张关联单</option><option value="single">单张关联单</option><option value="none">无关联单</option></select></label>
+    </header>
+    <article class="panel">
+      <div><img src="附件/商详样例商品.jpg" alt="格力明珠空调样例图" width="358" height="358"></div>
+      <div>
+        <h2>格力·明珠变频冷暖 3 匹 1 级能效柜机空调</h2>
+        <nav aria-label="商品类型"><button type="button" id="engineering">工程</button><button type="button" id="pricing">批价单</button></nav>
+        <section id="withOrder">
+          <label id="orderLabel" for="orders"></label>
+          <select id="orders"></select><strong id="orderText"></strong>
+          <div class="record">
+            <dl class="card-fields">
+              <dt>销售属性</dt><dd>柜机 · 3 匹 · 1 级能效</dd>
+              <dt>型号</dt><dd>KFR-72LW</dd>
+              <dt>库存</dt><dd id="inventory"></dd>
+              <dt>可提数量</dt><dd id="pickable"></dd>
+              <dt id="priceLabel"></dt><dd class="price" id="price"></dd>
+              <dt id="rebateLabel">返利信息</dt><dd id="rebate"></dd>
+            </dl>
+          </div>
+          <div class="summary">
+            <label for="quantity">本次提货</label><button type="button" id="minus" aria-label="减少数量">−</button><input type="number" id="quantity" min="0" step="1"><button type="button" id="plus" aria-label="增加数量">＋</button>
+            <span>合计 <strong class="price" id="total"></strong></span>
+          </div>
+          <div class="actions"><button type="button" id="cart">加入购物车</button><button type="button" class="primary" id="checkout">立即购买</button></div>
+        </section>
+        <section id="empty" hidden>
+          <p id="emptyHint" class="hint"></p>
+          <div class="actions" id="emptyActions"></div>
+        </section>
+        <p id="message" role="status"></p>
+      </div>
+    </article>
+  </main>
+  <script src="../页面跳转.js"></script>
+  <script defer src="../WPS文档链接.js"></script>
+  <script>
+    const isPricing = /工程批价单\.html$/.test(decodeURIComponent(location.pathname));
+    const field = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const pricingPage = '用户端-商品详情-工程批价单';
+    const engineeringPage = '用户端-商品详情-工程';
+    field(isPricing ? 'pricing' : 'engineering').setAttribute('aria-current','page');
+    const available = isPricing ? [
+      {label:'GC202606250001-PJ001 · 希望小学中央空调采购项目',ordered:10,picked:3,stock:2,price:2499.00},
+      {label:'GC202606250002-PJ001 · 南山区办公楼项目',ordered:4,picked:0,stock:0,price:2499.00},
+    ] : [
+      {label:'GC202606250001 · 希望小学',ordered:8,picked:2,stock:3,price:2499.00,rebate:0.105},
+      {label:'GC202606250002 · 南山区办公楼',ordered:7,picked:0,stock:0,price:2699.00,rebate:0},
+    ];
+    const money = amount => new Intl.NumberFormat('zh-CN',{style:'currency',currency:'CNY'}).format(amount);
+    const scene = field('scene');
+    if (['single','none'].includes(params.get('scene'))) scene.value = params.get('scene');
+    field(isPricing ? 'engineering' : 'pricing').addEventListener('click', () => {
+      CommercialNavigation.go(isPricing ? engineeringPage : pricingPage, {scene:scene.value});
+    });
+    let limit = 0;
+    let selected;
+    function quantity(value) {
+      const amount = Math.max(0,Math.min(limit,Math.trunc(Number(value) || 0)));
+      field('quantity').value = amount;
+      field('quantity').disabled = limit === 0;
+      field('quantity').max = limit;
+      field('minus').disabled = amount === 0;
+      field('plus').disabled = amount >= limit;
+      field('cart').disabled = field('checkout').disabled = amount === 0;
+      field('total').textContent = money(amount * selected.price);
+    }
+    function renderOrder() {
+      selected = available[Number(field('orders').value) || 0];
+      const pickable = Math.max(0,selected.ordered - selected.picked);
+      limit = Math.min(selected.stock,pickable);
+      field('orderText').textContent = selected.label;
+      field('inventory').textContent = selected.stock ? '有货' : '售罄';
+      field('inventory').classList.toggle('sold',!selected.stock);
+      field('pickable').textContent = pickable;
+      field('price').textContent = money(selected.price);
+      field('rebate').textContent = selected.rebate ? '返利最高可抵扣 ' + money(selected.price * selected.rebate) : '';
+      field('rebateLabel').hidden = field('rebate').hidden = !selected.rebate;
+      quantity(0);
+    }
+    function addAction(label, action) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.addEventListener('click',action);
+      field('emptyActions').append(button);
+    }
+    function render() {
+      const empty = scene.value === 'none';
+      const single = scene.value === 'single';
+      field('withOrder').hidden = empty;
+      field('empty').hidden = !empty;
+      field('message').textContent = '';
+      field('orders').hidden = single;
+      field('orderText').hidden = !single;
+      field('orderLabel').textContent = isPricing ? '批价单' : '工程单';
+      field('priceLabel').textContent = isPricing ? '批复价格／预估价' : '价格';
+      field('orders').replaceChildren(...available.map((order,index)=>new Option(order.label,String(index))));
+      renderOrder();
+      if (!empty) return;
+      field('emptyActions').replaceChildren();
+      field('emptyHint').textContent = isPricing ? '商品暂无绑定批价单，请申请工程登录后，再进入商详页面提货下单' : '商品暂无关联工程单';
+      if (isPricing) {
+        addAction('新建批价单',()=>CommercialNavigation.go('用户端-新建工程批价单'));
+        addAction('新建工程备货',()=>{field('message').textContent='新建工程备货页面暂未提供';});
+      } else {
+        if (localStorage.getItem('commercial-demo-yuedong-new-mode') === 'off') addAction('新建工程',()=>{field('message').textContent='旧模式新建工程页面暂未提供';});
+        addAction('新建周转机',()=>{field('message').textContent='新建周转机页面暂未提供';});
+      }
+    }
+    scene.addEventListener('change',render);
+    field('orders').addEventListener('change',renderOrder);
+    field('quantity').addEventListener('input',event=>quantity(event.target.value));
+    field('minus').addEventListener('click',()=>quantity(Number(field('quantity').value)-1));
+    field('plus').addEventListener('click',()=>quantity(Number(field('quantity').value)+1));
+    field('cart').addEventListener('click',()=>{field('message').textContent='已模拟加入购物车 ' + field('quantity').value + ' 件';});
+    field('checkout').addEventListener('click',()=>{field('message').textContent='当前原型未接入订单结算';});
+    addEventListener('storage',event=>{if(event.key==='commercial-demo-yuedong-new-mode' && scene.value==='none')render();});
+    render();
+  </script>
+</body>
+</html>

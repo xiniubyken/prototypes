@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理端-代建项目单</title>
+
+
+<style>
+/* 商用工程 · 共享样式 */
+
+:root{
+  --primary:#3b5998; --primary-light:#4a72c3;
+  --danger:#D32F2F; --success:#2E7D32; --warning:#ED6C02; --info:#0288D1;
+  --bg:#fff; --bg-card:#fff; --bg-header:#F7F8FA; --bg-hover:#f0f2f5;
+  --border:#e8eaed; --border-light:#f0f0f0;
+  --text:#1f2329; --text-secondary:#646a73; --text-aux:#8f959e;
+  --font-body:14px; --font-card-title:14px; --font-aux:12px; --font-small:13px;
+  --radius:4px; --radius-card:6px;
+  --gap:4px; --gap8:8px; --gap12:12px; --gap16:16px; --gap24:24px;
+  --row-h:36px; --header-h:40px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:var(--font-body);color:var(--text);background:#f0f2f5;line-height:1.6;}
+
+/* 三栏布局 */
+.app-layout{display:flex;min-height:100vh;}
+
+/* 中间内容区 */
+.main-content{flex:1;min-width:0;background:var(--bg-hover);display:flex;flex-direction:column;overflow:hidden;}
+.main-scroll{flex:1;overflow-y:auto;}
+.page-inner{padding:16px 24px 32px;}
+
+/* 面包屑 */
+.breadcrumb{padding:8px 24px;font-size:var(--font-aux);color:var(--text-aux);background:#fff;border-bottom:1px solid var(--border);}
+.breadcrumb span.sep{margin:0 6px;color:var(--border);}
+
+/* 页面标题区 */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.page-title{font-size:18px;font-weight:600;color:var(--text);}
+.page-title-sub{font-size:12px;color:var(--text-aux);margin-top:2px;}
+
+/* Card卡片 */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-card);margin-bottom:12px;overflow:hidden;transition:box-shadow .2s;}
+.card:hover{box-shadow:0 1px 6px rgba(0,0,0,.06);}
+.card-header{padding:10px 16px;font-size:var(--font-card-title);font-weight:600;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;background:var(--bg-header);cursor:pointer;}
+.card-header .card-title-wrap{display:flex;align-items:center;gap:6px;}
+.card-header .badge-tag{font-size:11px;padding:2px 8px;border-radius:10px;margin-left:4px;}
+
+
+.badge-purple{background:rgba(59,89,152,.1);color:var(--primary);}
+.badge-green{background:rgba(46,125,50,.08);color:#2E7D32;}
+.badge-red{background:rgba(211,47,47,.08);color:var(--danger);}
+.card-body{padding:12px 16px;}
+.card-body .field-row{display:flex;gap:8px;padding:4px 0;align-items:baseline;}
+.field-label{color:var(--text-secondary);min-width:110px;font-size:13px;flex-shrink:0;}
+.field-value{color:var(--text);font-size:13px;}
+
+/* 信息grid */
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 24px;}
+.info-item{font-size:13px;}
+.info-label{color:var(--text-aux);font-size:12px;margin-bottom:2px;}
+.info-value{color:var(--text);font-weight:500;}
+
+/* 筛选行 */
+.filter-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px;padding:8px 0;}
+.filter-item{display:flex;flex-direction:column;gap:2px;}
+.filter-item label{font-size:12px;color:var(--text-secondary);}
+.filter-item input,.filter-item select{border:1px solid var(--border);border-radius:var(--radius);padding:4px 8px;font-size:12px;height:30px;outline:none;width:100%;}
+.filter-item input:focus{border-color:var(--primary);}
+
+/* Table表格 */
+.table-wrap{overflow-x:auto;}
+.data-table{width:100%;border-collapse:collapse;font-size:13px;}
+.data-table th{background:var(--bg-header);height:var(--row-h);padding:6px 10px;text-align:left;font-weight:600;font-size:12px;color:var(--text-secondary);border-bottom:1px solid var(--border);white-space:nowrap;}
+.data-table td{height:var(--row-h);padding:5px 10px;border-bottom:1px solid var(--border-light);font-size:13px;vertical-align:middle;}
+.data-table tr:hover td{background:rgba(59,89,152,.03);}
+.col-new{color:var(--danger);font-weight:600;}
+.link-tag{background:rgba(59,89,152,.08);color:var(--primary);padding:2px 8px;border-radius:3px;font-size:12px;cursor:pointer;white-space:nowrap;}
+.link-tag:hover{background:rgba(59,89,152,.18);}
+.link-tag.danger{color:var(--danger);}
+
+/* Buttons */
+.btn{padding:5px 16px;font-size:13px;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;background:var(--bg);color:var(--text);transition:.15s;}
+.btn:hover{border-color:var(--primary);color:var(--primary);}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary);}
+.btn-primary:hover{opacity:.88;}
+.btn-success{background:var(--success);color:#fff;border-color:var(--success);}
+.btn-success:hover{opacity:.88;}
+.btn-danger{background:var(--danger);color:#fff;border-color:var(--danger);}
+.btn-danger:hover{opacity:.88;}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text-secondary);}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary);}
+.btn-disabled{background:#f5f5f5;color:#bbb;border-color:#e0e0e0;cursor:not-allowed;}
+.btn-group{display:flex;gap:6px;}
+.action-bar{display:flex;gap:10px;flex-wrap:wrap;padding:12px 0;background:var(--bg);}
+.detail-footer{flex-shrink:0;background:var(--bg);border-top:1px solid var(--border);padding:12px 24px;z-index:20;}
+.detail-scroll{flex:1;overflow-y:auto;}
+
+/* Tab切换栏 */
+.tab-bar{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:0;background:var(--bg);}
+.tab-item{padding:10px 24px;font-size:14px;font-weight:600;color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.2s;}
+.tab-item:hover{color:var(--primary);}
+.tab-item.active{color:var(--primary);border-bottom-color:var(--primary);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* 详情页3tab（商用框架兼容） */
+.detail-tabs{display:flex;border-bottom:2px solid var(--border);background:#fff;margin-bottom:0;}
+.detail-tab{padding:10px 20px;font-size:13px;cursor:pointer;color:var(--text-secondary);border-bottom:2px solid transparent;margin-bottom:-2px;transition:.2s;}
+.detail-tab:hover{color:var(--primary);}
+.detail-tab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:600;}
+.tab-panel{display:none;padding:20px 0;}
+.tab-panel.active{display:block;}
+
+/* ========== 详情页头部信息条（商用框架） ========== */
+.detail-header-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#fff;border-radius:6px;margin-bottom:16px;border:1px solid var(--border);}
+.detail-project-name{font-size:16px;font-weight:600;}
+.detail-status-badge{padding:3px 10px;border-radius:4px;font-size:12px;font-weight:500;}
+.detail-validity{font-size:12px;color:var(--text-aux);}
+
+/* 有效期倒计时 */
+.validity-countdown{padding:6px 12px;border-radius:4px;font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:4px;}
+.validity-normal{background:#E8F5E9;color:#2E7D32;}
+.validity-warning{background:#FFF3E0;color:#E65100;}
+.validity-danger{background:#FFEBEE;color:#C62828;}
+
+/* ========== 审批进度（商用框架） ========== */
+.approval-timeline{padding:0 16px;}
+.approval-node{display:flex;gap:12px;padding:8px 0;position:relative;}
+.approval-node::before{content:'';position:absolute;left:11px;top:24px;bottom:0;width:1px;background:var(--border);}
+.approval-node:last-child::before{display:none;}
+.node-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;z-index:1;}
+.node-dot.done{background:#E8F5E9;color:#2E7D32;}
+.node-dot.current{background:#E3F2FD;color:#1565C0;box-shadow:0 0 0 3px rgba(21,101,192,.15);}
+.node-dot.pending{background:#f5f5f5;color:#bbb;}
+.node-info{flex:1;}
+.node-name{font-size:13px;font-weight:500;}
+.node-time{font-size:11px;color:var(--text-aux);}
+.node-result{font-size:12px;font-weight:500;}
+
+/* ========== 终态覆盖层（商用框架） ========== */
+.void-overlay{position:relative;}
+.void-overlay::before{content:'已作废';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,235,233,.7);display:flex;align-items:center;justify-content:center;font-size:28px;color:#C62828;font-weight:700;transform:rotate(-15deg);z-index:5;letter-spacing:8px;pointer-events:none;}
+.expired-overlay{position:relative;}
+.expired-overlay::before{content:'已失效';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(236,239,241,.7);display:flex;align-items:center;justify-content:center;font-size:28px;color:#546E7A;font-weight:700;transform:rotate(-15deg);z-index:5;letter-spacing:8px;pointer-events:none;}
+
+/* 演示提示 */
+.demo-hint{padding:8px 12px;background:#FFF8E1;border:1px solid #FFE082;border-radius:4px;font-size:12px;color:#F57F17;margin-bottom:16px;display:flex;align-items:center;gap:6px;}
+
+/* 分页 */
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:12px;color:var(--text-secondary);}
+.pagination .pg-btn{padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);cursor:pointer;font-size:12px;color:var(--text-secondary);}
+.pagination .pg-btn:hover{border-color:var(--primary);color:var(--primary);}
+.pagination .pg-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+/* 辅助色 */
+
+
+/* 状态背景色class */
+.bg-review{background:#E3F2FD !important;}
+.bg-reject{background:#FFF3E0 !important;}
+.bg-success{background:#E8F5E9 !important;}
+.bg-expired{background:#ECEFF1 !important;}
+.bg-void{background:#FFEBEE !important;}
+.bg-complete{background:#E8F5E9 !important;}
+.bg-void-review{background:#FFF8E1 !important;}
+
+/* 辅助色 */
+.text-muted{color:var(--text-aux) !important;}
+.text-danger{color:var(--danger) !important;}
+.text-success{color:var(--success) !important;}
+.text-strike{text-decoration:line-through;color:var(--text-aux);}
+
+
+/* 商用工程专用样式 */
+
+/* ====== 页面头（表单型） ====== *//* ====== 页面头（表单型） ====== */
+.form-page-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 12px;background:#fff;border-bottom:1px solid #e8eaed;position:sticky;top:0;z-index:50;}
+.form-page-title{font-size:17px;font-weight:700;color:#1f2329;}
+.form-header-right{display:flex;align-items:center;gap:16px;font-size:12px;color:#8f959e;}
+.back-btn{display:flex;align-items:center;gap:5px;font-size:13px;color:#646a73;cursor:pointer;padding:5px 10px;border-radius:4px;border:1px solid #e8eaed;background:#fff;transition:.15s;margin-right:8px;}
+.back-btn:hover{color:#3b5998;border-color:#3b5998;}
+.back-btn svg{width:14px;height:14px;}
+
+/* ====== 表单卡片 ====== */
+.form-card{background:#fff;border:1px solid #e8eaed;border-radius:6px;margin-bottom:12px;overflow:hidden;}
+.form-card-header{padding:11px 16px;font-size:14px;font-weight:700;border-bottom:1px solid #f0f0f0;background:#f7f8fa;display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.form-card-header:hover{background:#f0f2f5;}
+.form-card-title{display:flex;align-items:center;gap:8px;}
+.form-card-title .fct-accent{width:4px;height:16px;background:#3b5998;border-radius:2px;flex-shrink:0;}
+.form-card-title .fct-text{font-size:14px;font-weight:700;color:#1f2329;}
+.form-card-title .fct-sub{font-size:12px;color:#8f959e;font-weight:400;}
+.form-card-body{padding:16px;}
+
+/* ====== 表单网格 ====== */
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 24px;}
+.form-grid.col2{grid-template-columns:repeat(2,1fr);}
+.form-grid.col4{grid-template-columns:repeat(4,1fr);}
+.form-item{display:flex;flex-direction:column;gap:4px;}
+.form-item.span2{grid-column:span 2;}
+.form-item.span3{grid-column:span 3;}
+.form-item.span4{grid-column:span 4;}
+.form-label{font-size:12px;color:#646a73;display:flex;align-items:center;gap:4px;}
+.form-label .req,
+.req{color:#d32f2f;font-size:12px;}
+.form-label .label-tip{color:#8f959e;font-size:11px;font-weight:400;}
+.form-ctrl{height:32px;border:1px solid #e0e3ea;border-radius:4px;padding:0 10px;font-size:13px;color:#1f2329;outline:none;transition:.15s;background:#fff;width:100%;}
+.form-ctrl:focus{border-color:#3b5998;box-shadow:0 0 0 2px rgba(59,89,152,.08);}
+.form-ctrl:disabled,.form-ctrl[readonly]{background:#f5f6fa;color:#8f959e;cursor:not-allowed;}
+.form-ctrl.readonly-plain{border-color:transparent;background:transparent;padding-left:0;color:#1f2329;cursor:default;}
+select.form-ctrl{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238f959e' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;padding-right:24px;}
+textarea.form-ctrl{height:72px;resize:vertical;padding-top:7px;line-height:1.5;}
+.form-hint{font-size:11px;color:#8f959e;line-height:1.4;margin-top:1px;}
+.form-hint.error{color:#d32f2f;}
+.form-readonly-tag{font-size:11px;background:#f0f2f5;color:#8f959e;padding:1px 6px;border-radius:3px;margin-left:4px;}
+
+/* 联系方式单选 */
+.contact-switch{display:flex;gap:0;margin-bottom:6px;}
+.contact-switch-btn{padding:5px 14px;font-size:12px;border:1px solid #e0e3ea;cursor:pointer;background:#fff;color:#646a73;transition:.15s;}
+.contact-switch-btn:first-child{border-radius:4px 0 0 4px;}
+.contact-switch-btn:last-child{border-radius:0 4px 4px 0;border-left:none;}
+.contact-switch-btn.active{background:#3b5998;color:#fff;border-color:#3b5998;}
+
+/* ====== 状态补充灰卡 ====== */
+.state-ext-card{background:#f7f8fa;border:1px solid #e8eaed;border-radius:6px;padding:14px 16px;margin-top:12px;}
+.state-ext-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 20px;}
+.state-ext-grid .span3{grid-column:span 3;}
+.state-ext-card .form-item{margin-bottom:0;}
+.state-ext-card .form-hint{font-size:11px;color:#8f959e;margin-top:2px;}
+.fl-list{display:flex;flex-direction:column;gap:3px;margin-top:2px;}
+.fl-item{display:flex;align-items:center;gap:6px;padding:4px 8px;background:#f5f6fa;border-radius:4px;font-size:12px;color:#3b5998;}
+.fl-item .fl-del{color:#d32f2f;cursor:pointer;margin-left:auto;font-size:14px;line-height:1;}
+.up-zone{display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:.15s;width:100%;}
+.up-zone:hover{border-color:#3b5998!important;background:#f0f4ff!important;}
+
+/* 地址选择 */
+.addr-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.addr-row .form-ctrl{height:32px;}
+
+/* ====== 业务线横向单选（参考上传图片的方式） ====== */
+.biz-type-selector {
+  display: flex;
+  gap: 0;
+  background: #f5f6fa;
+  border: 1px solid #e0e3ea;
+  border-radius: 6px;
+  overflow: hidden;
+  padding: 3px;
+  width: fit-content;
+}
+.biz-type-option {
+  padding: 5px 18px;
+  font-size: 13px;
+  color: #646a73;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: .15s;
+  font-weight: 500;
+  white-space: nowrap;
+  border: none;
+  background: transparent;
+  line-height: 1.5;
+}
+.biz-type-option:hover { color: #3b5998; background: rgba(59,89,152,.06); }
+.biz-type-option.active { background: #fff; color: #3b5998; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.10); }
+
+/* 跨区说明tag */
+.cross-region-tag{font-size:12px;padding:4px 10px;border-radius:4px;display:inline-flex;align-items:center;gap:4px;font-weight:500;}
+.cross-region-tag.intra{background:#E8F5E9;color:#2E7D32;}
+.cross-region-tag.inter{background:#FFF3E0;color:#E65100;}
+.cross-region-tag.none{background:#f0f2f5;color:#646a73;}
+
+/* ====== 设备清单表格 ====== */
+.equip-table-wrap{overflow-x:auto;max-height:320px;overflow-y:auto;border:1px solid #e8eaed;border-radius:4px;}
+.equip-table{width:100%;border-collapse:collapse;font-size:13px;min-width:900px;}
+.equip-table thead{position:sticky;top:0;z-index:10;}
+.equip-table th{background:#f7f8fa;height:36px;padding:0 10px;text-align:left;font-weight:600;font-size:12px;color:#646a73;border-bottom:2px solid #e8eaed;white-space:nowrap;}
+.equip-table td{height:38px;padding:4px 8px;border-bottom:1px solid #f0f0f0;font-size:13px;vertical-align:middle;}
+.equip-table tr:hover td{background:rgba(59,89,152,.02);}
+.equip-table .td-input{border:1px solid #d0d3da;border-radius:3px;padding:3px 6px;font-size:13px;color:#1f2329;width:100%;min-width:60px;background:#fff;outline:none;transition:.15s;}
+.equip-table .td-input:focus{border-color:#3b5998;box-shadow:0 0 0 2px rgba(59,89,152,.08);background:#fff;}
+.equip-table .td-input:hover{border-color:#b0b5c0;}
+.equip-table .td-num{text-align:left;}
+.equip-table .td-op{white-space:nowrap;text-align:center;}
+.equip-table .td-op a{color:#d32f2f;font-size:12px;cursor:pointer;}
+.equip-table .td-op a:hover{text-decoration:underline;}
+.equip-table-foot{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;background:#fafbfc;border-top:1px solid #f0f0f0;}
+.equip-table-foot .et-actions{display:flex;gap:8px;}
+.equip-table-foot .et-summary{font-size:12px;color:#646a73;}
+.equip-table-foot .et-summary span{color:#3b5998;font-weight:700;}
+.equip-limit-tip{font-size:12px;color:#8f959e;display:flex;align-items:center;gap:4px;}
+.equip-limit-tip.warn{color:#E65100;}
+
+/* 设备清单卡片头扩展 */
+.equip-card-hd{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:#f7f8fa;border-bottom:1px solid #f0f0f0;}
+.equip-card-hd-left{display:flex;align-items:center;gap:8px;}
+.equip-card-hd-right{display:flex;align-items:center;gap:8px;}
+.btn-sm{padding:4px 12px;font-size:12px;border-radius:3px;cursor:pointer;border:1px solid #d0d3da;background:#fff;color:#1f2329;transition:.15s;}
+.btn-sm:hover{border-color:#3b5998;color:#3b5998;background:#f0f2f5;}
+.equip-summary-item{font-size:12px;color:#646a73;}
+.equip-summary-item span{color:#1f2329;font-weight:700;}
+
+/* ====== 经销商选择区（M5专用） ====== */
+.dealer-select-zone{background:#fff;border:1px solid #e8eaed;border-radius:6px;margin-bottom:12px;overflow:hidden;}
+.dealer-select-hd{padding:11px 16px;font-size:14px;font-weight:700;border-bottom:1px solid #f0f0f0;background:#f7f8fa;display:flex;align-items:center;gap:8px;}
+.dealer-select-hd .fct-accent{width:4px;height:16px;background:#3b5998;border-radius:2px;flex-shrink:0;}
+.dealer-select-body{padding:16px;}
+.dealer-tip{font-size:12px;color:#8f959e;background:#f5f6fa;border-radius:4px;padding:8px 12px;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+/* 经销商空态 */
+.dealer-empty-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;gap:12px;}
+.dealer-empty-zone .btn-select-dealer{padding:10px 36px;font-size:14px;font-weight:700;background:#3b5998;color:#fff;border:none;border-radius:5px;cursor:pointer;transition:.15s;}
+.dealer-empty-zone .btn-select-dealer:hover{background:#2e477a;box-shadow:0 2px 8px rgba(59,89,152,.3);}
+.dealer-empty-hint{font-size:12px;color:#8f959e;text-align:center;}
+/* 经销商已选态 */
+.dealer-selected-card{background:#f0f4ff;border:1px solid #c5cae9;border-radius:5px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;}
+.dealer-selected-info{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;}
+.dealer-selected-name{font-size:15px;font-weight:700;color:#1f2329;}
+.dealer-selected-meta{font-size:12px;color:#646a73;display:flex;align-items:center;gap:0;flex-wrap:wrap;}
+.dealer-meta-item{display:inline-flex;align-items:center;gap:0;}
+.dealer-meta-sep{color:#d0d3da;margin:0 8px;font-size:11px;}
+.dealer-change-btn{font-size:12px;color:#3b5998;cursor:pointer;border:1px solid #c5cae9;padding:6px 14px;border-radius:4px;background:#fff;transition:.15s;white-space:nowrap;flex-shrink:0;margin-left:16px;}
+.dealer-change-btn:hover{background:#e8edf8;}
+
+/* ====== 底部固定操作栏 ====== */
+.form-footer{position:sticky;bottom:0;background:#fff;border-top:2px solid #e8eaed;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;z-index:40;box-shadow:0 -2px 8px rgba(0,0,0,.06);}
+.form-footer-left{font-size:12px;color:#8f959e;}
+.form-footer-right{display:flex;gap:10px;align-items:center;}
+.btn-submit{padding:8px 32px;font-size:14px;font-weight:700;background:#3b5998;color:#fff;border:none;border-radius:5px;cursor:pointer;transition:.15s;}
+.btn-submit:hover{background:#2e477a;box-shadow:0 2px 8px rgba(59,89,152,.3);}
+.btn-cancel{padding:8px 20px;font-size:14px;background:#fff;color:#646a73;border:1px solid #e0e3ea;border-radius:5px;cursor:pointer;transition:.15s;}
+.btn-cancel:hover{border-color:#3b5998;color:#3b5998;}
+.btn-submit:disabled{background:#c5cae9;cursor:not-allowed;box-shadow:none;}
+.btn-submit:disabled:hover{background:#c5cae9;box-shadow:none;}
+
+/*= 隐藏状态 — 未选经销商时隐藏所有表单卡片 */
+
+/* 表单页滚动容器 */
+.form-page-scroll{flex:1;overflow-y:auto;background:#f0f2f5;}
+.form-page-inner{padding:16px 24px 0 24px;}
+
+/* ====== 附件区 ====== */
+.attach-zone{border:1.5px dashed #c5cae9;border-radius:5px;padding:20px;text-align:center;cursor:pointer;transition:.15s;background:#fafbfc;}
+.attach-zone:hover{border-color:#3b5998;background:#f0f4ff;}
+.attach-zone-text{font-size:13px;color:#8f959e;}
+.attach-zone-text span{color:#3b5998;text-decoration:underline;}
+.attach-list{margin-top:8px;display:flex;flex-direction:column;gap:4px;}
+.attach-item{display:flex;align-items:center;gap:6px;padding:5px 8px;background:#f5f6fa;border-radius:4px;font-size:12px;color:#646a73;}
+.attach-item svg{flex-shrink:0;}
+.attach-item .at-name{flex:1;color:#3b5998;cursor:pointer;}
+.attach-item .at-del{color:#d32f2f;cursor:pointer;margin-left:4px;}
+
+/* ====== 只读标签 ====== */
+.field-readonly{font-size:13px;color:#1f2329;display:flex;align-items:center;gap:6px;}
+.field-readonly .ro-badge{font-size:11px;background:#f0f2f5;color:#8f959e;padding:1px 5px;border-radius:3px;}
+
+/* ====== 工商校验按钮 ====== */
+.business-check-btn{height:32px;padding:0 14px;font-size:12px;font-weight:600;color:#fff;background:#3b5998;border:none;border-radius:4px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:.15s;}
+.business-check-btn:hover{background:#2e477a;}
+.business-check-btn:active{background:#1f3460;}
+
+/* ====== 工商校验三态（2026-07-20） ====== */
+.biz-check-wrap{display:flex;flex-direction:column;gap:4px;}
+.biz-check-input{flex:1;}
+.biz-check-input.state-verified{border-color:#2E7D32;background:#f1f8f1;}
+.biz-check-input.state-unmatched{border-color:#D32F2F;background:#fff5f5;}
+.biz-check-input.state-confirmed{border-color:#2E7D32;background:#f1f8f1;}
+.biz-check-status{font-size:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:20px;}
+.biz-verified{color:#2E7D32;font-weight:500;}
+.biz-confirmed{color:#2E7D32;font-weight:500;}
+.biz-tag{display:inline-flex;align-items:center;gap:3px;background:#FFE0E0;color:#C62828;padding:1px 6px;border-radius:3px;font-size:12px;font-weight:500;}
+.biz-tag .tag-del{cursor:pointer;font-weight:700;font-size:14px;line-height:1;margin-left:2px;color:#C62828;}
+.biz-tag .tag-del:hover{color:#8B0000;}
+.biz-unmatched{color:#D32F2F;font-size:12px;}
+.biz-confirm-link{color:#3b5998;cursor:pointer;text-decoration:underline;font-weight:500;font-size:12px;}
+.biz-confirm-link:hover{opacity:.8;}
+/* ====== 天眼查工商信息弹窗 ====== */
+.tianyan-info{display:flex;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:13px;}
+.tianyan-label{width:140px;color:#646a73;flex-shrink:0;}
+.tianyan-val{color:#1f2329;font-weight:500;}
+
+/* ====== 弹窗（Modal） ====== */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center;}
+.modal-content{background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.15);width:560px;max-height:80vh;display:flex;flex-direction:column;overflow:hidden;}
+.modal-content.modal-lg{width:780px;}
+.modal-content.modal-xl{width:1080px;}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #e8eaed;flex-shrink:0;}
+.modal-title{font-size:15px;font-weight:700;color:#1f2329;}
+.modal-close{font-size:22px;color:#8f959e;cursor:pointer;line-height:1;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:4px;}
+.modal-close:hover{color:#1f2329;background:#f5f6fa;}
+.modal-body{padding:16px 20px;overflow-y:auto;flex:1;}
+.modal-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:12px 20px;border-top:1px solid #e8eaed;flex-shrink:0;}
+
+/* 筛选区 */
+.filter-row{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.filter-item{display:flex;flex-direction:column;gap:4px;}
+.filter-label{font-size:11px;color:#646a73;}
+.filter-input{width:160px;height:32px;}
+.filter-actions{display:flex;gap:6px;padding-bottom:1px;}
+
+/* 商品选择表格 */
+.product-table-wrap{overflow-x:auto;max-height:280px;overflow-y:auto;border:1px solid #e8eaed;border-radius:4px;margin-bottom:10px;}
+.product-select-table{width:100%;border-collapse:collapse;font-size:13px;min-width:700px;}
+.product-select-table thead{position:sticky;top:0;z-index:10;}
+.product-select-table th{background:#f7f8fa;height:34px;padding:0 8px;text-align:left;font-weight:600;font-size:12px;color:#646a73;border-bottom:2px solid #e8eaed;white-space:nowrap;}
+.product-select-table td{height:42px;padding:4px 8px;border-bottom:1px solid #f0f0f0;font-size:13px;vertical-align:middle;}
+.product-select-table tr:hover td{background:rgba(59,89,152,.02);}
+.prod-thumb{width:48px;height:48px;background:#f5f6fa;border-radius:4px;margin:0 auto;display:flex;align-items:center;justify-content:center;color:#c5cae9;font-size:10px;}
+
+/* 分页 */
+.pagination-bar{display:flex;align-items:center;justify-content:space-between;background:#fafbfc;padding:8px 12px;border:1px solid #e8eaed;border-radius:4px;margin-top:0;}
+.page-info{font-size:12px;color:#8f959e;}
+.page-controls{display:flex;gap:4px;align-items:center;}
+.page-btn{padding:4px 10px;font-size:12px;color:#646a73;background:#fff;border:1px solid #e0e3ea;border-radius:3px;cursor:pointer;transition:.1s;user-select:none;}
+.page-btn:hover:not(.disabled):not(.active){border-color:#3b5998;color:#3b5998;}
+.page-btn.active{background:#3b5998;color:#fff;border-color:#3b5998;}
+.page-btn.disabled{color:#c5cae9;cursor:default;}
+/* 分页：每页条数 + 跳页 */
+.page-size select{height:26px;border:1px solid #e0e3ea;border-radius:3px;font-size:12px;color:#646a73;padding:0 4px;outline:none;background:#fff;cursor:pointer;}
+.page-size select:focus{border-color:#3b5998;}
+.page-jump{display:flex;align-items:center;gap:4px;font-size:12px;color:#646a73;margin-left:4px;}
+.page-jump input{width:40px;height:26px;border:1px solid #e0e3ea;border-radius:3px;text-align:center;font-size:12px;color:#646a73;outline:none;}
+.page-jump input:focus{border-color:#3b5998;}
+
+/* 添加经销商弹窗：搜索条件区（4 列网格，标签左置） */
+.dl-filter{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 20px;margin-bottom:16px;}
+.dl-filter-item{display:flex;align-items:center;gap:8px;min-width:0;}
+.dl-filter-item .dl-label{font-size:12px;color:#646a73;white-space:nowrap;flex-shrink:0;}
+.dl-filter-item .form-ctrl{flex:1;min-width:0;height:32px;}
+.dl-filter-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;}
+/* 添加经销商弹窗：字段说明行（仅演示字段规则，不参与选择/查询） */
+.dealer-note-row td{color:#8f959e;font-size:12px;}
+
+/* 导入控件 */
+.import-notice{background:#f5f6fa;border-radius:5px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:#646a73;}
+.import-notice-item{padding:3px 0;}
+.import-file-zone{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.import-file-name{font-size:13px;color:#8f959e;}
+.import-result{background:#f0f4ff;border:1px solid #c5cae9;border-radius:5px;padding:12px 14px;margin-bottom:10px;}
+.import-result-row{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px;}
+.import-result-label{color:#646a73;font-size:12px;white-space:nowrap;min-width:64px;}
+.progress-bar{width:200px;height:8px;background:#e8eaed;border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;background:#3b5998;border-radius:4px;transition:width .3s;}
+.progress-text{font-size:12px;color:#3b5998;}
+.import-summary{font-size:13px;color:#1f2329;background:#fff;border:1px solid #e0e3ea;border-radius:4px;padding:8px 12px;margin-top:8px;}
+
+/* 导入失败表 */
+.import-fail-table-wrap{overflow-x:auto;border:1px solid #ffc8c8;border-radius:4px;padding:0;}
+.import-fail-table{width:100%;border-collapse:collapse;font-size:13px;}
+.import-fail-table th{background:#FFF0F0;height:34px;padding:0 10px;text-align:left;font-weight:600;font-size:12px;color:#d32f2f;border-bottom:2px solid #ffc8c8;white-space:nowrap;}
+.import-fail-table td{height:36px;padding:4px 10px;border-bottom:1px solid #ffe0e0;font-size:13px;vertical-align:middle;}
+
+/* ====== 非标标签（独立列） ====== */
+.nonstd-badge{color:#E65100;font-weight:700;font-size:11px;background:#FFF3E0;padding:1px 5px;border-radius:3px;white-space:nowrap;display:inline-block;}
+
+/* ====== btn 按钮扩展 ====== */
+.btn-sm{padding:5px 14px;font-size:12px;}
+
+</style>
+<style>
+html,body{height:100%;margin:0;overflow:hidden;}
+.page-root{display:flex;flex-direction:column;height:100%;background:#f0f2f5;overflow:hidden;}
+.form-page-scroll{flex:1;overflow-y:auto;}
+.form-page-inner{padding:12px 24px 0;}
+/* v2 地址压缩高度 */
+.addr-row{gap:6px;}
+.addr-row .form-ctrl{height:28px;font-size:12px;}
+.addr-detail-compact{height:28px !important;}
+.addr-hint-compact{margin-top:1px;}
+</style>
+</head>
+<body>
+<div class="page-root" id="pageRoot">
+
+
+<div class="form-page-header">
+  <div style="display:flex;align-items:center;gap:0;">
+    <div class="back-btn" onclick="history.back()">
+      <svg viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      返回
+    </div>
+    <span class="form-page-title" id="pageMainTitle">代建项目单</span>
+  </div>
+  <div class="form-header-right" style="display:flex;align-items:center;gap:10px;">
+    
+  </div>
+</div>
+
+<div class="form-page-scroll">
+<div class="form-page-inner">
+
+
+<div class="dealer-select-zone">
+  <div class="dealer-select-hd">
+    <div class="fct-accent"></div>
+    <span style="font-size:14px;font-weight:700;color:#1f2329;">选择经销商</span>
+  </div>
+  <div class="dealer-select-body">
+
+    <!-- 默认态：未选择经销商 -->
+    <div id="dealerEmptyZone" class="dealer-empty-zone">
+      <button class="btn-select-dealer" onclick="openDealerModal()">选择经销商</button>
+      <div class="dealer-empty-hint">点击"选择经销商"打开弹窗，从经销商列表中检索并确认</div>
+    </div>
+
+    <!-- 已选态：已选经销商（默认隐藏） -->
+    <div id="dealerSelectedCard" class="dealer-selected-card" style="display:none;">
+      <div class="dealer-selected-info">
+        <div class="dealer-selected-name" id="dealerDispName">--</div>
+        <div class="dealer-selected-meta">
+          <span class="dealer-meta-item" id="dealerDispAccount">主账号：--</span>
+          <span class="dealer-meta-sep">|</span>
+          <span class="dealer-meta-item" id="dealerDispOwner">业务负责人：--</span>
+          <span class="dealer-meta-sep">|</span>
+          <span class="dealer-meta-item" id="dealerDispOwnerPhone">业务负责人电话：--</span>
+        </div>
+      </div>
+      <button class="dealer-change-btn" onclick="openDealerModal()">更换经销商</button>
+    </div>
+
+  </div>
+</div>
+
+
+<div id="m5FormBody" style="display:none;">
+
+<div class="form-card" style="background:#FFFBE6;border:1px solid #ffe58f;">
+  <div class="form-card-body" style="padding:12px 16px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <label style="font-size:13px;color:#1f2329;font-weight:600;white-space:nowrap;">业务线 <span style="color:#d32f2f;">*</span></label>
+      <div class="biz-type-selector" id="m5BizSelectorCard">
+        <div class="biz-type-option active" onclick="m5SelectBizType(this,'')">请选择</div>
+        <div class="biz-type-option" onclick="m5SelectBizType(this,'central')">中央空调</div>
+        <div class="biz-type-option" onclick="m5SelectBizType(this,'coldchain')">冷链</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="form-card" id="cardEquip">
+  <div class="equip-card-hd">
+    <div class="equip-card-hd-left">
+      <div class="fct-accent"></div>
+      <span style="font-size:14px;font-weight:700;color:#1f2329;">设备清单</span>
+      <span style="font-size:12px;color:#8f959e;" id="m5EquipCountLabel">已添加 3 / 99</span>
+      <span class="equip-limit-tip" id="m5EquipLimitTip" style="margin-left:8px;"></span>
+    </div>
+    <div class="equip-card-hd-right">
+      <button class="btn btn-sm" onclick="m5ShowImportModal()">批量添加商品</button>
+      <button class="btn btn-sm" onclick="m5ShowAddStdModal()">添加商品</button>
+      <button class="btn btn-sm" onclick="m5AddNonStdRow()">添加非标商品</button>
+    </div>
+  </div>
+  <div style="padding:12px 16px;">
+    <div class="equip-table-wrap">
+      <table class="equip-table">
+        <thead>
+          <tr>
+            <th style="width:44px;text-align:center;">序号</th>
+            
+            <th style="width:36px;">&nbsp;</th>
+            <th style="min-width:80px;">品类</th>
+            <th style="min-width:160px;">商品名称</th>
+            <th style="min-width:100px;">型号</th>
+            <th style="min-width:110px;">SKU编码</th>
+            <th style="min-width:80px;"><span class="req">*</span>申请数量</th>
+            <th style="min-width:100px;"><span class="req">*</span>申请价格</th>
+            <th style="min-width:80px;"><span class="req">*</span>申请点位</th>
+            <th style="min-width:120px;">商品行备注</th>
+            <th style="width:64px;text-align:center;">操作</th>
+          </tr>
+        </thead>
+        <tbody id="m5EquipTbody">
+          <tr data-nonstd="false">
+            <td style="text-align:center;color:#8f959e;">1</td>
+            <td></td>
+            <td style="color:#1f2329;">多联机</td>
+            <td style="color:#1f2329;">格力 GMV-H224WL/A1 多联机组</td>
+            <td style="color:#1f2329;">GMV-H224WL/A1</td>
+            <td style="color:#1f2329;">SKU-MLJ-224A1</td>
+            <td><input class="td-input td-num equip-qty" style="width:70px;" type="number" value="10" min="1" max="9999999" onchange="m5RecalcSummary()"></td>
+            <td><input class="td-input td-num equip-price" style="width:90px;" type="number" value="19800" min="0" step="0.01" data-webprice="19800" onchange="m5RecalcSummary()"></td>
+            <td><div style="display:flex;align-items:center;gap:2px;"><input class="td-input td-num equip-point" style="width:50px;" type="number" value="87" min="0" max="100" step="0.1" onchange="m5CalcPriceFromPoint(this);m5RecalcSummary()"><span style="font-size:11px;color:#646a73;">%</span></div></td>
+            <td><input class="td-input" style="width:110px;" placeholder="选填备注..."></td>
+            <td class="td-op"><a onclick="m5DelRow(this)">删除</a></td>
+          </tr>
+          <tr data-nonstd="false">
+            <td style="text-align:center;color:#8f959e;">2</td>
+            <td></td>
+            <td style="color:#1f2329;">中央空调</td>
+            <td style="color:#1f2329;">格力 KFRd-120LW/NhGb1B 柜机</td>
+            <td style="color:#1f2329;">KFRd-120LW/NhGb1B</td>
+            <td style="color:#1f2329;">SKU-GJ-120GB</td>
+            <td><input class="td-input td-num equip-qty" style="width:70px;" type="number" value="8" min="1" max="9999999" onchange="m5RecalcSummary()"></td>
+            <td><input class="td-input td-num equip-price" style="width:90px;" type="number" value="7600" min="0" step="0.01" data-webprice="7600" onchange="m5RecalcSummary()"></td>
+            <td><div style="display:flex;align-items:center;gap:2px;"><input class="td-input td-num equip-point" style="width:50px;" type="number" value="91" min="0" max="100" step="0.1" onchange="m5CalcPriceFromPoint(this);m5RecalcSummary()"><span style="font-size:11px;color:#646a73;">%</span></div></td>
+            <td><input class="td-input" style="width:110px;" placeholder="选填备注..."></td>
+            <td class="td-op"><a onclick="m5DelRow(this)">删除</a></td>
+          </tr>
+          <tr data-nonstd="false">
+            <td style="text-align:center;color:#8f959e;">3</td>
+            <td></td>
+            <td style="color:#1f2329;">新风</td>
+            <td style="color:#1f2329;">格力 FGR5Pd/NhBa1 吊顶式新风</td>
+            <td style="color:#1f2329;">FGR5Pd/NhBa1</td>
+            <td style="color:#1f2329;">SKU-XF-5NBA1</td>
+            <td><input class="td-input td-num equip-qty" style="width:70px;" type="number" value="10" min="1" max="9999999" onchange="m5RecalcSummary()"></td>
+            <td><input class="td-input td-num equip-price" style="width:90px;" type="number" value="4200" min="0" step="0.01" data-webprice="4200" onchange="m5RecalcSummary()"></td>
+            <td><div style="display:flex;align-items:center;gap:2px;"><input class="td-input td-num equip-point" style="width:50px;" type="number" value="89" min="0" max="100" step="0.1" onchange="m5CalcPriceFromPoint(this);m5RecalcSummary()"><span style="font-size:11px;color:#646a73;">%</span></div></td>
+            <td><input class="td-input" style="width:110px;" placeholder="选填备注..."></td>
+            <td class="td-op"><a onclick="m5DelRow(this)">删除</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="equip-table-foot">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="equip-summary-item">总套数：<span id="m5EquipTotalQty">28</span> 套&nbsp;&nbsp;|&nbsp;&nbsp;总申请金额：<span id="m5EquipTotalAmt">¥ 156,400.00</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="form-card" id="cardUser">
+  <div class="form-card-header">
+    <div class="form-card-title">
+      <div class="fct-accent"></div>
+      <span class="fct-text">使用方信息</span>
+    </div>
+  </div>
+  <div class="form-card-body" id="m5CardUserBody">
+    <div class="form-grid">
+      <!-- 项目名称 → I01-1 -->
+      <div class="form-item">
+        <label class="form-label">项目名称 <span class="req">*</span></label>
+        <input type="text" class="form-ctrl" placeholder="请输入项目名称，最多100个字符" maxlength="100" value="广州某写字楼多联机系统改造项目">
+      </div>
+      <!-- 客户类型 → 新选项：客户/供应商/设计院/工程商/总包/其他（2026-07-20） -->
+      <div class="form-item">
+        <label class="form-label">客户类型 <span class="req">*</span></label>
+        <select class="form-ctrl" id="m5CustomerType">
+          <option value="">请选择</option>
+          <option value="customer" selected>客户</option>
+          <option value="supplier">供应商</option>
+          <option value="design">设计院</option>
+          <option value="engineer">工程商</option>
+          <option value="general">总包</option>
+          <option value="other">其他</option>
+        </select>
+      </div>
+      <!-- 客户名称 → NM-2 + 工商校验手动确认（2026-07-20） -->
+      <div class="form-item">
+        <label class="form-label">客户名称 <span class="req">*</span></label>
+        <div class="biz-check-wrap" data-biz-name="m5CustomerName">
+          <div style="display:flex;gap:6px;">
+            <input type="text" class="form-ctrl biz-check-input" placeholder="请输入客户名称" value="广州天河某科技集团有限公司" data-init-val="广州天河某科技集团有限公司" oninput="m5OnBizFieldChange('m5CustomerName')">
+            <button class="business-check-btn" onclick="m5DoBizCheck('m5CustomerName')">核对工商信息</button>
+          </div>
+          <div class="biz-check-status" id="m5BizStatus_m5CustomerName"></div>
+        </div>
+      </div>
+      <!-- 采购单位 → NM-2 + 工商校验手动确认（2026-07-20） -->
+      <div class="form-item">
+        <label class="form-label">采购单位 <span class="req">*</span></label>
+        <div class="biz-check-wrap" data-biz-name="m5PurchaseUnit">
+          <div style="display:flex;gap:6px;">
+            <input type="text" class="form-ctrl biz-check-input" placeholder="请输入采购单位" value="广州天河某科技集团有限公司" data-init-val="广州天河某科技集团有限公司" oninput="m5OnBizFieldChange('m5PurchaseUnit')">
+            <button class="business-check-btn" onclick="m5DoBizCheck('m5PurchaseUnit')">核对工商信息</button>
+          </div>
+          <div class="biz-check-status" id="m5BizStatus_m5PurchaseUnit"></div>
+        </div>
+      </div>
+      <!-- 行业大类 → S02-1 -->
+      <div class="form-item">
+        <label class="form-label">行业大类 <span class="req">*</span></label>
+        <select class="form-ctrl">
+          <option>请选择</option>
+          <option>房地产</option>
+          <option>酒店/宾馆</option>
+          <option>医院</option>
+          <option>学校</option>
+          <option>政府/公共机构</option>
+          <option selected>商超/零售</option>
+          <option>工业厂房</option>
+          <option>其他</option>
+        </select>
+      </div>
+      <!-- 使用方负责人 → I01-1 -->
+      <div class="form-item">
+        <label class="form-label">使用方负责人 <span class="req">*</span></label>
+        <input type="text" class="form-ctrl" placeholder="请输入负责人姓名" value="刘志强">
+      </div>
+      <!-- 联系方式 → I01-14（切换器驱动输入框） -->
+      <div class="form-item">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <label class="form-label" style="margin-bottom:0;">联系方式 <span class="req">*</span><span class="label-tip">（二选一必填）</span></label>
+          <div class="contact-switch" id="m5ContactSwitch" style="margin-bottom:0;">
+            <div class="contact-switch-btn active" onclick="m5SwitchContact('mobile')">联系手机</div>
+            <div class="contact-switch-btn" onclick="m5SwitchContact('tel')">固定电话</div>
+          </div>
+        </div>
+        <div id="m5ContactMobileWrap" style="display:flex;flex-direction:column;gap:2px;">
+          <input type="text" class="form-ctrl" id="m5InputMobile" placeholder="请输入，11位数字，1开头" maxlength="11" value="13987654321">
+          <div class="form-hint">11位数字，须以1开头</div>
+        </div>
+        <div id="m5ContactTelWrap" style="display:none;flex-direction:column;gap:2px;">
+          <input type="text" class="form-ctrl" id="m5InputTel" placeholder="如：07561234567" maxlength="20">
+          <div class="form-hint">7-12位数字或"-"，不可含空格</div>
+        </div>
+      </div>
+      <!-- 项目预计设备金额 → I02-1 -->
+      <div class="form-item">
+        <label class="form-label">项目预计设备金额（万元）<span class="req">*</span></label>
+        <input type="number" class="form-ctrl" placeholder="请输入，保留2位小数" value="156.4">
+      </div>
+      <!-- 空调面积 → I02-1 -->
+      <div class="form-item" id="m5AreaWrap">
+        <label class="form-label">空调面积（㎡）<span class="req">*</span></label>
+        <input type="number" class="form-ctrl" placeholder="请输入" value="2800">
+      </div>
+      <!-- 容积（冷链时显示） → I02-1 -->
+      <div class="form-item" id="m5VolumeWrap" style="display:none;">
+        <label class="form-label">容积（m³）<span class="req">*</span></label>
+        <input type="number" class="form-ctrl" placeholder="请输入" value="9800">
+        <div class="form-hint">当业务线类型=冷链时必填</div>
+      </div>
+      <!-- 项目地址 → S05-1+S05-2+I01-1（紧凑28px行高，span2） -->
+      <div class="form-item span2">
+        <label class="form-label">项目地址 <span class="req">*</span></label>
+        <div class="addr-row" style="gap:6px;margin-bottom:4px;">
+          <select class="form-ctrl" style="height:28px;font-size:12px;"><option selected>广东省</option><option>北京市</option><option>上海市</option></select>
+          <select class="form-ctrl" style="height:28px;font-size:12px;"><option selected>广州市</option><option>珠海市</option><option>深圳市</option></select>
+          <select class="form-ctrl" style="height:28px;font-size:12px;"><option selected>天河区</option><option>越秀区</option><option>荔湾区</option></select>
+          <select class="form-ctrl" style="height:28px;font-size:12px;"><option selected>天河北街道</option><option>石牌街道</option></select>
+        </div>
+        <input type="text" class="form-ctrl addr-detail-compact" style="height:28px;" placeholder="详细地址，最多50字符" maxlength="50" value="天河北路385号某科技大厦18楼">
+        <div class="addr-hint-compact" style="font-size:11px;color:#8f959e;margin-top:1px;">不允许纯空格/制表符/换行符</div>
+      </div>
+      <!-- 跨区类型 → F01-2（只读） -->
+      <div class="form-item">
+        <label class="form-label">跨区类型</label>
+        <div class="field-readonly" id="m5CrossRegionDisplay">
+          <span class="cross-region-tag inter">省外跨区</span>
+        </div>
+        <div class="form-hint">由项目地址失焦后系统自动判断</div>
+      </div>
+      <!-- 执行单位 → I01-8+S02-1 -->
+      <div class="form-item">
+        <label class="form-label">执行单位 <span class="req">*</span></label>
+        <select class="form-ctrl">
+          <option selected>珠海华鸿电器销售有限公司（当前经销商）</option>
+          <option>某分销商A</option>
+          <option>某分销商B</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ===== 状态补充卡片（在使用方信息卡片内） ===== -->
+    <div class="state-ext-card">
+      <div class="state-ext-grid">
+        <!-- 项目状态（占整行） -->
+        <div class="form-item span3">
+          <label class="form-label">项目状态 <span class="req">*</span></label>
+          <select class="form-ctrl" id="m5ProjectStatus" onchange="m5ToggleStateExt(this.value)">
+            <option value="跟进中" selected>跟进中</option><option value="已中标">已中标</option><option value="已签单">已签单</option><option value="已丢单">已丢单</option><option value="已流标">已流标</option>
+          </select>
+        </div>
+
+        <!-- 已中标：中标通知书上传 -->
+        <div class="form-item" id="m5StateBidExt" style="display:none;">
+          <label class="form-label">中标通知书 <span class="req">*</span></label>
+          <div class="up-zone" onclick="document.getElementById('m5BidFileInput').click()" style="border:1.5px dashed #c5cae9;border-radius:4px;padding:14px;text-align:center;cursor:pointer;background:#fafbfc;">
+            <span style="font-size:12px;color:#8f959e;">📎 上传文件</span>
+          </div>
+          <input type="file" id="m5BidFileInput" style="display:none;" accept=".png,.jpg,.jpeg,.pdf,.dwg,.zip,.rar,.doc,.docx,.xls,.xlsx" onchange="m5AddStateFile('bid','m5BidFileInput',this)">
+          <div class="fl-list" id="m5BidFileList" style="margin-top:4px;"></div>
+          <div class="form-hint">支持 .png/.jpg/.pdf/.dwg/.zip/.rar/.doc/.docx/.xls/.xlsx，单个文件不超过20MB</div>
+        </div>
+
+        <!-- 已签单字段组 -->
+        <div class="form-item" id="m5SignHasContract" style="display:none;">
+          <label class="form-label">是否有合同 <span class="req">*</span></label>
+          <select class="form-ctrl" onchange="m5ToggleSignFields(this.value)">
+            <option value="">请选择</option>
+            <option value="yes">是</option>
+            <option value="no">否</option>
+          </select>
+        </div>
+        <div class="form-item" id="m5SignContractItem" style="display:none;">
+          <label class="form-label">合同附件 <span class="req">*</span></label>
+          <div class="up-zone" onclick="document.getElementById('m5SignContractInput').click()" style="border:1.5px dashed #c5cae9;border-radius:4px;padding:14px;text-align:center;cursor:pointer;background:#fafbfc;">
+            <span style="font-size:12px;color:#8f959e;">📎 上传文件</span>
+          </div>
+          <input type="file" id="m5SignContractInput" style="display:none;" accept=".png,.jpg,.jpeg,.pdf,.dwg,.zip,.rar,.doc,.docx,.xls,.xlsx" onchange="m5AddStateFile('signContract','m5SignContractInput',this)">
+          <div class="fl-list" id="m5SignContractFileList" style="margin-top:4px;"></div>
+          <div class="form-hint">支持 .png/.jpg/.pdf/.dwg/.zip/.rar/.doc/.docx/.xls/.xlsx</div>
+        </div>
+        <div class="form-item" id="m5SignNoContractItem" style="display:none;">
+          <label class="form-label">无合同签单说明 <span class="req">*</span></label>
+          <div class="up-zone" onclick="document.getElementById('m5SignNoContractInput').click()" style="border:1.5px dashed #c5cae9;border-radius:4px;padding:14px;text-align:center;cursor:pointer;background:#fafbfc;">
+            <span style="font-size:12px;color:#8f959e;">📎 上传文件</span>
+          </div>
+          <input type="file" id="m5SignNoContractInput" style="display:none;" accept=".png,.jpg,.jpeg,.pdf,.dwg,.zip,.rar,.doc,.docx,.xls,.xlsx" onchange="m5AddStateFile('signNoContract','m5SignNoContractInput',this)">
+          <div class="fl-list" id="m5SignNoContractFileList" style="margin-top:4px;"></div>
+          <div class="form-hint">支持 .png/.jpg/.pdf/.dwg/.zip/.rar/.doc/.docx/.xls/.xlsx</div>
+        </div>
+        <div class="form-item" id="m5SignCustomerItem" style="display:none;">
+          <label class="form-label">合同客户 <span class="req">*</span></label>
+          <div class="biz-check-wrap" data-biz-name="m5SignCustomer">
+            <div style="display:flex;gap:6px;">
+              <input type="text" class="form-ctrl biz-check-input" id="m5SignCustomer" placeholder="请输入客户名称" oninput="m5OnBizFieldChange('m5SignCustomer')">
+              <button class="business-check-btn" onclick="m5DoTianyanCheck('m5SignCustomer')" style="height:32px;">工商校验</button>
+            </div>
+            <div class="biz-check-status" id="m5BizStatus_m5SignCustomer"></div>
+          </div>
+        </div>
+        <div class="form-item" id="m5SignAmountItem" style="display:none;">
+          <label class="form-label">签单金额（元）<span class="req">*</span></label>
+          <input type="number" class="form-ctrl" id="m5SignAmount" placeholder="0.00" min="0" step="0.01">
+        </div>
+
+        <!-- 已丢标字段组 -->
+        <div class="form-item" id="m5StateFailExt" style="display:none;">
+          <label class="form-label">丢单原因 <span class="req">*</span></label>
+          <select class="form-ctrl">
+            <option value="">请选择丢单原因</option>
+            <option value="产品原因">产品原因</option>
+            <option value="技术原因">技术原因</option>
+            <option value="价格原因">价格原因</option>
+          </select>
+        </div>
+        <div class="form-item" id="m5FailReportItem" style="display:none;">
+          <label class="form-label">丢单报告 <span class="req">*</span></label>
+          <div class="up-zone" onclick="document.getElementById('m5FailReportInput').click()" style="border:1.5px dashed #c5cae9;border-radius:4px;padding:14px;text-align:center;cursor:pointer;background:#fafbfc;">
+            <span style="font-size:12px;color:#8f959e;">📎 上传文件</span>
+          </div>
+          <input type="file" id="m5FailReportInput" style="display:none;" accept=".png,.jpg,.jpeg,.pdf,.dwg,.zip,.rar,.doc,.docx,.xls,.xlsx" onchange="m5AddStateFile('fail','m5FailReportInput',this)">
+          <div class="fl-list" id="m5FailFileList" style="margin-top:4px;"></div>
+          <div class="form-hint">支持 .png/.jpg/.pdf/.dwg/.zip/.rar/.doc/.docx/.xls/.xlsx</div>
+        </div>
+      </div>
+    </div>
+    <!-- /状态补充卡片 -->
+  </div>
+</div>
+
+<div class="form-card" id="cardBase">
+  <div class="form-card-header">
+    <div class="form-card-title">
+      <div class="fct-accent"></div>
+      <span class="fct-text">基本信息</span>
+    </div>
+  </div>
+  <div class="form-card-body" id="m5CardBaseBody">
+    <div class="form-grid">
+      <div class="form-item" style="display:none;">
+        <label class="form-label">业务线 <span class="req">*</span></label>
+        <select class="form-ctrl" id="m5BizType" onchange="m5SyncHiddenBizType()">
+          <option value="" selected>请选择</option>
+          <option value="central">中央空调</option>
+          <option value="coldchain">冷链</option>
+        </select>
+      </div>
+      <!-- 项目类型 → F01-2（只读） -->
+      <div class="form-item">
+        <label class="form-label">项目类型 <span class="req">*</span></label>
+        <div class="field-readonly">单体项目</div>
+      </div>
+      <!-- 项目单号 → F01-2（只读） -->
+      <div class="form-item">
+        <label class="form-label">项目单号</label>
+        <div class="field-readonly">
+          <span style="color:#8f959e;font-size:13px;">提交后自动生成</span>
+        </div>
+        <div class="form-hint">提交工程登录申请后，系统生成项目单号</div>
+      </div>
+      <!-- 经销商名称 → I01-8（只读，由选择区带入） -->
+      <div class="form-item">
+        <label class="form-label">经销商名称</label>
+        <div class="field-readonly" id="m5BaseDealerName"><span style="color:#8f959e;font-size:13px;">未选择</span></div>
+      </div>
+      <!-- 经销商电话 → I01-8（只读，由选择区带入） -->
+      <div class="form-item">
+        <label class="form-label">经销商电话</label>
+        <div class="field-readonly" id="m5BaseDealerPhone"><span style="color:#8f959e;font-size:13px;">未选择</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="form-card" id="cardOther">
+  <div class="form-card-header">
+    <div class="form-card-title">
+      <div class="fct-accent"></div>
+      <span class="fct-text">其他信息</span>
+    </div>
+  </div>
+  <div class="form-card-body" id="m5CardOtherBody">
+    <div class="form-grid">
+      <!-- 备注 → I01-5 -->
+      <div class="form-item span3">
+        <label class="form-label">备注</label>
+        <textarea class="form-ctrl" style="height:80px;" placeholder="选填，最多500字符，不允许纯空格/制表符/换行符" maxlength="500">管理端代建，由区域经理陈明协助客户录入，经销商已确认授权。</textarea>
+      </div>
+      <!-- 附件上传 → U01-1 -->
+      <div class="form-item span3">
+        <label class="form-label">附件上传</label>
+        <div class="attach-zone" onclick="alert('演示：点击上传文件')">
+          <div class="attach-zone-text">点击或拖拽文件到此处上传&nbsp;<span>（支持 PNG / JPG / PDF / Word / Excel，单个不超过10MB，最多10个）</span></div>
+        </div>
+        <div class="attach-list">
+          <div class="attach-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="1" width="10" height="12" rx="1" stroke="#3b5998" stroke-width="1.2"/><path d="M4 5h6M4 7.5h6M4 10h4" stroke="#3b5998" stroke-width="1" stroke-linecap="round"/></svg>
+            <span class="at-name">改造方案_终稿_v3.pdf</span>
+            <span style="color:#8f959e;font-size:11px;">5.1MB</span>
+            <span class="at-del" onclick="this.parentElement.remove()">×</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="height:68px;"></div>
+</div><!-- /m5FormBody -->
+</div></div>
+
+
+<div class="form-footer" id="m5FormFooter">
+  <div class="form-footer-left" id="footerTip">提交后进入登录审批</div>
+  <div class="form-footer-right">
+    <button class="btn-submit" id="btnSubmit" disabled onclick="submitEngineeringLogin()">提交</button>
+  </div>
+</div>
+
+</div><!-- /page-root -->
+
+<!-- ===== 添加经销商弹窗 ===== -->
+<div class="modal-overlay" id="dealerModal" style="display:none;" onclick="if(event.target===this)closeDealerModal()">
+  <div class="modal-content modal-xl">
+    <div class="modal-header">
+      <span class="modal-title">添加经销商</span>
+      <span class="modal-close" onclick="closeDealerModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <!-- 搜索条件：经销商名称 / 主账号 / 业务负责人电话 / 业务负责人 / 业务经理 -->
+      <div class="dl-filter">
+        <div class="dl-filter-item">
+          <span class="dl-label">经销商名称</span>
+          <input type="text" class="form-ctrl" id="dlfName" placeholder="请输入" maxlength="100">
+        </div>
+        <div class="dl-filter-item">
+          <span class="dl-label">主账号</span>
+          <input type="text" class="form-ctrl" id="dlfAccount" placeholder="请输入" maxlength="100">
+        </div>
+        <div class="dl-filter-item">
+          <span class="dl-label">业务负责人电话</span>
+          <input type="text" class="form-ctrl" id="dlfOwnerPhone" placeholder="请输入经销商业务负责人电话" maxlength="100">
+        </div>
+        <div class="dl-filter-item">
+          <span class="dl-label">业务负责人</span>
+          <input type="text" class="form-ctrl" id="dlfOwner" placeholder="请输入经销商业务负责人姓名" maxlength="100">
+        </div>
+        <div class="dl-filter-item">
+          <span class="dl-label">业务经理</span>
+          <input type="text" class="form-ctrl" id="dlfManager" placeholder="请输入" maxlength="100">
+        </div>
+        <div class="dl-filter-actions" style="grid-column:4;">
+          <button class="btn btn-primary btn-sm" onclick="searchDealer()">查询</button>
+          <button class="btn btn-sm" onclick="resetDealerSearch()">重置</button>
+        </div>
+      </div>
+      <div class="product-table-wrap" style="max-height:300px;">
+        <table class="product-select-table" style="min-width:900px;">
+          <thead>
+            <tr>
+              <th style="width:40px;text-align:center;"><input type="checkbox" onchange="toggleAllDealerRows(this)"></th>
+              <th>经销名称</th>
+              <th style="width:140px;">主账号</th>
+              <th style="width:200px;">业务负责人</th>
+              <th style="width:200px;">业务负责人电话</th>
+              <th style="width:200px;">业务经理</th>
+            </tr>
+          </thead>
+          <tbody id="dealerListTbody">
+            <tr data-did="1" onclick="selectDealerRow(this)">
+              <td style="text-align:center;"><input type="checkbox" name="dealerChk" value="1" checked onclick="onDealerChk(this)"></td>
+              <td>测试股份有限公司LZY</td>
+              <td>V10999999999</td>
+              <td>张萌萌（取经销商公司的业务负责人）</td>
+              <td>经销商业务负责人电话，非账号电话</td>
+              <td>李某（当前管理经销商的业务经理姓名）</td>
+            </tr>
+            <!-- 字段说明行：仅说明列内文本规则，不参与选择/查询 -->
+            <tr class="dealer-note-row" style="pointer-events:none;">
+              <td style="text-align:center;"><input type="checkbox" disabled></td>
+              <td>显示全，可支持换行。</td>
+              <td>显示全，可支持换行。</td>
+              <td>显示全，可支持换行。</td>
+              <td>显示全，可支持换行。</td>
+              <td>显示全，可支持换行。</td>
+            </tr>
+            <tr data-did="2" onclick="selectDealerRow(this)">
+              <td style="text-align:center;"><input type="checkbox" name="dealerChk" value="2" onclick="onDealerChk(this)"></td>
+              <td>珠海华鸿电器销售有限公司</td>
+              <td>V10882018045</td>
+              <td>陈伟强（取经销商公司的业务负责人）</td>
+              <td>13812345678</td>
+              <td>林海东（当前管理经销商的业务经理姓名）</td>
+            </tr>
+            <tr data-did="3" onclick="selectDealerRow(this)">
+              <td style="text-align:center;"><input type="checkbox" name="dealerChk" value="3" onclick="onDealerChk(this)"></td>
+              <td>广州天河制冷设备有限公司</td>
+              <td>V10882019012</td>
+              <td>周敏（取经销商公司的业务负责人）</td>
+              <td>13987654321</td>
+              <td>林海东（当前管理经销商的业务经理姓名）</td>
+            </tr>
+            <tr data-did="4" onclick="selectDealerRow(this)">
+              <td style="text-align:center;"><input type="checkbox" name="dealerChk" value="4" onclick="onDealerChk(this)"></td>
+              <td>深圳前海智能空调工程有限公司</td>
+              <td>V10882020033</td>
+              <td>吴建国（取经销商公司的业务负责人）</td>
+              <td>0755-86001234</td>
+              <td>郑文斌（当前管理经销商的业务经理姓名）</td>
+            </tr>
+            <tr data-did="5" onclick="selectDealerRow(this)">
+              <td style="text-align:center;"><input type="checkbox" name="dealerChk" value="5" onclick="onDealerChk(this)"></td>
+              <td>佛山南海格力专卖店</td>
+              <td>V10882018067</td>
+              <td>黄小玲（取经销商公司的业务负责人）</td>
+              <td>0757-86223388</td>
+              <td>郑文斌（当前管理经销商的业务经理姓名）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination-bar">
+        <div class="page-info">共 200 条</div>
+        <div class="page-controls">
+          <span class="page-size"><select><option>10条/页</option><option>20条/页</option><option>50条/页</option></select></span>
+          <span class="page-btn disabled">&lt;</span>
+          <span class="page-btn active">1</span>
+          <span class="page-btn">2</span>
+          <span class="page-btn">3</span>
+          <span class="page-btn">4</span>
+          <span class="page-btn">5</span>
+          <span class="page-btn">6</span>
+          <span class="page-btn disabled">…</span>
+          <span class="page-btn">100</span>
+          <span class="page-btn disabled">&gt;</span>
+          <span class="page-jump">前往 <input type="number" value="1" min="1" max="100"> 页</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeDealerModal()">取消</button>
+      <button class="btn btn-primary" onclick="confirmDealer()">添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 添加标准商品弹窗 ===== -->
+<div class="modal-overlay" id="m5AddStdModal" style="display:none;" onclick="if(event.target===this)m5CloseAddStdModal()">
+  <div class="modal-content modal-lg">
+    <div class="modal-header">
+      <span class="modal-title">添加商品</span>
+      <span class="modal-close" onclick="m5CloseAddStdModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="filter-row">
+        <div class="filter-item">
+          <label class="filter-label">商品名称</label>
+          <input type="text" class="form-ctrl filter-input" placeholder="模糊搜索" maxlength="100">
+        </div>
+        <div class="filter-item">
+          <label class="filter-label">SKU编码</label>
+          <input type="text" class="form-ctrl filter-input" placeholder="模糊搜索" maxlength="100">
+        </div>
+        <div class="filter-item">
+          <label class="filter-label">产品型号</label>
+          <input type="text" class="form-ctrl filter-input" placeholder="模糊搜索" maxlength="100">
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-primary btn-sm">查询</button>
+          <button class="btn btn-sm">重置</button>
+        </div>
+      </div>
+      <div class="product-table-wrap">
+        <table class="product-select-table">
+          <thead>
+            <tr>
+              <th style="width:40px;text-align:center;"><input type="checkbox" onchange="m5ToggleAllChecks(this)"></th>
+              <th style="width:64px;text-align:center;">商品图片</th>
+              <th>商品名称</th>
+              <th style="width:120px;">SKU编码</th>
+              <th style="width:90px;">产品类型</th>
+              <th style="width:100px;">产品型号</th>
+              <th style="width:90px;">产品系列</th>
+              <th style="width:100px;text-align:right;">网批售价</th>
+            </tr>
+          </thead>
+          <tbody id="m5AddStdTbody">
+            <tr>
+              <td style="text-align:center;"><input type="checkbox" class="row-chk"></td>
+              <td style="text-align:center;"><div class="prod-thumb">图片</div></td>
+              <td>格力 GMV-H224WL/A1 多联机组</td>
+              <td>SKU-MLJ-224A1</td>
+              <td>多联机</td>
+              <td>GMV-H224WL/A1</td>
+              <td>GMV系列</td>
+              <td style="text-align:right;">¥ 19,800.00</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox" class="row-chk"></td>
+              <td style="text-align:center;"><div class="prod-thumb">图片</div></td>
+              <td>格力 KFRd-120LW/NhGb1B 柜机</td>
+              <td>SKU-GJ-120GB</td>
+              <td>中央空调</td>
+              <td>KFRd-120LW/NhGb1B</td>
+              <td>NhGb系列</td>
+              <td style="text-align:right;">¥ 7,600.00</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><input type="checkbox" class="row-chk"></td>
+              <td style="text-align:center;"><div class="prod-thumb">图片</div></td>
+              <td>格力 FGR5Pd/NhBa1 吊顶式新风</td>
+              <td>SKU-XF-5NBA1</td>
+              <td>新风</td>
+              <td>FGR5Pd/NhBa1</td>
+              <td>NhBa系列</td>
+              <td style="text-align:right;">¥ 4,200.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination-bar">
+        <div class="page-info">共 3 条</div>
+        <div class="page-controls">
+          <span class="page-btn disabled">上一页</span>
+          <span class="page-btn active">1</span>
+          <span class="page-btn disabled">下一页</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="m5CloseAddStdModal()">取消</button>
+      <button class="btn btn-primary" onclick="m5ConfirmAddStd()">添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 批量导入弹窗 ===== -->
+<div class="modal-overlay" id="m5ImportModal" style="display:none;" onclick="if(event.target===this)m5CloseImportModal()">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span class="modal-title">批量添加商品</span>
+      <span class="modal-close" onclick="m5CloseImportModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="import-notice">
+        <div class="import-notice-item">① 单次最多导入 <b>500</b> 条商品记录</div>
+        <div class="import-notice-item">② 导入将<b>覆盖</b>当前已添加的旧数据</div>
+        <div class="import-notice-item">③ <a href="#" style="color:#3b5998;text-decoration:underline;" onclick="alert('演示：下载模板')">下载批量导入模板</a></div>
+      </div>
+      <div class="import-file-zone">
+        <button class="btn" onclick="document.getElementById('m5FileInput').click()">选择文件</button>
+        <button class="btn" onclick="m5MockUpload()">上传文件</button>
+        <input type="file" id="m5FileInput" style="display:none;" accept=".xlsx,.xls" onchange="m5OnFileSelected(this)">
+        <span class="import-file-name" id="m5ImportFileName">未选择文件</span>
+      </div>
+      <div class="import-result" id="m5ImportResult" style="display:none;">
+        <div class="import-result-row">
+          <span class="import-result-label">文件名：</span>
+          <span id="m5ImportFileNameDisplay">批量导入模板.xlsx</span>
+        </div>
+        <div class="import-result-row">
+          <span class="import-result-label">上传进度：</span>
+          <div class="progress-bar"><div class="progress-fill" id="m5ProgressFill" style="width:0%;"></div></div>
+          <span class="progress-text" id="m5ProgressText">0%</span>
+        </div>
+        <div class="import-result-row">
+          <span class="import-result-label">上传时间：</span>
+          <span id="m5ImportTime"></span>
+        </div>
+        <div class="import-result-row">
+          <span class="import-result-label">上传人：</span>
+          <span>当前用户（管理端）</span>
+        </div>
+        <div class="import-result-row">
+          <a href="#" style="color:#d32f2f;font-size:12px;" onclick="alert('演示：下载失败记录')">下载失败记录</a>
+        </div>
+        <div class="import-summary" id="m5ImportSummary"></div>
+      </div>
+      <div class="import-fail-table-wrap" id="m5ImportFailWrap" style="display:none;margin-top:12px;">
+        <div style="font-size:13px;font-weight:700;color:#d32f2f;margin-bottom:8px;">导入失败记录</div>
+        <table class="import-fail-table">
+          <thead>
+            <tr>
+              <th style="width:50px;">序号</th>
+              <th>SKU编码</th>
+              <th style="width:100px;">申请数量</th>
+              <th>错误原因</th>
+            </tr>
+          </thead>
+          <tbody id="m5ImportFailBody">
+            <tr>
+              <td style="text-align:center;">1</td>
+              <td>SP1123913001</td>
+              <td style="text-align:center;">11</td>
+              <td style="color:#d32f2f;">sku编码xxx不存在</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">2</td>
+              <td>SP1123913002</td>
+              <td style="text-align:center;">5</td>
+              <td style="color:#d32f2f;">sku编码xxx不存在</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="m5CloseImportModal()">取消</button>
+      <button class="btn btn-primary" onclick="m5ConfirmImport()">确认导入</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* M5 v3 页面脚本 */
+
+function m5DealerConfirmClose(data) {
+  // 经销商确认后的回调
+}
+/* ------ 经销商选择区 ------ */
+var selectedDealerData = null; // 确认后的经销商数据（多选时取首条回填）
+
+function openDealerModal() {
+  // 清除弹窗中的选中状态
+  document.querySelectorAll('#dealerListTbody input[name="dealerChk"]').forEach(function(c){ c.checked = false; });
+  document.querySelectorAll('#dealerListTbody tr').forEach(function(tr){ tr.style.background = ''; });
+  document.getElementById('dealerModal').style.display = 'flex';
+}
+function closeDealerModal() {
+  document.getElementById('dealerModal').style.display = 'none';
+}
+// 点击行内复选框：切换高亮
+function onDealerChk(chk) {
+  if (window.event && window.event.stopPropagation) window.event.stopPropagation();
+  var tr = chk.closest('tr');
+  if (tr) tr.style.background = chk.checked ? 'rgba(59,89,152,.06)' : '';
+}
+function selectDealerRow(tr) {
+  var chk = tr.querySelector('input[name="dealerChk"]');
+  if(!chk) return;                       // 字段说明行不可选
+  chk.checked = !chk.checked;
+  tr.style.background = chk.checked ? 'rgba(59,89,152,.06)' : '';
+}
+// 表头全选
+function toggleAllDealerRows(head) {
+  document.querySelectorAll('#dealerListTbody input[name="dealerChk"]').forEach(function(c){ c.checked = head.checked; });
+  document.querySelectorAll('#dealerListTbody tr').forEach(function(tr){
+    var c = tr.querySelector('input[name="dealerChk"]');
+    if(c) tr.style.background = c.checked ? 'rgba(59,89,152,.06)' : '';
+  });
+}
+// 查询条件：字段 → 表格列下标 + 输入框 id
+var DEALER_FILTERS = [
+  [1, 'dlfName'],        // 经销名称
+  [2, 'dlfAccount'],     // 主账号
+  [3, 'dlfOwner'],       // 业务负责人
+  [4, 'dlfOwnerPhone'],  // 业务负责人电话
+  [5, 'dlfManager']      // 业务经理
+];
+function searchDealer() {
+  var kws = DEALER_FILTERS.map(function(p){
+    var el = document.getElementById(p[1]);
+    return { col: p[0], kw: el ? (el.value || '').trim().toLowerCase() : '' };
+  }).filter(function(k){ return k.kw; });
+  document.querySelectorAll('#dealerListTbody tr').forEach(function(tr) {
+    if(tr.classList.contains('dealer-note-row')) return;   // 字段说明行不参与查询
+    var tds = tr.querySelectorAll('td');
+    var hit = kws.every(function(k){
+      var txt = tds[k.col] ? tds[k.col].textContent.toLowerCase() : '';
+      return txt.indexOf(k.kw) >= 0;
+    });
+    tr.style.display = hit ? '' : 'none';
+  });
+}
+function resetDealerSearch() {
+  DEALER_FILTERS.forEach(function(p){
+    var el = document.getElementById(p[1]);
+    if(el) el.value = '';
+  });
+  document.querySelectorAll('#dealerListTbody tr').forEach(function(tr){ tr.style.display = ''; });
+}
+function confirmDealer() {
+  var checkedRows = [];
+  document.querySelectorAll('#dealerListTbody tr').forEach(function(tr){
+    var c = tr.querySelector('input[name="dealerChk"]');
+    if(c && c.checked) checkedRows.push(tr);
+  });
+  if(!checkedRows.length) { alert('请至少选择一个经销商'); return; }
+  var cells = checkedRows[0].querySelectorAll('td');
+  selectedDealerData = {
+    name:       cells[1].textContent.trim(),
+    account:    cells[2].textContent.trim(),
+    owner:      cells[3].textContent.trim(),
+    ownerPhone: cells[4].textContent.trim(),
+    manager:    cells[5].textContent.trim(),
+    count:      checkedRows.length
+  };
+  // 回填基本信息卡片
+  document.getElementById('m5BaseDealerName').innerHTML  = '<span style="color:#1f2329;">' + selectedDealerData.name + '</span>';
+  document.getElementById('m5BaseDealerPhone').innerHTML = '<span style="color:#1f2329;">' + selectedDealerData.ownerPhone + '</span>';
+  // 回填已选态
+  document.getElementById('dealerDispName').textContent       = selectedDealerData.name;
+  document.getElementById('dealerDispAccount').textContent    = '主账号：' + selectedDealerData.account;
+  document.getElementById('dealerDispOwner').textContent      = '业务负责人：' + selectedDealerData.owner;
+  document.getElementById('dealerDispOwnerPhone').textContent = '业务负责人电话：' + selectedDealerData.ownerPhone;
+  // 切换显示
+  document.getElementById('dealerEmptyZone').style.display     = 'none';
+  document.getElementById('dealerSelectedCard').style.display  = '';
+  // 显示表单卡片 + 启用提交按钮
+  document.getElementById('m5FormBody').style.display  = '';
+  document.getElementById('btnSubmit').disabled = false;
+  closeDealerModal();
+}
+
+/* ------ 联系方式切换器 ------ */
+function submitEngineeringLogin() {
+  if (!document.querySelector('#m5EquipTbody tr .qty-input, #m5EquipTbody tr input[type="number"], #m5EquipTbody tr a[onclick]')) {
+    alert('必须选择至少一个商品再提交');
+    return;
+  }
+  if (!confirm('确定提交工程登录申请吗？')) return;
+  alert('已提交工程登录申请，进入登录审批');
+  CommercialNavigation.go('管理端-工程项目列表');
+}
+
+function m5SwitchContact(type) {
+  document.querySelectorAll('#m5ContactSwitch .contact-switch-btn').forEach(function(b){ b.classList.remove('active'); });
+  event.target.classList.add('active');
+  document.getElementById('m5ContactMobileWrap').style.display = type==='mobile' ? 'flex' : 'none';
+  document.getElementById('m5ContactTelWrap').style.display    = type==='tel'    ? 'flex' : 'none';
+}
+
+/* ------ 业务线选择 ------ */
+var m5CurrentBizType = '';
+function m5SelectBizType(el, val) {
+  document.querySelectorAll('#m5BizSelectorCard .biz-type-option').forEach(function(b){ b.classList.remove('active'); });
+  el.classList.add('active');
+  m5CurrentBizType = val;
+  document.getElementById('m5BizType').value = val;
+  m5ToggleBizType();
+}
+function m5ToggleBizType() {
+  var isCold = m5CurrentBizType === 'coldchain';
+  document.getElementById('m5AreaWrap').style.display = isCold ? 'none' : '';
+  document.getElementById('m5VolumeWrap').style.display = isCold ? '' : 'none';
+}
+function m5SyncHiddenBizType() {
+  var val = document.getElementById('m5BizType').value;
+  document.querySelectorAll('#m5BizSelectorCard .biz-type-option').forEach(function(el) {
+    el.classList.toggle('active', el.textContent.trim() === (val === 'central' ? '中央空调' : val === 'coldchain' ? '冷链' : '请选择'));
+  });
+  m5CurrentBizType = val;
+  m5ToggleBizType();
+}
+
+/* ------ 设备清单 ------ */
+var m5EquipCount = 3;
+function m5DelRow(el) {
+  var tr = el.closest('tr');
+  if(tr) { tr.remove(); m5EquipCount = Math.max(0, m5EquipCount-1); m5UpdateEquipCount(); m5RecalcSummary(); }
+}
+// 点位→价格联动（仅标准行有webprice）
+function m5CalcPriceFromPoint(pointInput) {
+  var row = pointInput.closest('tr');
+  var priceInput = row.querySelector('.equip-price');
+  if(!priceInput || !priceInput.dataset.webprice) return;
+  var webPrice = parseFloat(priceInput.dataset.webprice);
+  if(!webPrice || webPrice <= 0) return;
+  var point = parseFloat(pointInput.value);
+  if(isNaN(point)) point = 0;
+  var newPrice = webPrice * (100 - point) / 100;
+  priceInput.value = newPrice.toFixed(2);
+}
+// 总套数/总申请金额自动刷新
+function m5RecalcSummary() {
+  var rows = document.querySelectorAll('#m5EquipTbody tr');
+  var totalQty = 0;
+  var totalAmt = 0;
+  rows.forEach(function(row) {
+    var qtyEl = row.querySelector('.equip-qty');
+    var priceEl = row.querySelector('.equip-price');
+    if(qtyEl && priceEl) {
+      var qty = parseInt(qtyEl.value) || 0;
+      var price = parseFloat(priceEl.value) || 0;
+      totalQty += qty;
+      totalAmt += qty * price;
+    }
+  });
+  var amtStr = '¥ ' + totalAmt.toLocaleString('zh-CN', {minimumFractionDigits:2, maximumFractionDigits:2});
+  var el1 = document.getElementById('m5EquipTotalQty');
+  var el2 = document.getElementById('m5EquipTotalAmt');
+  if(el1) el1.textContent = totalQty;
+  if(el2) el2.textContent = amtStr;
+}
+function m5AddNonStdRow() {
+  if(m5EquipCount >= 99) { alert('已达最大99条限制'); return; }
+  m5EquipCount++;
+  var tbody = document.getElementById('m5EquipTbody');
+  var tr = document.createElement('tr');
+  tr.setAttribute('data-nonstd','true');
+  tr.innerHTML = '<td style="text-align:center;color:#8f959e;">'+m5EquipCount+'</td>'
+    +'<td style="text-align:center;"><span class="nonstd-badge">非</span></td>'
+    +'<td><select class="td-input form-ctrl" style="width:80px;padding:2px 6px;height:30px;"><option>中央空调</option><option>多联机</option><option>新风</option><option>冷水机组</option><option>精密空调</option><option>机房空调</option><option>船用空调</option><option>移动空调</option></select></td>'
+    +'<td style="color:#1f2329;">定制机</td>'
+    +'<td><input class="td-input" style="width:90px;" value="-"></td>'
+    +'<td style="color:#8f959e;">--</td>'
+    +'<td><input class="td-input td-num equip-qty" style="width:70px;" type="number" value="1" min="1" max="9999999" onchange="m5RecalcSummary()"></td>'
+    +'<td><input class="td-input td-num equip-price" style="width:90px;" type="number" value="0" min="0" step="0.01" onchange="m5RecalcSummary()"></td>'
+    +'<td><div style="display:flex;align-items:center;gap:2px;"><input class="td-input td-num equip-point" style="width:50px;" type="number" placeholder="0" min="0" max="100" step="0.1" onchange="m5CalcPriceFromPoint(this);m5RecalcSummary()"><span style="font-size:11px;color:#646a73;">%</span></div></td>'
+    +'<td><input class="td-input" style="width:110px;" placeholder="选填备注..."></td>'
+    +'<td class="td-op"><a onclick="m5DelRow(this)">删除</a></td>';
+  tbody.appendChild(tr);
+  m5UpdateEquipCount();
+}
+function m5UpdateEquipCount() {
+  document.getElementById('m5EquipCountLabel').textContent = '已添加 '+m5EquipCount+' / 99';
+  var tip = document.getElementById('m5EquipLimitTip');
+  if(m5EquipCount >= 99) {
+    tip.textContent = '已达上限'; tip.classList.add('warn');
+  } else {
+    tip.textContent = ''; tip.classList.remove('warn');
+  }
+}
+
+/* ------ 标准商品弹窗 ------ */
+function m5ShowAddStdModal() { document.getElementById('m5AddStdModal').style.display = 'flex'; }
+function m5CloseAddStdModal() { document.getElementById('m5AddStdModal').style.display = 'none'; }
+function m5ToggleAllChecks(master) {
+  document.querySelectorAll('#m5AddStdTbody .row-chk').forEach(function(cb) { cb.checked = master.checked; });
+}
+function m5ConfirmAddStd() {
+  var checked = document.querySelectorAll('#m5AddStdTbody .row-chk:checked');
+  if(checked.length === 0) { alert('请至少选择一条商品'); return; }
+  alert('演示：添加 '+checked.length+' 条标准商品');
+  m5CloseAddStdModal();
+}
+
+/* ------ 批量导入弹窗 ------ */
+function m5ShowImportModal() { document.getElementById('m5ImportModal').style.display = 'flex'; }
+function m5CloseImportModal() { document.getElementById('m5ImportModal').style.display = 'none'; }
+function m5OnFileSelected(input) {
+  if(input.files && input.files.length > 0) {
+    document.getElementById('m5ImportFileName').textContent = input.files[0].name;
+  }
+}
+function m5MockUpload() {
+  var fn = document.getElementById('m5ImportFileName').textContent;
+  if(fn === '未选择文件') { alert('请先选择文件'); return; }
+  document.getElementById('m5ImportResult').style.display = 'block';
+  document.getElementById('m5ImportFailWrap').style.display = 'block';
+  var now = new Date();
+  document.getElementById('m5ImportTime').textContent = now.toLocaleString('zh-CN', { hour12: false });
+}
+function m5ConfirmImport() {
+  alert('演示：确认导入成功记录');
+  m5CloseImportModal();
+}
+
+/* ===== 管理端-状态补充信息逻辑 ===== */
+function m5ToggleStateExt(val) {
+  var ids = ['m5StateBidExt','m5SignHasContract','m5SignContractItem','m5SignNoContractItem','m5SignCustomerItem','m5SignAmountItem','m5StateFailExt','m5FailReportItem'];
+  for(var i=0;i<ids.length;i++){
+    var el=document.getElementById(ids[i]);
+    if(el) el.style.display='none';
+  }
+  if(val === '已中标') {
+    document.getElementById('m5StateBidExt').style.display='';
+  } else if(val === '已签单') {
+    document.getElementById('m5SignHasContract').style.display='';
+    var sel=document.querySelector('#m5SignHasContract select');
+    if(sel) sel.value='';
+    document.getElementById('m5SignCustomerItem').style.display='';
+    document.getElementById('m5SignAmountItem').style.display='';
+  } else if(val === '已丢单') {
+    document.getElementById('m5StateFailExt').style.display='';
+    document.getElementById('m5FailReportItem').style.display='';
+  }
+}
+function m5ToggleSignFields(val) {
+  var contractItem = document.getElementById('m5SignContractItem');
+  var noContractItem = document.getElementById('m5SignNoContractItem');
+  var customerItem = document.getElementById('m5SignCustomerItem');
+  var amountItem = document.getElementById('m5SignAmountItem');
+  if(val === 'yes') {
+    contractItem.style.display = ''; noContractItem.style.display = 'none';
+    customerItem.style.display = ''; amountItem.style.display = '';
+  } else if(val === 'no') {
+    contractItem.style.display = 'none'; noContractItem.style.display = '';
+    customerItem.style.display = ''; amountItem.style.display = '';
+  } else {
+    contractItem.style.display = 'none'; noContractItem.style.display = 'none';
+    customerItem.style.display = 'none'; amountItem.style.display = 'none';
+  }
+}
+var m5StateFiles = {};
+function m5AddStateFile(key, inputId, fileInput) {
+  if(!fileInput.files || !fileInput.files.length) return;
+  var file = fileInput.files[0];
+  if(!m5StateFiles[key]) m5StateFiles[key] = [];
+  m5StateFiles[key].push({name: file.name, size: file.size});
+  fileInput.value = '';
+  m5RenderStateFileList(key);
+}
+function m5DelStateFile(key, idx) {
+  if(m5StateFiles[key]) {
+    m5StateFiles[key].splice(idx, 1);
+    m5RenderStateFileList(key);
+  }
+}
+function m5RenderStateFileList(key) {
+  var listEl;
+  switch(key) {
+    case 'bid': listEl = document.getElementById('m5BidFileList'); break;
+    case 'signContract': listEl = document.getElementById('m5SignContractFileList'); break;
+    case 'signNoContract': listEl = document.getElementById('m5SignNoContractFileList'); break;
+    case 'fail': listEl = document.getElementById('m5FailFileList'); break;
+    default: return;
+  }
+  var files = m5StateFiles[key] || [];
+  var html = '';
+  files.forEach(function(f, idx) {
+    var sizeStr = f.size > 1024*1024 ? (f.size/1024/1024).toFixed(1)+'MB' : (f.size/1024).toFixed(1)+'KB';
+    html += '<div class="fl-item">📎 <span>'+f.name+'</span><span style="color:#8f959e;font-size:11px;margin-left:4px;">'+sizeStr+'</span><span class="fl-del" onclick="m5DelStateFile(\''+key+'\','+idx+')">×</span></div>';
+  });
+  listEl.innerHTML = html;
+}
+
+/* ===== 工商校验手动确认（2026-07-20） ===== */
+var m5BizState = {
+  m5CustomerName: { status: 'idle', originalVal: '广州天河某科技集团有限公司' },
+  m5PurchaseUnit: { status: 'idle', originalVal: '广州天河某科技集团有限公司' },
+  m5SignCustomer: { status: 'idle', originalVal: '' }
+};
+
+/* 字段值变更事件 */
+function m5OnBizFieldChange(name) {
+  var st = m5BizState[name];
+  if(!st) return;
+  var wrap = document.querySelector('.biz-check-wrap[data-biz-name="'+name+'"]');
+  if(!wrap) return;
+  var input = wrap.querySelector('.biz-check-input');
+  var newVal = input.value.trim();
+  if(newVal === st.originalVal) return;
+  st.status = 'idle';
+  st.originalVal = newVal;
+  m5RenderBizStatus(name);
+}
+
+/* 工商校验（演示）— 客户名称、采购单位 */
+function m5DoBizCheck(name) {
+  var st = m5BizState[name];
+  if(!st) return;
+  var wrap = document.querySelector('.biz-check-wrap[data-biz-name="'+name+'"]');
+  if(!wrap) return;
+  var input = wrap.querySelector('.biz-check-input');
+  var val = input.value.trim();
+  if(!val) { alert('请先输入企业名称'); return; }
+  var isHit = val.indexOf('科技') !== -1;
+  if(isHit) {
+    st.status = 'verified';
+    st.originalVal = val;
+  } else {
+    st.status = 'unmatched';
+  }
+  m5RenderBizStatus(name);
+  if(isHit) { alert('工商校验通过：'+val); }
+  else { alert('未在工商库中查到「'+val+'」，请确认名称是否正确'); }
+}
+
+/* 天眼查工商校验（演示）— 仅合同客户 */
+function m5DoTianyanCheck(name) {
+  var st = m5BizState[name];
+  if(!st) return;
+  var wrap = document.querySelector('.biz-check-wrap[data-biz-name="'+name+'"]');
+  if(!wrap) return;
+  var input = wrap.querySelector('.biz-check-input');
+  var val = input.value.trim();
+  if(!val) { alert('请先输入企业名称'); return; }
+  var isHit = val.indexOf('华邑') !== -1;
+  if(!isHit) {
+    alert('天眼查检验失败，请重新核对填写信息');
+    st.status = 'unmatched';
+    m5RenderBizStatus(name);
+    return;
+  }
+  var tianyanHtml = '<div style="padding:4px 0;">'
+    + '<div class="tianyan-info"><div class="tianyan-label">企业名称</div><div class="tianyan-val">'+val+'有限公司</div></div>'
+    + '<div class="tianyan-info"><div class="tianyan-label">统一社会信用代码</div><div class="tianyan-val">91440101MA5XXXXXX1K</div></div>'
+    + '<div class="tianyan-info"><div class="tianyan-label">法定代表人</div><div class="tianyan-val">王建国</div></div>'
+    + '<div class="tianyan-info"><div class="tianyan-label">注册资本</div><div class="tianyan-val">5000 万元人民币</div></div>'
+    + '<div class="tianyan-info"><div class="tianyan-label">成立日期</div><div class="tianyan-val">2010-03-15</div></div>'
+    + '<div class="tianyan-info"><div class="tianyan-label">登记机关</div><div class="tianyan-val">广州市天河区市场监督管理局</div></div>'
+    + '<div class="tianyan-info" style="border-bottom:none;"><div class="tianyan-label">注册地址</div><div class="tianyan-val">广州市天河区天河路XXX号</div></div>'
+    + '</div>';
+  var modal = document.getElementById('m5TianyanModal');
+  if(!modal) {
+    var div = document.createElement('div');
+    div.className = 'modal-overlay';
+    div.id = 'm5TianyanModal';
+    div.style.display = 'flex';
+    div.onclick = function(e) { if(e.target===this) this.style.display='none'; };
+    div.innerHTML = '<div class="modal-content">'
+      + '<div class="modal-header">'
+      + '<span class="modal-title">天眼查 · 工商信息确认</span>'
+      + '<span class="modal-close" onclick="document.getElementById(\'m5TianyanModal\').style.display=\'none\'">&times;</span>'
+      + '</div>'
+      + '<div class="modal-body" id="m5TianyanBody">'+tianyanHtml+'</div>'
+      + '<div class="modal-footer">'
+      + '<button class="btn" onclick="document.getElementById(\'m5TianyanModal\').style.display=\'none\'">关闭</button>'
+      + '<button class="btn btn-primary" onclick="m5ConfirmTianyan(\''+name+'\')">确认无误</button>'
+      + '</div>'
+      + '</div>';
+    document.body.appendChild(div);
+  } else {
+    document.getElementById('m5TianyanBody').innerHTML = tianyanHtml;
+    var ft = modal.querySelector('.modal-footer');
+    var cb = ft.querySelector('.btn-primary');
+    if(cb) cb.setAttribute('onclick',"m5ConfirmTianyan('"+name+"')");
+    modal.style.display = 'flex';
+  }
+}
+
+/* 天眼查确认无误 */
+function m5ConfirmTianyan(name) {
+  var st = m5BizState[name];
+  if(!st) return;
+  st.status = 'verified';
+  var wrap = document.querySelector('.biz-check-wrap[data-biz-name="'+name+'"]');
+  if(wrap) {
+    var input = wrap.querySelector('.biz-check-input');
+    st.originalVal = input.value.trim();
+  }
+  m5RenderBizStatus(name);
+  document.getElementById('m5TianyanModal').style.display = 'none';
+  alert('天眼查校验通过：'+st.originalVal);
+}
+
+/* 手动确认名称 */
+function m5ConfirmBizName(name) {
+  var st = m5BizState[name];
+  if(!st) return;
+  st.status = 'confirmed';
+  m5RenderBizStatus(name);
+  alert('已手动确认：'+st.originalVal);
+}
+
+/* 删除未命中标签 & 回退 */
+function m5RemoveBizTag(name) {
+  var st = m5BizState[name];
+  if(!st) return;
+  st.status = 'idle';
+  var wrap = document.querySelector('.biz-check-wrap[data-biz-name="'+name+'"]');
+  if(wrap) {
+    var input = wrap.querySelector('.biz-check-input');
+    input.value = st.originalVal;
+    input.className = 'form-ctrl biz-check-input';
+  }
+  m5RenderBizStatus(name);
+}
+
+/* 渲染状态 */
+function m5RenderBizStatus(name) {
+  var st = m5BizState[name];
+  if(!st) return;
+  var wrap = document.querySelector('.biz-check-wrap[data-biz-name="'+name+'"]');
+  if(!wrap) return;
+  var input = wrap.querySelector('.biz-check-input');
+  var statusEl = document.getElementById('m5BizStatus_'+name);
+  if(!statusEl) return;
+  input.className = 'form-ctrl biz-check-input';
+  var s = st.status;
+  if(s === 'idle') {
+    statusEl.innerHTML = '';
+  } else if(s === 'verified') {
+    input.classList.add('state-verified');
+    statusEl.innerHTML = '<span class="biz-verified">✓ 工商校验通过</span>';
+  } else if(s === 'unmatched') {
+    input.classList.add('state-unmatched');
+    if(name === 'm5SignCustomer') {
+      // 合同客户·天眼查：校验失败不提供手动确认
+      statusEl.innerHTML = '<span class="biz-tag">'
+        + st.originalVal
+        + '<span class="tag-del" onclick="m5RemoveBizTag(\''+name+'\')">&times;</span>'
+        + '</span>'
+        + '<span class="biz-unmatched">天眼查校验未通过，请重新核对企业名称</span>';
+    } else {
+      statusEl.innerHTML = '<span class="biz-tag">'
+        + st.originalVal
+        + '<span class="tag-del" onclick="m5RemoveBizTag(\''+name+'\')">&times;</span>'
+        + '</span>'
+        + '<span class="biz-unmatched">非查找结果，如名称正确</span>'
+        + ' <span class="biz-confirm-link" onclick="m5ConfirmBizName(\''+name+'\')">点击确认</span>';
+    }
+  } else if(s === 'confirmed') {
+    input.classList.add('state-confirmed');
+    statusEl.innerHTML = '<span class="biz-confirmed">✓ 已手动确认 · '+st.originalVal+'</span>';
+  }
+}
+</script>
+
+<script src="../页面跳转.js"></script>
+<script defer src="../WPS文档链接.js"></script>
+</body>
+</html>

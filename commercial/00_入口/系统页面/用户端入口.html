@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>商用工程 · 用户端</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:#f5f7fa;color:#172338;font:14px 'Microsoft YaHei',sans-serif}
+    button,a{font:inherit}
+    button{cursor:pointer}
+    a{color:#0958d9;text-decoration:none}
+    a:hover{text-decoration:underline}
+    [hidden]{display:none!important}
+    .brand{height:63px;display:flex;align-items:center;gap:11px;background:#fff;border-bottom:1px solid #e5eaf1;padding:0 22px}
+    .mark{width:36px;height:36px;display:grid;place-items:center;background:#1677ff;color:#fff;border-radius:8px;font-size:20px}
+    .brand-name{font-size:18px;font-weight:700}
+    .brand-role{color:#0958d9;border:1px solid #91caff;background:#e6f4ff;border-radius:4px;padding:2px 7px;font-size:12px}
+    .layout{min-height:0;display:grid;grid-template-columns:184px minmax(0,1fr)}
+    .menu{background:#fff;border-right:1px solid #e5eaf1;padding:14px 10px;display:flex;flex-direction:column;gap:5px}
+    .menu button{padding:10px 13px;text-align:left;border:0;border-radius:6px;background:transparent;color:#2c3d56;white-space:nowrap}
+    .menu button:hover{background:#f1f5fb}
+    .menu button[aria-current="page"]{background:#e6f4ff;color:#0958d9;font-weight:600}
+    .main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+    .toolbar{min-height:52px;display:flex;align-items:center;gap:8px;padding:8px 18px;background:#fff;border-bottom:1px solid #e5eaf1}
+    h1{margin:0;flex:1;font-size:16px;line-height:1.35;min-width:0}
+    .toolbar a,.toolbar button{white-space:nowrap;border:1px solid #d4deed;border-radius:5px;background:#fff;color:#174579;padding:5px 9px;line-height:1.4;font-size:13px}
+    .toolbar a:hover,.toolbar button:hover{background:#edf5ff;text-decoration:none}
+    .frame{display:block;width:100%;height:100%;border:0}
+    body.mobile{display:block}
+    body.mobile .brand{display:none}
+    body.mobile .layout{height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+    body.mobile .main{grid-template-rows:minmax(0,1fr)}
+    body.mobile .menu{display:none}
+    body.mobile .toolbar{min-height:38px;padding:4px 8px;gap:5px}
+    body.mobile h1{font-size:13px}
+    body.mobile .toolbar a,body.mobile .toolbar button{padding:4px 6px;font-size:11px}
+    body.mobile .toolbar{display:none}
+
+  </style>
+  <script src="../页面跳转.js" defer></script>
+  <script src="../WPS文档链接.js" defer></script>
+</head>
+<body>
+  <header class="brand"><span class="mark" aria-hidden="true">商</span><span class="brand-name">商用工程</span><span class="brand-role">用户端</span></header>
+  <div class="layout">
+    <nav class="menu" aria-label="用户端业务菜单">
+      <button type="button" data-page="用户端-首页">首页</button>
+      <button type="button" data-page="用户端-工程项目单列表">工程项目单</button>
+      <button type="button" data-page="用户端-批价单列表">批价单</button>
+      <button type="button" id="productMenu" data-page="用户端-商品详情-工程">商品详情</button>
+    </nav>
+    <main class="main">
+      <div class="toolbar">
+        <button type="button" id="back" hidden>‹ 返回</button>
+        <h1 id="title"></h1>
+        <a id="wps" target="_blank" rel="noopener noreferrer" hidden>查看 WPS PRD</a>
+        <a id="standalone" target="_blank" rel="noopener noreferrer">独立打开 ↗</a>
+      </div>
+      <iframe class="frame" id="content" title="用户端页面"></iframe>
+    </main>
+  </div>
+
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(location.search);
+      const mobile = ['app', 'h5'].includes(params.get('channel'));
+      const menu = document.querySelector('.menu');
+      const frame = document.getElementById('content');
+      const title = document.getElementById('title');
+      const back = document.getElementById('back');
+      const wps = document.getElementById('wps');
+      const standalone = document.getElementById('standalone');
+      const buttons = [...menu.querySelectorAll('[data-page]')];
+      document.body.classList.toggle('mobile', mobile);
+      document.getElementById("productMenu").hidden = mobile;
+
+      const makeRoute = name => {
+        const mobileFile = mobile;
+        return 'page:' + (mobileFile ? '移动端/' : '') + name + (mobileFile ? '_移动端' : '') + '.html';
+      };
+      const defaultRoute = makeRoute('用户端-首页');
+      const source = route => {
+        const page = CommercialNavigation.find(route);
+        if (!page?.name.startsWith('用户端-') || page.file.startsWith('移动端/') !== mobile) return null;
+        return CommercialNavigation.standalonePath(page.file) ? page : null;
+      };
+      let route;
+
+      function selectedMenu(name) {
+        if (name === '用户端-首页') return name;
+        if (name.startsWith('用户端-商品详情-')) return '用户端-商品详情-工程';
+        return /批价单|二次批价|提货/.test(name) ? '用户端-批价单列表' : '用户端-工程项目单列表';
+      }
+
+      function reportMobileActions() {
+        if (!mobile || parent === window || !standalone.hasAttribute('href')) return;
+        parent.postMessage({
+          type:'commercial-mobile-review',
+          wps:wps.hidden ? '' : wps.href,
+          standalone:standalone.href,
+          canGoBack:!back.hidden
+        }, '*');
+      }
+
+      function show() {
+        const state = history.state;
+        const page = source(state?.route) || source(defaultRoute);
+        route = state?.route && source(state.route) ? state.route : defaultRoute;
+        const label = page.name.replace('用户端-', '');
+        title.textContent = label;
+        frame.title = label;
+        back.hidden = !state?.previous;
+        for (const button of buttons) {
+          if (button.dataset.page === selectedMenu(page.name)) button.setAttribute('aria-current', 'page');
+          else button.removeAttribute('aria-current');
+        }
+        const url = new URL('../../' + CommercialNavigation.standalonePath(page.file), location.href);
+        url.search = page.query;
+        standalone.href = url;
+        const documentUrl = CommercialWps.link(page.file);
+        wps.hidden = !documentUrl;
+        if (documentUrl) wps.href = documentUrl;
+        else wps.removeAttribute('href');
+        reportMobileActions();
+        url.searchParams.set('systemEmbed', '1');
+        if (state?.previous) url.searchParams.set('fromPage', '1');
+        frame.contentWindow.location.replace(url.href);
+      }
+
+      function navigate(next, previous = route) {
+        if (!source(next) || next === route) return;
+        history.pushState({route:next, previous}, '', '#' + encodeURIComponent(next));
+        show();
+      }
+
+      menu.addEventListener('click', event => {
+        const name = event.target.closest('[data-page]')?.dataset.page;
+        if (name) navigate(makeRoute(name));
+      });
+      back.addEventListener('click', () => history.back());
+      addEventListener('popstate', show);
+      addEventListener('message', event => {
+        if (mobile && event.source === parent) {
+          if (event.data?.type === 'commercial-mobile-review-request') reportMobileActions();
+          if (event.data?.type === 'commercial-mobile-review-back' && history.state?.previous) history.back();
+          return;
+        }
+        if (event.source !== frame.contentWindow || event.data?.type !== 'commercial-page') return;
+        if (event.data.back === true) {
+          if (history.state?.previous) history.back();
+          return;
+        }
+        navigate(event.data.route);
+      });
+      if (!source(history.state?.route)) {
+        let initial;
+        try { initial = decodeURIComponent(location.hash.slice(1)); } catch { initial = ''; }
+        history.replaceState({route:source(initial) ? initial : defaultRoute}, '');
+      }
+      show();
+    });
+  </script>
+</body>
+</html>
