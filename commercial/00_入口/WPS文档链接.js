@@ -130,19 +130,15 @@
   button.className = 'commercial-wps-link';
   button.textContent = '查看 WPS PRD';
   const style = document.createElement('style');
-  style.textContent = '.commercial-wps-link{display:inline-flex;flex:none;align-items:center;justify-content:center;margin:3px 8px;padding:4px 8px;border:1px solid #d6e3f7;border-radius:5px;background:#fff;color:#175cd3!important;text-decoration:none;font:12px/1.25 "Microsoft YaHei",sans-serif;white-space:nowrap}.commercial-wps-link:hover,.commercial-wps-link:focus-visible{background:#edf5ff}.commercial-wps-tools{display:flex;align-items:center;justify-content:flex-end;flex:none;padding:1px 6px;background:#fff;border-bottom:1px solid #e5eaf1}.commercial-wps-tools .commercial-wps-link{min-height:28px}.commercial-wps-link.is-floating{position:fixed;right:10px;top:10px;margin:0;z-index:20}';
+  style.textContent = `
+    .commercial-wps-tools{display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;grid-column:1/-1;padding:4px 12px;background:#f5f7fa;border-bottom:1px solid #e5eaf1}
+    .commercial-wps-link{display:inline-flex;align-items:center;min-height:28px;padding:4px 9px;border:1px solid #d6e3f7;border-radius:5px;background:#fff;color:#175cd3!important;text-decoration:none;font:12px/1.25 "Microsoft YaHei",sans-serif;white-space:nowrap}
+    .commercial-wps-link:hover,.commercial-wps-link:focus-visible{background:#edf5ff}
+  `;
   document.head.appendChild(style);
-  const title = [...document.querySelectorAll('.form-page-title, .nav-title, .dh-tt, .page-title, .card-title, h1')].find(el => el.getBoundingClientRect().width && el.getBoundingClientRect().height);
-  const nav = title?.matches('.nav-title') && title.closest('.nav');
-  if (nav) {
-    const tools = document.createElement('div');
-    tools.className = 'commercial-wps-tools';
-    tools.appendChild(button);
-    nav.insertAdjacentElement('afterend', tools);
-  } else if (title) {
-    title.insertAdjacentElement('afterend', button);
-  } else {
-    button.classList.add('is-floating');
-    document.body.appendChild(button);
-  }
+  const tools = document.createElement('aside');
+  tools.className = 'commercial-wps-tools';
+  tools.setAttribute('aria-label', '原型操作');
+  tools.appendChild(button);
+  document.body.prepend(tools);
 })();
