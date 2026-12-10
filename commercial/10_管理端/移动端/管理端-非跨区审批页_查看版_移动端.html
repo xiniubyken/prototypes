@@ -1166,6 +1166,72 @@ textarea.input{min-height:92px;padding:10px 12px;font-size:14px;resize:none;line
 
 .readonly-page #footBar,.readonly-page #opinionMask,.readonly-page #addMask,.readonly-page #stdMask,.readonly-page #nonStdMask{display:none!important}.readonly-page main{padding-bottom:20px}.readonly-qty{font-size:13px;color:var(--text2)}.readonly-page #prodMask .step-btn,.readonly-page #prodMask .sheet-ft,.readonly-page #prodMask .prod-foot{display:none!important}.readonly-page #prodMask input{border:0;background:transparent;pointer-events:none}.readonly-page .readonly-value{color:var(--text);font-size:14px;overflow-wrap:anywhere}
 </style>
+<style>
+.change-0107{display:inline-block;vertical-align:middle;margin-left:6px;padding:0 4px;border-radius:3px;background:#ff4d4f;color:#fff;font:600 9px/14px Arial,sans-serif;white-space:nowrap;pointer-events:none}
+[hidden]{display:none!important}
+.filing-0107{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.filing-0107 label{display:inline-flex;align-items:center;gap:4px}
+.change-0107-field{min-width:0}.change-0107-field select{min-width:0;max-width:100%;width:100%}
+.ap-card[data-login-0107]{cursor:pointer}.ap-card[data-login-0107]:focus-visible{outline:2px solid #1677ff;outline-offset:2px}
+
+</style>
+<script>
+const engineering0107 = (() => {
+  const params = new URLSearchParams(location.search);
+  const key = 'commercial-engineering-0107';
+  function storage() {
+    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    catch { return {}; }
+  }
+  function get(number) {
+    if (!number) return {};
+    return Object.hasOwn(storage(), number) ? storage()[number] : {};
+  }
+  function set(number, values) {
+    if (!number || number === '提交后自动生成') return;
+    try {
+      const first = storage();
+      localStorage.setItem(key, JSON.stringify({...first,[number]:{...get(number),...values}}));
+    } catch {}
+  }
+  function projectNumber() {
+    const basic=document.getElementById('basicOrderNo');
+    const visible=document.querySelector('.dh-tc, #summaryId, .summary-title, #headerProjNo, #projNo, #orderNoText');
+    const shown=basic?.value||visible?.textContent||'';
+    return params.get('project') || params.get('no') || shown.trim().replace(/^工程项目(?=.+GC)/,'').split(/[ (（]/)[0] || '';
+  }
+  function locality(number = projectNumber()) {
+    const value = get(number).locality || params.get('locality');
+    return ['个人','国内','国外'].includes(value) ? value : '国内';
+  }
+  function filing(number = projectNumber()) {
+    return (get(number).filing || params.get('filing')) === '否' ? '否' : '是';
+  }
+  function validateName(value) { return !!value.trim() && value.length <= 100 && !/[\t\r\n]/.test(value); }
+  function formatDate(input) {
+    return [input.getFullYear(), String(input.getMonth()+1).padStart(2,'0'), String(input.getDate()).padStart(2,'0')].join('-');
+  }
+  function takeCheck(limit) {
+    const account=params.get('account') || 'prototype-account';
+    const bucket=limit===50?'user-party':'filing-or-admin';
+    const quotaKey = key + '-quota-' + account + '-' + bucket + '-' + formatDate(new Date());
+    try {
+      const used = Number(localStorage.getItem(quotaKey) || 0);
+      if (used >= limit) {
+        (typeof toast === 'function' ? toast : alert)('当天查询企业真实性校验超'+limit+'次，请隔天重新提交');
+        return false;
+      }
+      localStorage.setItem(quotaKey, String(used + 1));
+    } catch {}
+    return true;
+  }
+  function update() {
+    document.querySelectorAll('[data-0107-field="locality"]').forEach(node=>{ node.textContent=locality(node.getAttribute('data-project-0107') || undefined); });
+    document.querySelectorAll('[data-0107-field="filing"]').forEach(node=>{ node.textContent=filing(); });
+  }
+  return {params,get,set,projectNumber,locality,filing,validateName,takeCheck,update};
+})();
+
+</script>
 </head>
 <body>
 <div class="demo-tools" style="display:none">
@@ -1225,7 +1291,7 @@ textarea.input{min-height:92px;padding:10px 12px;font-size:14px;resize:none;line
         <div class="row"><div class="lab req">项目名称</div><div class="val"><input class="input" id="usageProjectName" value="希望小学A项目" style="height:36px;text-align:right"></div></div>
         <div class="row"><div class="lab req">客户类型</div><div class="val"><select class="input" id="usageCustomerType" style="height:36px;text-align:right"><option>客户</option><option>经销商</option><option>代理商</option><option>其他</option></select></div></div>
         <div class="row"><div class="lab req">行业大类</div><div class="val"><select class="input" id="usageIndustry" style="height:36px;text-align:right"><option>酒店/宾馆</option><option>商场/写字楼</option><option>工厂/园区</option><option>学校/医院</option></select></div></div>
-        <div class="row"><div class="lab req">客户名称</div><div class="val">珠海华邑酒店有限公司 <button class="copy" onclick="copyText('珠海华邑酒店有限公司')">复制</button></div></div>
+        <div class="row"><div class="lab">客户属地<span class="change-0107">New 0107</span></div><div class="val"><span data-0107-field="locality"></span></div></div><div class="row"><div class="lab req">客户名称</div><div class="val">珠海华邑酒店有限公司 <button class="copy" onclick="copyText('珠海华邑酒店有限公司')">复制</button></div></div>
         <div class="row"><div class="lab req">采购单位</div><div class="val">珠海华邑酒店有限公司 <button class="copy" onclick="copyText('珠海华邑酒店有限公司')">复制</button></div></div>
         <div class="row"><div class="lab req">使用方负责人</div><div class="val">张建华</div></div>
         <div class="row"><div class="lab req">联系方式 <span class="section-sub">（二选一）</span></div><div class="val">137 9876 5432 <span class="mini-badge">手机</span></div></div>
@@ -1257,7 +1323,7 @@ textarea.input{min-height:92px;padding:10px 12px;font-size:14px;resize:none;line
                 <div class="helper">支持 .png/.jpg/.pdf/.dwg/.zip/.rar/.doc/.docx/.xls/.xlsx，单个文件不超过20MB</div>
               </div>
             </div>
-            <div id="stateSignBlock" class="hidden">
+            <div id="stateSignBlock" class="hidden"><div class="row"><div class="lab">是否工商备案<span class="change-0107">New 0107</span></div><div class="val"><span data-0107-field="filing"></span></div></div>
               <div class="row" style="padding-top:0;border-top:1px solid var(--line2)">
                 <div class="lab req">是否有合同</div>
                 <div class="val">
@@ -2028,6 +2094,27 @@ document.querySelectorAll('.form-item,.row,.rg-item').forEach(function(row){var 
 })();</script>
 <script src="../../00_入口/页面跳转.js"></script>
 <script defer src="../../00_入口/WPS文档链接.js"></script>
+<script>
+
+ const st0107=document.getElementById('projectState');
+ const stValue0107=engineering0107.params.get('projectStatus')||engineering0107.get(engineering0107.projectNumber()).status;
+ if(st0107){
+  if(stValue0107){
+   if(st0107 instanceof HTMLSelectElement)st0107.value=stValue0107;
+   else st0107.textContent=stValue0107;
+   toggleProjectState(stValue0107);
+  }
+  st0107.disabled=true;
+  for(const input of document.querySelectorAll('#stateSignBlock input,#stateSignBlock select')){
+   if(input.tagName==='INPUT'&&input.type!=='file'){
+    const text=document.createElement('span');text.textContent=input.value||'—';input.replaceWith(text);
+   }else input.disabled=true;
+  }
+  document.querySelectorAll('#stateSignBlock button,#stateSignBlock .file-zone').forEach(n=>{if(n.matches('button'))n.hidden=true;else n.removeAttribute('onclick');});
+ }
+ engineering0107.update();
+
+</script>
 </body>
 </html>
 

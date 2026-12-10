@@ -442,6 +442,72 @@ html,body{height:100%;margin:0;overflow:hidden;}
 .tianyan-label{width:140px;color:#646a73;flex-shrink:0;}
 .tianyan-val{color:#1f2329;font-weight:500;}
 </style>
+<style>
+.change-0107{display:inline-block;vertical-align:middle;margin-left:6px;padding:0 4px;border-radius:3px;background:#ff4d4f;color:#fff;font:600 9px/14px Arial,sans-serif;white-space:nowrap;pointer-events:none}
+[hidden]{display:none!important}
+.filing-0107{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.filing-0107 label{display:inline-flex;align-items:center;gap:4px}
+.change-0107-field{min-width:0}.change-0107-field select{min-width:0;max-width:100%;width:100%}
+.ap-card[data-login-0107]{cursor:pointer}.ap-card[data-login-0107]:focus-visible{outline:2px solid #1677ff;outline-offset:2px}
+
+</style>
+<script>
+const engineering0107 = (() => {
+  const params = new URLSearchParams(location.search);
+  const key = 'commercial-engineering-0107';
+  function storage() {
+    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    catch { return {}; }
+  }
+  function get(number) {
+    if (!number) return {};
+    return Object.hasOwn(storage(), number) ? storage()[number] : {};
+  }
+  function set(number, values) {
+    if (!number || number === '提交后自动生成') return;
+    try {
+      const first = storage();
+      localStorage.setItem(key, JSON.stringify({...first,[number]:{...get(number),...values}}));
+    } catch {}
+  }
+  function projectNumber() {
+    const basic=document.getElementById('basicOrderNo');
+    const visible=document.querySelector('.dh-tc, #summaryId, .summary-title, #headerProjNo, #projNo, #orderNoText');
+    const shown=basic?.value||visible?.textContent||'';
+    return params.get('project') || params.get('no') || shown.trim().replace(/^工程项目(?=.+GC)/,'').split(/[ (（]/)[0] || '';
+  }
+  function locality(number = projectNumber()) {
+    const value = get(number).locality || params.get('locality');
+    return ['个人','国内','国外'].includes(value) ? value : '国内';
+  }
+  function filing(number = projectNumber()) {
+    return (get(number).filing || params.get('filing')) === '否' ? '否' : '是';
+  }
+  function validateName(value) { return !!value.trim() && value.length <= 100 && !/[\t\r\n]/.test(value); }
+  function formatDate(input) {
+    return [input.getFullYear(), String(input.getMonth()+1).padStart(2,'0'), String(input.getDate()).padStart(2,'0')].join('-');
+  }
+  function takeCheck(limit) {
+    const account=params.get('account') || 'prototype-account';
+    const bucket=limit===50?'user-party':'filing-or-admin';
+    const quotaKey = key + '-quota-' + account + '-' + bucket + '-' + formatDate(new Date());
+    try {
+      const used = Number(localStorage.getItem(quotaKey) || 0);
+      if (used >= limit) {
+        (typeof toast === 'function' ? toast : alert)('当天查询企业真实性校验超'+limit+'次，请隔天重新提交');
+        return false;
+      }
+      localStorage.setItem(quotaKey, String(used + 1));
+    } catch {}
+    return true;
+  }
+  function update() {
+    document.querySelectorAll('[data-0107-field="locality"]').forEach(node=>{ node.textContent=locality(node.getAttribute('data-project-0107') || undefined); });
+    document.querySelectorAll('[data-0107-field="filing"]').forEach(node=>{ node.textContent=filing(); });
+  }
+  return {params,get,set,projectNumber,locality,filing,validateName,takeCheck,update};
+})();
+
+</script>
 </head>
 <body>
 <div class="page-root" id="pageRoot">
@@ -660,7 +726,8 @@ html,body{height:100%;margin:0;overflow:hidden;}
           <option value="general">总包</option>
           <option value="other">其他</option>
         </select>
-      </div>
+      </div><div class="form-item"><label class="form-label">客户属地<span class="change-0107">New 0107</span></label><select id="locality0107" class="form-ctrl input in" aria-label="客户属地" required><option value="">请选择</option><option>个人</option><option>国内</option><option>国外</option></select></div>
+
       <!-- 客户名称 → NM-2 + 工商校验手动确认（2026-07-20） -->
       <div class="form-item">
         <label class="form-label">客户名称 <span class="req">*</span></label>
@@ -786,7 +853,8 @@ html,body{height:100%;margin:0;overflow:hidden;}
           <div class="form-hint">支持 .png/.jpg/.pdf/.dwg/.zip/.rar/.doc/.docx/.xls/.xlsx，单个文件不超过20MB</div>
         </div>
 
-        <!-- 已签单字段组 -->
+        <!-- 已签单字段组 --><div class="form-item change-0107-filing-row" hidden><label class="form-label">是否工商备案<span class="change-0107">New 0107</span></label><div class="filing-0107" data-filing-choice><label><input name="filing0107" type="radio" value="是" checked>是</label><label><input name="filing0107" type="radio" value="否">否</label></div></div>
+
         <div class="form-item" id="signHasContract" style="display:none;">
           <label class="form-label">是否有合同 <span class="req">*</span></label>
           <select class="form-ctrl" onchange="toggleSignFields(this.value)">
@@ -1584,5 +1652,118 @@ function renderStateFileList(key) {
 </div>
 <script src="../页面跳转.js"></script>
 <script defer src="../WPS文档链接.js"></script>
+<script>
+const approvalStatus0107="projectStatus";const businessState0107=bizState;let lastScene0107,lastFilingMount0107;
+
+function validIntake0107(){
+ const locality=document.getElementById('locality0107');
+ if(!locality?.value){locality?.reportValidity();return false;}
+ const active=[...document.querySelectorAll('.biz-check-wrap[data-biz-name]')].filter(w=>w.getClientRects().length);
+ for(const w of active){
+   const input=w.querySelector('.biz-check-input');
+   if(!input)continue;
+   if(!engineering0107.validateName(input.value)){
+     input.focus();input.reportValidity();return false;
+   }
+   if(w.dataset.checkNeeded==='1'&&w.dataset.checked!=='1'){
+     (typeof toast==='function'?toast:alert)('请先完成'+(w.dataset.bizName.toLowerCase().includes('signcustomer')?'合同客户':'客户名称及采购单位')+'的工商核对');
+     return false;
+   }
+ }
+ const filed=document.querySelector('[name="filing0107"]:checked')?.value||'是';
+ const n=engineering0107.projectNumber();
+ const buyer=active.find(w=>w.dataset.bizName.toLowerCase().includes('purchaseunit'))?.querySelector('input');
+ const name=active.find(w=>w.dataset.bizName.toLowerCase().includes('customername'))?.querySelector('input');
+ // The existing confirmation submits the draft. Known project numbers are used for prototype readback.
+ if(n&&n!=='提交后自动生成'&&engineering0107.params.has('no')){
+    document.addEventListener('commercial-engineering-submit',()=>engineering0107.set(n,{locality:locality.value,filing:filed,customerName:name?.value,purchaseUnit:buyer?.value}),{once:true});
+ }
+ return true;
+}
+function saveIntake0107(){
+ const local=document.getElementById('locality0107');
+ const scene=typeof currentScene!=='undefined'?currentScene:document.getElementById('sceneSel')?.value;
+ if(scene==='copy')return;
+ const signed=typeof pstate!=='undefined'?pstate:document.getElementById(approvalStatus0107)?.value;
+ const fields=[...document.querySelectorAll('.biz-check-wrap[data-biz-name]')];
+ const getText=key=>fields.find(w=>w.dataset.bizName.toLowerCase().includes(key))?.querySelector('input')?.value.trim();
+ engineering0107.set(engineering0107.projectNumber(),{locality:local.value,status:signed,filing:document.querySelector('[name=filing0107]:checked')?.value||'是',customerName:getText('customername'),purchaseUnit:getText('purchaseunit'),contractCustomer:getText('signcustomer')});
+}
+function updateIntake0107(){
+ const local=document.getElementById('locality0107');
+ const signed=document.getElementById(approvalStatus0107)?.value==='已签单'||(typeof pstate!=='undefined'&&pstate==='已签单');
+ const filing=document.querySelector('[name="filing0107"]:checked')?.value||'是';
+ const filingField=document.querySelector('[data-filing-choice]');
+ if(filingField&&filingField!==lastFilingMount0107&&lastFilingMount0107){
+  const value=lastFilingMount0107.querySelector('input:checked')?.value||'是';
+  filingField.querySelectorAll('input').forEach(input=>input.checked=input.value===value);
+ }
+ if(filingField)lastFilingMount0107=filingField;
+ if(filingField)filingField.closest('.change-0107-filing-row').hidden=!signed;
+ document.querySelectorAll('.biz-check-wrap[data-biz-name]').forEach(w=>{
+    const name=w.dataset.bizName;
+    const sign=name.toLowerCase().includes('signcustomer');
+    const needed=sign?signed&&filing==='是':local?.value==='国内';
+    const input=w.querySelector('.biz-check-input');
+    if(!input)return;
+    input.maxLength=100;input.required=true;
+    input.setCustomValidity(input.value&&engineering0107.validateName(input.value)?'':'请输入');
+    const st=businessState0107[name];
+    w.dataset.checkNeeded=needed?'1':'0';
+    w.dataset.checked = st && ['verified','confirmed','copied'].includes(st.status)&&input.value.trim()===st.originalVal?'1':'0';
+    w.querySelectorAll('button,.biz-check-status').forEach(n=>n.hidden=!needed);
+    const status=document.getElementById('bizStatus_'+name)||document.getElementById('m5BizStatus_'+name);
+    if(status)status.hidden=!needed;
+ });
+}
+function setupIntake0107(){
+ const local=document.getElementById('locality0107');
+ const scene=typeof currentScene!=='undefined'?currentScene:document.getElementById('sceneSel')?.value;
+ const copy=scene==='copy', carry=copy||scene==='reject';
+ const n=engineering0107.projectNumber();
+ const old=engineering0107.get(n);
+ if(!local)return;
+ if(scene!==lastScene0107 || !local.dataset.initialized0107){
+    local.dataset.initialized0107='1';
+    lastScene0107=scene;
+    local.value=carry?engineering0107.locality(n):'';
+    document.querySelectorAll('[name="filing0107"]').forEach(el=>el.checked=el.value===(carry?engineering0107.filing(n):'是'));
+    for(const w of document.querySelectorAll('.biz-check-wrap[data-biz-name]')){
+      const name=w.dataset.bizName;
+      if(name.toLowerCase().includes('signcustomer'))continue;
+      const input=w.querySelector('.biz-check-input');
+      const field=name.toLowerCase().includes('purchaseunit')?'purchaseUnit':'customerName';
+      if(carry&&old[field])input.value=old[field];
+      if(carry&&old[field]&&typeof usageData!=='undefined')usageData[field]=old[field];
+      const st=businessState0107[name];
+      if(copy&&input.value.trim()) {st.status='copied';st.originalVal=input.value.trim();}
+      else if(st.status==='copied')st.status='idle';
+    }
+ }
+ updateIntake0107();
+}
+function wrapIntakeCheck0107(fn,limit){
+ return function(name,...args){
+  const wrap=[...document.querySelectorAll('.biz-check-wrap[data-biz-name]')].find(w=>w.dataset.bizName===name);
+  const input=wrap?.querySelector('.biz-check-input');
+  if(!input||wrap.dataset.checkNeeded==='0')return;
+  const state=businessState0107[name];if(state)state.originalVal=input.value.trim();
+  if(engineering0107.validateName(input.value)&&!engineering0107.takeCheck(typeof limit==='function'?limit(name):limit))return;
+  const result=fn.call(this,name,...args);
+  queueMicrotask(updateIntake0107);
+  return result;
+ };
+}
+document.addEventListener('input',updateIntake0107);
+document.addEventListener('change',()=>queueMicrotask(()=>{setupIntake0107();if(typeof syncSubmitState==='function')syncSubmitState();}));
+document.addEventListener('click',()=>queueMicrotask(setupIntake0107));
+const observe0107=new MutationObserver(records=>{
+  if(records.some(rec=>[...rec.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('.biz-check-wrap')||n.querySelector?.('.biz-check-wrap')))))setupIntake0107();
+});
+observe0107.observe(document.body,{childList:true,subtree:true});
+setupIntake0107();
+
+doBizCheck=wrapIntakeCheck0107(doBizCheck,50);doTianyanCheck=wrapIntakeCheck0107(doTianyanCheck,30);document.getElementById("btnSubmit")?.addEventListener("click",function(event){updateIntake0107();if(!validIntake0107()){event.preventDefault();event.stopImmediatePropagation();}else saveIntake0107();},true);
+</script>
 </body>
 </html>

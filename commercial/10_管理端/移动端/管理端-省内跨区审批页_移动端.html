@@ -1168,6 +1168,72 @@ textarea.input{min-height:92px;padding:10px 12px;font-size:14px;resize:none;line
 .approval-biz-region-item{padding:5px 8px;border:1px solid #e5eaf1;border-radius:5px;background:#fff;color:#606875;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .approval-region-toggle{min-height:36px;padding:0 10px;border:1px solid #b9d4f5;border-radius:6px;background:#f3f8ff;color:var(--blue);font-size:13px;white-space:nowrap;flex:0 0 auto}
 </style>
+<style>
+.change-0107{display:inline-block;vertical-align:middle;margin-left:6px;padding:0 4px;border-radius:3px;background:#ff4d4f;color:#fff;font:600 9px/14px Arial,sans-serif;white-space:nowrap;pointer-events:none}
+[hidden]{display:none!important}
+.filing-0107{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.filing-0107 label{display:inline-flex;align-items:center;gap:4px}
+.change-0107-field{min-width:0}.change-0107-field select{min-width:0;max-width:100%;width:100%}
+.ap-card[data-login-0107]{cursor:pointer}.ap-card[data-login-0107]:focus-visible{outline:2px solid #1677ff;outline-offset:2px}
+
+</style>
+<script>
+const engineering0107 = (() => {
+  const params = new URLSearchParams(location.search);
+  const key = 'commercial-engineering-0107';
+  function storage() {
+    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    catch { return {}; }
+  }
+  function get(number) {
+    if (!number) return {};
+    return Object.hasOwn(storage(), number) ? storage()[number] : {};
+  }
+  function set(number, values) {
+    if (!number || number === '提交后自动生成') return;
+    try {
+      const first = storage();
+      localStorage.setItem(key, JSON.stringify({...first,[number]:{...get(number),...values}}));
+    } catch {}
+  }
+  function projectNumber() {
+    const basic=document.getElementById('basicOrderNo');
+    const visible=document.querySelector('.dh-tc, #summaryId, .summary-title, #headerProjNo, #projNo, #orderNoText');
+    const shown=basic?.value||visible?.textContent||'';
+    return params.get('project') || params.get('no') || shown.trim().replace(/^工程项目(?=.+GC)/,'').split(/[ (（]/)[0] || '';
+  }
+  function locality(number = projectNumber()) {
+    const value = get(number).locality || params.get('locality');
+    return ['个人','国内','国外'].includes(value) ? value : '国内';
+  }
+  function filing(number = projectNumber()) {
+    return (get(number).filing || params.get('filing')) === '否' ? '否' : '是';
+  }
+  function validateName(value) { return !!value.trim() && value.length <= 100 && !/[\t\r\n]/.test(value); }
+  function formatDate(input) {
+    return [input.getFullYear(), String(input.getMonth()+1).padStart(2,'0'), String(input.getDate()).padStart(2,'0')].join('-');
+  }
+  function takeCheck(limit) {
+    const account=params.get('account') || 'prototype-account';
+    const bucket=limit===50?'user-party':'filing-or-admin';
+    const quotaKey = key + '-quota-' + account + '-' + bucket + '-' + formatDate(new Date());
+    try {
+      const used = Number(localStorage.getItem(quotaKey) || 0);
+      if (used >= limit) {
+        (typeof toast === 'function' ? toast : alert)('当天查询企业真实性校验超'+limit+'次，请隔天重新提交');
+        return false;
+      }
+      localStorage.setItem(quotaKey, String(used + 1));
+    } catch {}
+    return true;
+  }
+  function update() {
+    document.querySelectorAll('[data-0107-field="locality"]').forEach(node=>{ node.textContent=locality(node.getAttribute('data-project-0107') || undefined); });
+    document.querySelectorAll('[data-0107-field="filing"]').forEach(node=>{ node.textContent=filing(); });
+  }
+  return {params,get,set,projectNumber,locality,filing,validateName,takeCheck,update};
+})();
+
+</script>
 </head>
 <body>
 <div class="demo-tools" style="display:none">
@@ -1237,7 +1303,7 @@ textarea.input{min-height:92px;padding:10px 12px;font-size:14px;resize:none;line
         <div class="row"><div class="lab req">项目名称</div><div class="val"><input class="input" id="usageProjectName" value="希望小学A项目" style="height:36px;text-align:right"></div></div>
         <div class="row"><div class="lab req">客户类型</div><div class="val"><select class="input" id="usageCustomerType" style="height:36px;text-align:right"><option>客户</option><option>经销商</option><option>代理商</option><option>其他</option></select></div></div>
         <div class="row"><div class="lab req">行业大类</div><div class="val"><select class="input" id="usageIndustry" style="height:36px;text-align:right"><option>酒店/宾馆</option><option>商场/写字楼</option><option>工厂/园区</option><option>学校/医院</option></select></div></div>
-        <div class="row"><div class="lab req">客户名称</div><div class="val">珠海华邑酒店有限公司 <button class="copy" onclick="copyText('珠海华邑酒店有限公司')">复制</button></div></div>
+        <div class="row"><div class="lab">客户属地<span class="change-0107">New 0107</span></div><div class="val"><span data-0107-field="locality"></span></div></div><div class="row"><div class="lab req">客户名称</div><div class="val">珠海华邑酒店有限公司 <button class="copy" onclick="copyText('珠海华邑酒店有限公司')">复制</button></div></div>
         <div class="row"><div class="lab req">采购单位</div><div class="val">珠海华邑酒店有限公司 <button class="copy" onclick="copyText('珠海华邑酒店有限公司')">复制</button></div></div>
         <div class="row"><div class="lab req">使用方负责人</div><div class="val">张建华</div></div>
         <div class="row"><div class="lab req">联系方式 <span class="section-sub">（二选一）</span></div><div class="val">137 9876 5432 <span class="mini-badge">手机</span></div></div>
@@ -1269,7 +1335,7 @@ textarea.input{min-height:92px;padding:10px 12px;font-size:14px;resize:none;line
                 <div class="helper">支持 .png/.jpg/.pdf/.dwg/.zip/.rar/.doc/.docx/.xls/.xlsx，单个文件不超过20MB</div>
               </div>
             </div>
-            <div id="stateSignBlock" class="hidden">
+            <div id="stateSignBlock" class="hidden"><div class="row"><div class="lab">是否工商备案<span class="change-0107">New 0107</span></div><div class="val"><div data-approval-filing><span data-filing-read hidden><span data-0107-field="filing"></span></span><div class="filing-0107" data-filing-choice><label><input name="filing0107" type="radio" value="是" checked>是</label><label><input name="filing0107" type="radio" value="否">否</label></div></div></div></div>
               <div class="row" style="padding-top:0;border-top:1px solid var(--line2)">
                 <div class="lab req">是否有合同</div>
                 <div class="val">
@@ -1863,6 +1929,7 @@ function openOpinion(mode){
 function closeOpinion(){document.getElementById('opinionMask').classList.remove('show')}
 function submitOpinion(){
   const txt=document.getElementById('opinionRemark').value.trim();
+  if(currentOpinionMode==='approve')saveApproval0107();
   approvalPill.textContent=currentOpinionMode==='approve'?'已通过':'已驳回';
   approvalPill.className='pill '+(currentOpinionMode==='approve'?'pass':'reject');
   toast(currentOpinionMode==='approve'?'原型占位：审批通过':'原型占位：已驳回');
@@ -2050,6 +2117,67 @@ document.querySelectorAll('.form-item,.row,.rg-item').forEach(function(row){var 
 })();</script>
 <script src="../../00_入口/页面跳转.js"></script>
 <script defer src="../../00_入口/WPS文档链接.js"></script>
+<script>
+
+ const approvalControl0107=document.getElementById("projectState");
+ const approvalFiling0107=document.querySelector('[data-approval-filing]');
+ const storedApproval0107=engineering0107.get(engineering0107.projectNumber());
+ const origin0107=engineering0107.params.get('projectStatus')||storedApproval0107.status||approvalControl0107.value;
+ const originalSigned0107=origin0107==='已签单';
+ if(approvalControl0107.value!==origin0107&&[...approvalControl0107.options].some(o=>o.value===origin0107)){
+   approvalControl0107.value=origin0107;approvalControl0107.dispatchEvent(new Event('change'));
+ }
+ if(originalSigned0107){
+   approvalFiling0107.querySelector('[data-filing-choice]').hidden=true;
+   approvalFiling0107.querySelector('[data-filing-read]').hidden=false;
+ }
+ const signInputs0107=()=>[...document.querySelectorAll("#stateSignBlock .biz-mobile-input")];
+ for(const input of signInputs0107()){
+   input.maxLength=100;
+   if(storedApproval0107.contractCustomer&&originalSigned0107)input.value=storedApproval0107.contractCustomer;
+   if(!originalSigned0107){input.value='';input.classList.remove('biz-mobile-verified','state-verified');}
+ }
+ function approvalValue0107(){
+   return originalSigned0107?engineering0107.filing():approvalFiling0107.querySelector('input:checked').value;
+ }
+ function refreshApproval0107(){
+    const signed=approvalControl0107.value==='已签单';
+    const field=approvalFiling0107.closest('.form-item,.row');
+    field.hidden=!signed;field.style.display=signed?'':'none';
+    for(const input of signInputs0107()){
+      const need=signed&&approvalValue0107()==='是';
+      input.parentElement.querySelectorAll('button').forEach(b=>b.hidden=!need);
+      const status=input.parentElement.nextElementSibling;
+      if(status?.matches('.biz-check-status,.biz-mobile-status')){
+        status.hidden=!need;
+        if(!originalSigned0107&&!input.value.trim())status.textContent='';
+      }
+    }
+    engineering0107.update();
+ }
+ function saveApproval0107(){
+   const signed=approvalControl0107.value==='已签单';
+   const active=signInputs0107().find(node=>node.getClientRects().length);
+   const values={status:approvalControl0107.value};
+   if(signed){values.filing=approvalValue0107();values.contractCustomer=active?.value.trim();}
+   engineering0107.set(engineering0107.projectNumber(),values);
+ }
+ function verifyApproval0107(){
+   refreshApproval0107();
+   if(approvalControl0107.value!=='已签单')return true;
+   const input=signInputs0107().find(el=>el.getClientRects().length);
+   if(!input||!engineering0107.validateName(input.value)){(typeof toast==='function'?toast:alert)('请输入合同客户');input?.focus();return false;}
+   if(approvalValue0107()==='否'||input.classList.contains('biz-mobile-verified')||input.classList.contains('state-verified'))return true;
+   (typeof toast==='function'?toast:alert)('请先完成合同客户的工商核对');input.focus();return false;
+ }
+ document.addEventListener('change',refreshApproval0107);
+ document.addEventListener('input',event=>{
+    if(signInputs0107().includes(event.target))event.target.classList.remove('biz-mobile-verified','state-verified');
+ });
+ const approveOpinion0107=openOpinion;openOpinion=function(mode){if(mode==='approve'&&!verifyApproval0107())return;return approveOpinion0107.apply(this,arguments);};
+ refreshApproval0107();
+
+</script>
 </body>
 </html>
 

@@ -1,0 +1,393 @@
+<!doctype html>
+<!-- 内容由同目录的版本更新.md生成。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商用工程 · 版本更新</title>
+  <style>
+    :root{font:14px/1.55 "Microsoft YaHei","Segoe UI",sans-serif;color:#262626;background:#f3f3f3}
+    *{box-sizing:border-box}
+    body{margin:0}
+    a{color:#175cd3;text-decoration:underline;text-underline-offset:2px}
+    a:hover{color:#0958d9}
+    .topbar{background:#fff;border-bottom:1px solid #ddd}
+    .topbar nav,main{max-width:1920px;margin:auto;padding:14px 24px}
+    .topbar nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+    main{padding-bottom:36px}
+    h1{margin:0;font-size:27px}
+    h2{margin:5px 0 0;color:#a41720;font-size:17px}
+    h3{margin:20px 0 6px;font-size:16px}
+    p,ol,ul{margin:6px 0 12px}
+    ol,ul{padding-left:24px}
+    li+li{margin-top:4px}
+    .iteration-table{overflow-x:auto}
+    table{width:100%;min-width:1130px;border-collapse:collapse;table-layout:fixed;background:#fff;font-size:13px}
+    th,td{padding:8px 10px;border:1px solid #dedede;vertical-align:middle}
+    th{background:#e4e4e4;font-weight:600}
+    td{text-align:center}
+    td:nth-child(4),td:nth-child(5),td:nth-child(10){text-align:left}
+    td:nth-child(5){line-height:1.65}
+    td:nth-child(5) strong{display:inline-block;margin-bottom:2px}
+    td:nth-child(6){white-space:nowrap}
+    td:nth-child(7){color:#a41720}
+    th:nth-child(1){width:44px}
+    th:nth-child(2){width:96px}
+    th:nth-child(3){width:93px}
+    th:nth-child(4){width:120px}
+    th:nth-child(6){width:111px}
+    th:nth-child(7){width:93px}
+    th:nth-child(8){width:97px}
+    th:nth-child(9){width:55px}
+    th:nth-child(10){width:117px}
+    tbody tr:hover{background:#f6faff}
+    @media(max-width:620px){
+      .topbar nav,main{padding:12px}
+      h1{font-size:21px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav aria-label="版本更新导航">
+      <a href="index.html">返回统一入口</a>
+      <a href="https://github.com/xiniubyken/prototypes/blob/main/commercial/00_%E5%85%A5%E5%8F%A3/%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0.md">查看 Markdown 原文</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+<h1>商用工程迭代表</h1>
+<h2>New 0107</h2>
+<p>在「查看页面」列打开对应原型。APP 与 H5 共用移动端原型。</p>
+<div class="iteration-table" role="region" aria-label="迭代明细" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>更新时间</th>
+<th>PC/APP/H5</th>
+<th>需求类型</th>
+<th>需求描述</th>
+<th>查看页面</th>
+<th>版本号</th>
+<th>变更来源</th>
+<th>产品</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>工程项目单录入</td>
+<td><strong>用户端 · 新建工程项目单</strong><br>1、使用方信息新增必填「客户属地」，默认留空并提示「请选择」。<br>2、选「国内」时沿用原工商核对。选「个人」或「国外」时隐藏客户名称、采购单位的核对按钮并跳过天眼查。<br>3、选「已签单」时增加是否工商备案。选「否」时，合同客户跳过天眼查。<br>4、项目状态可选「跟进中」「已中标」「已签单」，取消「已流标」选项。</td>
+<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95.html">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>工程项目单录入</td>
+<td><strong>用户端 · 驳回重提工程项目单</strong><br>1、带入原单客户属地、客户名称和采购单位。历史缺属地时带入「国内」。<br>2、原样带入的名称免重复核对。修改字段后，按属地规则重新判断是否核对。<br>3、已签单时带入原备案值，缺值带入「是」。按备案值决定是否核对合同客户。</td>
+<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95.html?scene=reject">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html#reject">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>工程项目单录入</td>
+<td><strong>用户端 · 复制新建工程项目单</strong><br>1、带入原单客户属地、客户名称和采购单位。历史缺属地时带入「国内」。<br>2、原样带入的名称免重复核对。修改字段后，按属地规则重新判断是否核对。<br>3、已签单时带入原备案值，缺值带入「是」。按备案值决定是否核对合同客户。</td>
+<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95.html?scene=copy">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html#copy">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>工程项目单录入</td>
+<td><strong>管理端 · 工程项目单代客申请</strong><br>1、使用方信息新增必填「客户属地」，默认留空并提示「请选择」。<br>2、选「国内」时沿用原工商核对。选「个人」或「国外」时隐藏客户名称、采购单位的核对按钮并跳过天眼查。<br>3、选「已签单」时增加是否工商备案。选「否」时，合同客户跳过天眼查。<br>4、项目状态为「跟进中」「已中标」「已流标」「已丢单」「已签单」。<br>5、客户名称、采购单位、合同客户的天眼查限额按账号每日 30 次，00:00 重置。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BB%A3%E5%BB%BA%E9%A1%B9%E7%9B%AE%E5%8D%95.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BB%A3%E5%BB%BA%E9%A1%B9%E7%9B%AE%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>工程项目单详情与审批进度</td>
+<td><strong>用户端 · 工程项目单详情</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。<br>3、移动端从「审批进度」点击登录审批卡片进入单据详情，点击「审批流程」查看流程。</td>
+<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85.html?no=GC202606250001&status=%E5%AE%A1%E6%89%B9%E4%B8%AD">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?no=GC202606250001&status=%E5%AE%A1%E6%89%B9%E4%B8%AD#%E5%AE%A1%E6%89%B9%E4%B8%AD%2F%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>工程项目单详情与审批进度</td>
+<td><strong>管理端 · 工程项目单详情</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。<br>3、移动端从「审批进度」点击登录审批卡片进入单据详情，点击「审批流程」查看流程。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85.html?no=GC202606250001&status=%E5%AE%A1%E6%89%B9%E4%B8%AD">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?no=GC202606250001&status=%E5%AE%A1%E6%89%B9%E4%B8%AD#%E5%AE%A1%E6%89%B9%E4%B8%AD%2F%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>工程项目单详情与审批进度</td>
+<td><strong>管理端 · 签单确认</strong><br>1、PC 从底部「签单确认」进入，APP/H5 从「操作 → 签单确认」打开表单。<br>2、补充合同信息时增加是否工商备案。选「否」时，合同客户跳过天眼查。<br>3、合同客户仍必填。附件继续按是否有合同选择。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85.html?no=GC202606250001&status=%E8%B7%9F%E8%BF%9B%E4%B8%AD">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?no=GC202606250001&status=%E8%B7%9F%E8%BF%9B%E4%B8%AD#%E8%B7%9F%E8%BF%9B%E4%B8%AD">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>工程项目单详情与审批进度</td>
+<td><strong>用户端 · 工程登录单据详情</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。<br>3、补齐移动端工程登录单据详情，返回时回到审批进度。PC 通过「查看」进入。</td>
+<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E5%AE%A1%E6%89%B9%E8%BF%9B%E5%BA%A6-%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6&recordStatus=%E9%80%9A%E8%BF%87">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E5%AE%A1%E6%89%B9%E8%BF%9B%E5%BA%A6-%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6&recordStatus=%E9%80%9A%E8%BF%87">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td>APP/H5 新增详情页</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>工程项目单详情与审批进度</td>
+<td><strong>管理端 · 工程登录单据详情</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。<br>3、补齐移动端工程登录单据详情，返回时回到审批进度。PC 通过「查看」进入。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%AE%A1%E6%89%B9%E8%BF%9B%E5%BA%A6-%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6&recordStatus=%E9%80%9A%E8%BF%87">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%AE%A1%E6%89%B9%E8%BF%9B%E5%BA%A6-%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6&recordStatus=%E9%80%9A%E8%BF%87">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td>APP/H5 新增详情页</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>管理端工程审批</td>
+<td><strong>非跨区登录 · 审批办理</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。客户名称、采购单位继续只读。<br>2、原单已签单时只读带入备案值，历史缺值显示「是」。<br>3、审批首次改为「已签单」时可选是否工商备案，按备案值核对合同客户。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E9%9D%9E%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E9%9D%9E%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>管理端工程审批</td>
+<td><strong>非跨区登录 · 审批查看</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E9%9D%9E%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E9%9D%9E%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>管理端工程审批</td>
+<td><strong>省内跨区登录 · 审批办理</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。客户名称、采购单位继续只读。<br>2、原单已签单时只读带入备案值，历史缺值显示「是」。<br>3、审批首次改为「已签单」时可选是否工商备案，按备案值核对合同客户。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%86%85%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%86%85%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>管理端工程审批</td>
+<td><strong>省内跨区登录 · 审批查看</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%86%85%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%86%85%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>管理端工程审批</td>
+<td><strong>省外跨区登录 · 审批办理</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。客户名称、采购单位继续只读。<br>2、原单已签单时只读带入备案值，历史缺值显示「是」。<br>3、审批首次改为「已签单」时可选是否工商备案，按备案值核对合同客户。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%A4%96%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%A4%96%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>管理端工程审批</td>
+<td><strong>省外跨区登录 · 审批查看</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%A4%96%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%A4%96%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>管理端工程审批</td>
+<td><strong>登录延期审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%99%BB%E5%BD%95%E5%BB%B6%E6%9C%9F%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%99%BB%E5%BD%95%E5%BB%B6%E6%9C%9F%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>管理端工程审批</td>
+<td><strong>工程项目单作废审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BD%9C%E5%BA%9F%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BD%9C%E5%BA%9F%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>批价申请与审批</td>
+<td><strong>用户端 · 新建／重提／复制工程批价单</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。<br>2、切换关联工程单时随参考卡片更新。</td>
+<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E6%89%B9%E4%BB%B7%E5%8D%95.html">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E6%89%B9%E4%BB%B7%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>批价申请与审批</td>
+<td><strong>用户端 · 新建二次批价</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
+<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7.html">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>批价申请与审批</td>
+<td><strong>管理端 · 批价单代客申请</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。<br>2、切换关联工程单时随参考卡片更新。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%89%B9%E4%BB%B7%E5%8D%95%E4%BB%A3%E5%AE%A2%E7%94%B3%E8%AF%B7.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%89%B9%E4%BB%B7%E5%8D%95%E4%BB%A3%E5%AE%A2%E7%94%B3%E8%AF%B7_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>21</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>批价申请与审批</td>
+<td><strong>管理端 · 新建二次批价</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%96%B0%E5%BB%BA%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%96%B0%E5%BB%BA%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>22</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>批价申请与审批</td>
+<td><strong>管理端 · 工程批价审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%89%B9%E4%BB%B7%E5%8D%95%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E5%AE%A1%E6%89%B9_%E6%89%B9%E4%BB%B7%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>23</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>批价申请与审批</td>
+<td><strong>管理端 · 二次批价审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>批价申请与审批</td>
+<td><strong>管理端 · 提货延期审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%8F%90%E8%B4%A7%E5%BB%B6%E6%9C%9F%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%8F%90%E8%B4%A7%E5%BB%B6%E6%9C%9F%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>2026-1210</td>
+<td>PC/APP/H5</td>
+<td>批价申请与审批</td>
+<td><strong>管理端 · 批价单作废审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
+<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%89%B9%E4%BB%B7%E5%8D%95%E4%BD%9C%E5%BA%9F%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%89%B9%E4%BB%B7%E5%8D%95%E4%BD%9C%E5%BA%9F%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
+<td><strong>New 0107</strong></td>
+<td>需求申请单<br>评审确认</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div>
+<h3>共用规则</h3>
+<ol>
+<li><strong>客户属地</strong>为必填项，可选「个人」「国内」「国外」。选「国内」时，客户名称、采购单位沿用原必填、格式及工商核对。选「个人」或「国外」时，隐藏这两处核对按钮并跳过天眼查，必填和格式规则继续执行。切回「国内」时，已完成核对且内容未改的字段保留结果，改动的字段重新核对。</li>
+<li><strong>是否工商备案</strong>在「已签单」场景出现，首次默认「是」。选「是」时沿用合同客户工商核对。选「否」时隐藏合同客户核对按钮并跳过天眼查，合同客户仍须填写并满足原格式。附件继续由「是否有合同」决定，选「是」上传合同附件，选「否」上传无合同签单说明。</li>
+</ol>
+<h3>导航</h3>
+<ul>
+<li><a href="index.html">统一入口</a>的顶部参考区增加「版本更新」。</li>
+<li><a href="%E9%A1%B5%E9%9D%A2%E7%9B%AE%E5%BD%95.html">页面目录</a>在管理端和用户端的移动端目录中补充「工程登录单据详情」。</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

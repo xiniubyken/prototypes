@@ -164,6 +164,72 @@ button{cursor:pointer}
   .equip-main{padding-right:69px}.equip-card{gap:8px}.prod-img{width:60px;height:60px}.equip-title{font-size:14px}.submit-btn{width:144px;flex-basis:144px}
 }
 </style>
+<style>
+.change-0107{display:inline-block;vertical-align:middle;margin-left:6px;padding:0 4px;border-radius:3px;background:#ff4d4f;color:#fff;font:600 9px/14px Arial,sans-serif;white-space:nowrap;pointer-events:none}
+[hidden]{display:none!important}
+.filing-0107{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.filing-0107 label{display:inline-flex;align-items:center;gap:4px}
+.change-0107-field{min-width:0}.change-0107-field select{min-width:0;max-width:100%;width:100%}
+.ap-card[data-login-0107]{cursor:pointer}.ap-card[data-login-0107]:focus-visible{outline:2px solid #1677ff;outline-offset:2px}
+
+</style>
+<script>
+const engineering0107 = (() => {
+  const params = new URLSearchParams(location.search);
+  const key = 'commercial-engineering-0107';
+  function storage() {
+    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    catch { return {}; }
+  }
+  function get(number) {
+    if (!number) return {};
+    return Object.hasOwn(storage(), number) ? storage()[number] : {};
+  }
+  function set(number, values) {
+    if (!number || number === '提交后自动生成') return;
+    try {
+      const first = storage();
+      localStorage.setItem(key, JSON.stringify({...first,[number]:{...get(number),...values}}));
+    } catch {}
+  }
+  function projectNumber() {
+    const basic=document.getElementById('basicOrderNo');
+    const visible=document.querySelector('.dh-tc, #summaryId, .summary-title, #headerProjNo, #projNo, #orderNoText');
+    const shown=basic?.value||visible?.textContent||'';
+    return params.get('project') || params.get('no') || shown.trim().replace(/^工程项目(?=.+GC)/,'').split(/[ (（]/)[0] || '';
+  }
+  function locality(number = projectNumber()) {
+    const value = get(number).locality || params.get('locality');
+    return ['个人','国内','国外'].includes(value) ? value : '国内';
+  }
+  function filing(number = projectNumber()) {
+    return (get(number).filing || params.get('filing')) === '否' ? '否' : '是';
+  }
+  function validateName(value) { return !!value.trim() && value.length <= 100 && !/[\t\r\n]/.test(value); }
+  function formatDate(input) {
+    return [input.getFullYear(), String(input.getMonth()+1).padStart(2,'0'), String(input.getDate()).padStart(2,'0')].join('-');
+  }
+  function takeCheck(limit) {
+    const account=params.get('account') || 'prototype-account';
+    const bucket=limit===50?'user-party':'filing-or-admin';
+    const quotaKey = key + '-quota-' + account + '-' + bucket + '-' + formatDate(new Date());
+    try {
+      const used = Number(localStorage.getItem(quotaKey) || 0);
+      if (used >= limit) {
+        (typeof toast === 'function' ? toast : alert)('当天查询企业真实性校验超'+limit+'次，请隔天重新提交');
+        return false;
+      }
+      localStorage.setItem(quotaKey, String(used + 1));
+    } catch {}
+    return true;
+  }
+  function update() {
+    document.querySelectorAll('[data-0107-field="locality"]').forEach(node=>{ node.textContent=locality(node.getAttribute('data-project-0107') || undefined); });
+    document.querySelectorAll('[data-0107-field="filing"]').forEach(node=>{ node.textContent=filing(); });
+  }
+  return {params,get,set,projectNumber,locality,filing,validateName,takeCheck,update};
+})();
+
+</script>
 </head>
 <body>
 <main class="phone" id="app">
@@ -298,11 +364,11 @@ function removeAttach(i){mainData.attach.splice(i,1);renderMain()}
 function renderReference(){
   var d=selectedProject;
   var basic=[["项目单号",d.id],["经销商名称",d.dealer],["经销商电话",d.dealerPhone],["业务线",d.biz],["项目状态",d.status],["登录时间","2026-06-25 10:30"],["项目类型","单体项目"],["登录顺序",d.login]];
-  var usage=[["项目名称",d.name],["客户类型","工程商"],["客户名称","XX建设工程有限公司"],["采购单位","XX商业管理有限公司"],["行业大类","商业综合体"],["使用方负责人","张经理"],["联系方式","138****5678"],["项目地址","广东省珠海市香洲区XX路88号XX大厦12层"],["空调面积","8,000 m²"],["预计设备金额","¥500万元"],["跨区类型","省外跨区"],["跨区编号","GDKQ-2026-001"],["执行单位","XX工程服务有限公司"]];
+  var usage=[["项目名称",d.name],["客户类型","工程商"],["客户属地",engineering0107.locality(d.no||d.id)],["客户名称","XX建设工程有限公司"],["采购单位","XX商业管理有限公司"],["行业大类","商业综合体"],["使用方负责人","张经理"],["联系方式","138****5678"],["项目地址","广东省珠海市香洲区XX路88号XX大厦12层"],["空调面积","8,000 m²"],["预计设备金额","¥500万元"],["跨区类型","省外跨区"],["跨区编号","GDKQ-2026-001"],["执行单位","XX工程服务有限公司"]];
   var html='<div class="section" style="padding-bottom:10px"><div class="ref-note">以下信息来自所选工程项目单，仅供参考</div>'+refCard("基本信息",basic,"basic")+refCard("使用方信息",usage,"usage")+'<div class="ref-card"><div class="ref-head '+(collapsed.refEquip?"closed":"")+'" onclick="collapsed.refEquip=!collapsed.refEquip;renderMain()"><span>项目设备清单</span><span class="chev"></span></div><div class="ref-body">'+equip.map(function(x,i){return '<div class="mini-prod" onclick="openDetail('+i+')"><div class="prod-img">'+productSvg()+'</div><div class="mini-main"><div class="mini-name">'+(x.nonstd?'<span class="nonstd">非</span>':"")+esc(x.name)+'</div><div class="mini-sub">'+esc(x.model)+' · '+esc(x.sku)+'</div><div class="mini-price">申请价格：'+money(x.price)+' <span class="mini-count">×'+x.qty+'</span></div></div><span class="row-arrow"></span></div>'}).join("")+'<div class="summary"><div>总数量：<b>'+totalQty()+'台</b></div><div>总申请金额：<span class="amount">'+money(totalAmt())+'</span></div></div></div></div></div>';
   return html
 }
-function refCard(title,data,key){return '<div class="ref-card"><div class="ref-head '+(collapsed[key]?"closed":"")+'" onclick="collapsed.'+key+'=!collapsed.'+key+';renderMain()"><span>'+title+'</span><span class="chev"></span></div><div class="ref-body"><div class="kv">'+data.map(function(row){var action=row[0]==="项目单号"||row[0]==="项目名称"?'<span class="copy">复制</span>':row[0]==="登录顺序"?'<span class="copy" onclick="event.stopPropagation();openLogin()">查看</span>':"";return '<div class="kv-row"><div class="kv-label">'+esc(row[0])+'</div><div class="kv-value">'+esc(row[1])+action+'</div></div>'}).join("")+'</div></div></div>'}
+function refCard(title,data,key){return '<div class="ref-card"><div class="ref-head '+(collapsed[key]?"closed":"")+'" onclick="collapsed.'+key+'=!collapsed.'+key+';renderMain()"><span>'+title+'</span><span class="chev"></span></div><div class="ref-body"><div class="kv">'+data.map(function(row){var action=row[0]==="项目单号"||row[0]==="项目名称"?'<span class="copy">复制</span>':row[0]==="登录顺序"?'<span class="copy" onclick="event.stopPropagation();openLogin()">查看</span>':"";return '<div class="kv-row"><div class="kv-label">'+esc(row[0])+(row[0]==="客户属地"?"<span class=\"change-0107\">New 0107</span>":"")+'</div><div class="kv-value">'+esc(row[1])+action+'</div></div>'}).join("")+'</div></div></div>'}
 
 function openType(){showMask("typeMask")}
 function stdFiltered(){var k=(document.getElementById("stdKeyword").value||"").trim();return PRODUCTS.filter(function(p){return !k||[p.name,p.model,p.sku].join("|").indexOf(k)>=0})}
@@ -401,5 +467,8 @@ function confirmSubmit(){
 </script>
 <script src="../../00_入口/页面跳转.js"></script>
 <script defer src="../../00_入口/WPS文档链接.js"></script>
+<script>
+
+</script>
 </body>
 </html>

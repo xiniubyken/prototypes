@@ -353,6 +353,72 @@ textarea.fi{min-height:64px;padding:8px 10px;resize:vertical}
 
 
 </style>
+<style>
+.change-0107{display:inline-block;vertical-align:middle;margin-left:6px;padding:0 4px;border-radius:3px;background:#ff4d4f;color:#fff;font:600 9px/14px Arial,sans-serif;white-space:nowrap;pointer-events:none}
+[hidden]{display:none!important}
+.filing-0107{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.filing-0107 label{display:inline-flex;align-items:center;gap:4px}
+.change-0107-field{min-width:0}.change-0107-field select{min-width:0;max-width:100%;width:100%}
+.ap-card[data-login-0107]{cursor:pointer}.ap-card[data-login-0107]:focus-visible{outline:2px solid #1677ff;outline-offset:2px}
+
+</style>
+<script>
+const engineering0107 = (() => {
+  const params = new URLSearchParams(location.search);
+  const key = 'commercial-engineering-0107';
+  function storage() {
+    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    catch { return {}; }
+  }
+  function get(number) {
+    if (!number) return {};
+    return Object.hasOwn(storage(), number) ? storage()[number] : {};
+  }
+  function set(number, values) {
+    if (!number || number === '提交后自动生成') return;
+    try {
+      const first = storage();
+      localStorage.setItem(key, JSON.stringify({...first,[number]:{...get(number),...values}}));
+    } catch {}
+  }
+  function projectNumber() {
+    const basic=document.getElementById('basicOrderNo');
+    const visible=document.querySelector('.dh-tc, #summaryId, .summary-title, #headerProjNo, #projNo, #orderNoText');
+    const shown=basic?.value||visible?.textContent||'';
+    return params.get('project') || params.get('no') || shown.trim().replace(/^工程项目(?=.+GC)/,'').split(/[ (（]/)[0] || '';
+  }
+  function locality(number = projectNumber()) {
+    const value = get(number).locality || params.get('locality');
+    return ['个人','国内','国外'].includes(value) ? value : '国内';
+  }
+  function filing(number = projectNumber()) {
+    return (get(number).filing || params.get('filing')) === '否' ? '否' : '是';
+  }
+  function validateName(value) { return !!value.trim() && value.length <= 100 && !/[\t\r\n]/.test(value); }
+  function formatDate(input) {
+    return [input.getFullYear(), String(input.getMonth()+1).padStart(2,'0'), String(input.getDate()).padStart(2,'0')].join('-');
+  }
+  function takeCheck(limit) {
+    const account=params.get('account') || 'prototype-account';
+    const bucket=limit===50?'user-party':'filing-or-admin';
+    const quotaKey = key + '-quota-' + account + '-' + bucket + '-' + formatDate(new Date());
+    try {
+      const used = Number(localStorage.getItem(quotaKey) || 0);
+      if (used >= limit) {
+        (typeof toast === 'function' ? toast : alert)('当天查询企业真实性校验超'+limit+'次，请隔天重新提交');
+        return false;
+      }
+      localStorage.setItem(quotaKey, String(used + 1));
+    } catch {}
+    return true;
+  }
+  function update() {
+    document.querySelectorAll('[data-0107-field="locality"]').forEach(node=>{ node.textContent=locality(node.getAttribute('data-project-0107') || undefined); });
+    document.querySelectorAll('[data-0107-field="filing"]').forEach(node=>{ node.textContent=filing(); });
+  }
+  return {params,get,set,projectNumber,locality,filing,validateName,takeCheck,update};
+})();
+
+</script>
 </head>
 <body>
 <div class="app-layout">
@@ -432,6 +498,7 @@ textarea.fi{min-height:64px;padding:8px 10px;resize:vertical}
 <div class="cb"><div class="ig">
 <div class="ii"><div class="il">项目名称</div><div>某商业综合体空调项目</div></div>
 <div class="ii"><div class="il">客户类型</div><div>工程商</div></div>
+<div class="ii"><div class="il">客户属地<span class="change-0107">New 0107</span></div><div><span data-0107-field="locality"></span></div></div>
 <div class="ii"><div class="il">客户名称</div><div>XX建设工程有限公司</div></div>
 <div class="ii"><div class="il">采购单位</div><div>XX商业管理有限公司</div></div>
 <div class="ii"><div class="il">行业大类</div><div>商业综合体</div></div>
@@ -571,7 +638,7 @@ textarea.fi{min-height:64px;padding:8px 10px;resize:vertical}
 <div class="modal-overlay" id="signModal" onclick="if(event.target===this)hideSign()">
 <div class="md-box">
 <div class="md-hd"><span class="md-tit">补充合同信息</span><button class="md-x" onclick="hideSign()">✕</button></div>
-<div class="md-bd">
+<div class="md-bd"><div class="fg"><label class="fg-lbl">是否工商备案<span class="change-0107">New 0107</span></label><div class="filing-0107" data-filing-choice><label><input name="filing0107" type="radio" value="是" checked>是</label><label><input name="filing0107" type="radio" value="否">否</label></div></div>
 <div class="fg">
 <label class="fg-lbl"><span class="req">*</span> 是否有合同：</label>
 <select class="fi-sel" id="signHasContract" onchange="toggleSignFields(this.value)">
@@ -611,7 +678,7 @@ textarea.fi{min-height:64px;padding:8px 10px;resize:vertical}
 <label class="fg-lbl"><span class="req">*</span> 合同客户：</label>
 <div class="biz-row">
 <input class="fi" id="signCustomer" placeholder="请输入客户名称，点击工商校验">
-<button class="btn-biz" type="button" onclick="doBizCheck('signCustomer','signCustErr')">工商校验</button>
+<button class="btn-biz" type="button" onclick="markSign0107()">工商校验</button>
 </div>
 <div class="err-tip" id="signCustErr"></div>
 </div>
@@ -1113,6 +1180,7 @@ function closeModal(){closeApprovalFlowModal()}
 /* ---- 2. 签单确认弹窗（补充合同信息）---- */
 var signFiles={contract:[],nocomp:[]}
 function showSign(){
+ verifiedSign0107='';document.querySelector('#signModal [name=filing0107][value=是]').checked=true;refreshDetailSign0107();
  signFiles={contract:[],nocomp:[]}
  document.getElementById('signHasContract').value=''
  document.getElementById('signYesFields').style.display='none'
@@ -1149,16 +1217,9 @@ function doSignConfirm(){
  }
  /* 共用字段校验 */
  var custEl=document.getElementById('signCustomer');
- if(!custEl.value.trim()){
-  document.getElementById('signCustErr').textContent='请输入合同客户并点击工商校验';return
- }
- if(!custEl.dataset.bizVerified||custEl.dataset.bizVerified!=='1'){
-  document.getElementById('signCustErr').textContent='请先点击「工商校验」验证客户信息';return
- }
- if(!document.getElementById('signAmount').value||isNaN(document.getElementById('signAmount').value)){
-  alert('请填写有效的签单金额');return
- }
- hideSign();da('签单确认 → 已签单（含合同信息：'+(hasC==='yes'?'有合同':'无合同说明）'))
+ if(!signedValue0107())return;
+ persistSign0107();
+ hideSign();mc('已签单');refreshSignedReadback0107();
 }
 
 /* ---- 3. 中标确认·合并弹窗 ---- */
@@ -1569,7 +1630,7 @@ if(sc==='已签单'){
  if(bidItems.length) blocks=blocks.concat(makeBlock(bidItems,'中标信息','#1565C0','#1565C0'));
  var s=ext.sign;
  if(s){
-  var signItems=[];
+  var signItems=[];signItems.push(textRow('是否工商备案',engineering0107.filing()));
   if(s.hasContract && s.contractFile) signItems.push(fileRow('合同附件',s.contractFile,'下载合同附件'));
   if(s.hasContract===false && s.noContractFile) signItems.push(fileRow('无合同签单证明',s.noContractFile,'下载无合同签单证明'));
   var hasCust=s.customer && s.customer.length;
@@ -1644,5 +1705,62 @@ var FoldRecord = (function() {
 </script>
 <script src="../页面跳转.js"></script>
 <script defer src="../WPS文档链接.js"></script>
+<script>
+
+ let verifiedSign0107='';
+ const filingValue0107=()=>document.querySelector('#signModal [name="filing0107"]:checked')?.value||'是';
+ function refreshDetailSign0107(){
+   const input=document.getElementById('signCustomer');
+   if(!input)return;
+   const need=filingValue0107()==='是';
+   input.parentElement.querySelectorAll('button').forEach(b=>b.hidden=!need);
+   input.placeholder=need?'请输入客户名称，点击工商校验':'请输入客户名称';
+   if(!need){input.style.borderColor='';input.style.background='';document.getElementById('signCustErr').textContent='';}
+ }
+ function markSign0107(){
+   const input=document.getElementById('signCustomer');
+   const err=document.getElementById('signCustErr');
+   if(filingValue0107()!=='是')return;
+   if(!engineering0107.validateName(input.value)){err.textContent='请输入合同客户';return;}
+   if(!engineering0107.takeCheck(30))return;
+   if(!/华邑|XX商业管理|格力/.test(input.value)){err.textContent='天眼查检验失败，请重新核对填写信息';return;}
+   verifiedSign0107=input.value.trim();
+   input.style.borderColor='#4CAF50';input.style.background='#f0fdf4';
+   err.textContent='✓ 工商校验通过';
+ }
+ function signedValue0107(){
+   const input=document.getElementById('signCustomer');
+   const err=document.getElementById('signCustErr');
+   if(!engineering0107.validateName(input.value)){err.textContent='请输入合同客户';return false;}
+   if(filingValue0107()==='是'&&input.value.trim()!==verifiedSign0107){err.textContent='请先完成合同客户的工商核对';return false;}
+   const amount=document.getElementById('signAmount').value;
+   if(!amount.trim()||!Number.isFinite(Number(amount))||Number(amount)<0||Number(amount)>9999999){
+      (typeof toast==='function'?toast:alert)('请填写有效的签单金额');return false;
+   }
+   return true;
+ }
+ function persistSign0107(){
+   engineering0107.set(engineering0107.projectNumber(),{filing:filingValue0107(),status:'已签单',hasContract:document.getElementById('signHasContract').value,
+    contractCustomer:document.getElementById('signCustomer').value.trim(),amount:document.getElementById('signAmount').value});
+ }
+ document.getElementById('signModal').addEventListener('change',event=>{
+   if(event.target.name==='filing0107')refreshDetailSign0107();
+ });
+ document.getElementById('signCustomer').addEventListener('input',event=>{
+   verifiedSign0107='';event.target.style.borderColor='';event.target.style.background='';document.getElementById('signCustErr').textContent='';
+ });
+
+ function refreshSignedReadback0107(){
+   engineering0107.update();
+   const saved=engineering0107.get(engineering0107.projectNumber());
+   for(const element of document.querySelectorAll('div,span'))if(element.childElementCount===0){
+      if(element.textContent==='是否工商备案'&&element.matches('.il, .k, .sub-label, .form-label, .dt, span')){element.insertAdjacentHTML('beforeend','<span class="change-0107">New 0107</span>');}
+      if(element.classList.contains('k')&&element.textContent==='合同客户'&&saved.contractCustomer&&element.nextElementSibling)element.nextElementSibling.textContent=saved.contractCustomer;
+      if(element.classList.contains('k')&&element.textContent==='签单金额'&&saved.amount&&element.nextElementSibling)element.nextElementSibling.textContent='¥'+Number(saved.amount).toLocaleString('zh-CN');
+   }
+ }
+ refreshSignedReadback0107();
+ document.addEventListener('click',()=>queueMicrotask(engineering0107.update));
+</script>
 </body>
 </html>

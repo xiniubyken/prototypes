@@ -10,6 +10,7 @@
   "用户端-首页.html",
   "用户端-审批进度-工程作废.html",
   "用户端-审批进度-工程登录.html",
+  "移动端/用户端-审批进度-工程登录_移动端.html",
   "用户端-审批进度-批价单作废.html",
   "用户端-审批进度-提货延期.html",
   "用户端-审批进度-登录延期.html",
@@ -80,6 +81,7 @@
   "管理端-关联项目单.html",
   "管理端-审批进度-工程作废.html",
   "管理端-审批进度-工程登录.html",
+  "移动端/管理端-审批进度-工程登录_移动端.html",
   "管理端-审批进度-批价单作废.html",
   "管理端-审批进度-提货延期.html",
   "管理端-审批进度-登录延期.html",
@@ -124,6 +126,7 @@
   "10_管理端/PC/管理端-关联项目单.html",
   "10_管理端/PC/管理端-审批进度-工程作废.html",
   "10_管理端/PC/管理端-审批进度-工程登录.html",
+  "10_管理端/移动端/管理端-审批进度-工程登录_移动端.html",
   "10_管理端/PC/管理端-审批进度-批价单作废.html",
   "10_管理端/PC/管理端-审批进度-提货延期.html",
   "10_管理端/PC/管理端-审批进度-登录延期.html",
@@ -186,6 +189,7 @@
   "10_管理端/移动端/管理端-非跨区审批页_移动端.html",
   "20_用户端/PC/用户端-审批进度-工程作废.html",
   "20_用户端/PC/用户端-审批进度-工程登录.html",
+  "20_用户端/移动端/用户端-审批进度-工程登录_移动端.html",
   "20_用户端/PC/用户端-审批进度-批价单作废.html",
   "20_用户端/PC/用户端-审批进度-提货延期.html",
   "20_用户端/PC/用户端-审批进度-登录延期.html",
@@ -355,6 +359,12 @@
       return true;
     }
     const from = params.get('from');
+    if (mobile && page.endsWith('审批进度-工程登录')) {
+      const context={tab:'progress'};
+      if(params.get('fromState'))context.status=params.get('fromState');
+      if(params.get('project'))context.no=params.get('project');
+      if(open(fileOf(from)?from:fallback,context,true))return true;
+    }
     if (open(fileOf(from) ? from : fallback, {}, true)) return true;
     const fragment = (page.startsWith('用户端-') ? '#user/' : '#') + (mobile ? 'app' : 'pc');
     location.replace(new URL('00_入口/index.html' + fragment, project));
@@ -582,6 +592,14 @@
       if (details) {
         const status = control.closest('tr, .li')?.querySelector('[data-col="projStatus"], .pill')?.textContent.trim();
         if (status) context.status = status;
+      }
+      if (destination.endsWith('审批进度-工程登录') && !mobile) {
+        const project = params.get('no') || document.querySelector('.dh-tc, #pjNo')?.textContent.trim();
+        const status = document.getElementById('ms')?.value;
+        if(project)context.project=project;
+        if(status==='已签单')context.projectStatus=status;
+        const record=control.closest('tr')?.cells[2]?.textContent.trim();
+        if(record)context.recordStatus=record;
       }
       if (control.matches('.op-process')) context.flow = '1';
       if (mobile && page === '管理端-工程审批' && control.matches('.li, .act-view')) {

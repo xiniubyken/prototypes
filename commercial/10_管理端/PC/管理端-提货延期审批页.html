@@ -243,6 +243,72 @@ html,body{height:100%;margin:0;overflow:hidden;}
 .equip-summary-item{font-size:12px;color:#646a73;}
 .equip-summary-item span{color:#1f2329;font-weight:700;}
 </style>
+<style>
+.change-0107{display:inline-block;vertical-align:middle;margin-left:6px;padding:0 4px;border-radius:3px;background:#ff4d4f;color:#fff;font:600 9px/14px Arial,sans-serif;white-space:nowrap;pointer-events:none}
+[hidden]{display:none!important}
+.filing-0107{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.filing-0107 label{display:inline-flex;align-items:center;gap:4px}
+.change-0107-field{min-width:0}.change-0107-field select{min-width:0;max-width:100%;width:100%}
+.ap-card[data-login-0107]{cursor:pointer}.ap-card[data-login-0107]:focus-visible{outline:2px solid #1677ff;outline-offset:2px}
+
+</style>
+<script>
+const engineering0107 = (() => {
+  const params = new URLSearchParams(location.search);
+  const key = 'commercial-engineering-0107';
+  function storage() {
+    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    catch { return {}; }
+  }
+  function get(number) {
+    if (!number) return {};
+    return Object.hasOwn(storage(), number) ? storage()[number] : {};
+  }
+  function set(number, values) {
+    if (!number || number === '提交后自动生成') return;
+    try {
+      const first = storage();
+      localStorage.setItem(key, JSON.stringify({...first,[number]:{...get(number),...values}}));
+    } catch {}
+  }
+  function projectNumber() {
+    const basic=document.getElementById('basicOrderNo');
+    const visible=document.querySelector('.dh-tc, #summaryId, .summary-title, #headerProjNo, #projNo, #orderNoText');
+    const shown=basic?.value||visible?.textContent||'';
+    return params.get('project') || params.get('no') || shown.trim().replace(/^工程项目(?=.+GC)/,'').split(/[ (（]/)[0] || '';
+  }
+  function locality(number = projectNumber()) {
+    const value = get(number).locality || params.get('locality');
+    return ['个人','国内','国外'].includes(value) ? value : '国内';
+  }
+  function filing(number = projectNumber()) {
+    return (get(number).filing || params.get('filing')) === '否' ? '否' : '是';
+  }
+  function validateName(value) { return !!value.trim() && value.length <= 100 && !/[\t\r\n]/.test(value); }
+  function formatDate(input) {
+    return [input.getFullYear(), String(input.getMonth()+1).padStart(2,'0'), String(input.getDate()).padStart(2,'0')].join('-');
+  }
+  function takeCheck(limit) {
+    const account=params.get('account') || 'prototype-account';
+    const bucket=limit===50?'user-party':'filing-or-admin';
+    const quotaKey = key + '-quota-' + account + '-' + bucket + '-' + formatDate(new Date());
+    try {
+      const used = Number(localStorage.getItem(quotaKey) || 0);
+      if (used >= limit) {
+        (typeof toast === 'function' ? toast : alert)('当天查询企业真实性校验超'+limit+'次，请隔天重新提交');
+        return false;
+      }
+      localStorage.setItem(quotaKey, String(used + 1));
+    } catch {}
+    return true;
+  }
+  function update() {
+    document.querySelectorAll('[data-0107-field="locality"]').forEach(node=>{ node.textContent=locality(node.getAttribute('data-project-0107') || undefined); });
+    document.querySelectorAll('[data-0107-field="filing"]').forEach(node=>{ node.textContent=filing(); });
+  }
+  return {params,get,set,projectNumber,locality,filing,validateName,takeCheck,update};
+})();
+
+</script>
 </head>
 <body>
 <div class="page-root">
@@ -624,6 +690,7 @@ html,body{height:100%;margin:0;overflow:hidden;}
         <div class="info-grid">
           <div class="info-item"><div class="info-label">项目名称</div><div class="info-value" id="refProjectName">--</div></div>
           <div class="info-item"><div class="info-label">客户类型</div><div class="info-value" id="refCustType">--</div></div>
+<div class="info-item"><div class="info-label">客户属地<span class="change-0107">New 0107</span></div><div class="info-value"><span data-0107-field="locality"></span></div></div>
           <div class="info-item"><div class="info-label">客户名称</div><div class="info-value" id="refCustName">--</div></div>
           <div class="info-item"><div class="info-label">采购单位</div><div class="info-value" id="refBuyer">--</div></div>
           <div class="info-item"><div class="info-label">行业大类</div><div class="info-value" id="refIndustry">--</div></div>
@@ -1032,5 +1099,26 @@ function calcDays(){
 
 <script src="../../00_入口/页面跳转.js"></script>
 <script defer src="../../00_入口/WPS文档链接.js"></script>
+<script>
+
+ function readReference0107() {
+    const context=engineering0107.params;
+    const label=[...document.querySelectorAll('#basicHost .k,.k .kl,.kv .k')].find(n=>n.textContent.trim()==='项目单号');
+    const fromLabel=label?.nextElementSibling?.firstChild?.textContent.trim();
+    const number=document.querySelector('#refProjectNo,#refProjNo,#refPjNo,#refNo,#pjDispNo,[data-order-context]')?.textContent.trim().match(/[\w-]*GC[\w-]+/i)?.[0];
+    document.querySelectorAll('[data-0107-field="locality"]').forEach(n=>{
+      n.textContent=engineering0107.locality(number||context.get('project')||engineering0107.projectNumber());
+    });
+ }
+ const ref0107=document.querySelector('[data-0107-field="locality"]');
+ if(ref0107){
+    document.addEventListener('click',()=>queueMicrotask(readReference0107));
+    document.addEventListener('change',()=>queueMicrotask(readReference0107));
+    window.addEventListener('focus',readReference0107);
+    window.addEventListener('storage',readReference0107);
+    readReference0107();
+ }
+
+</script>
 </body>
 </html>
