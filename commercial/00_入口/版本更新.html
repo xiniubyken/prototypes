@@ -1,393 +1,257 @@
-<!doctype html>
-<!-- 内容由同目录的版本更新.md生成。 -->
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>商用工程 · 版本更新</title>
-  <style>
-    :root{font:14px/1.55 "Microsoft YaHei","Segoe UI",sans-serif;color:#262626;background:#f3f3f3}
-    *{box-sizing:border-box}
-    body{margin:0}
-    a{color:#175cd3;text-decoration:underline;text-underline-offset:2px}
-    a:hover{color:#0958d9}
-    .topbar{background:#fff;border-bottom:1px solid #ddd}
-    .topbar nav,main{max-width:1920px;margin:auto;padding:14px 24px}
-    .topbar nav{display:flex;flex-wrap:wrap;gap:8px 18px}
-    main{padding-bottom:36px}
-    h1{margin:0;font-size:27px}
-    h2{margin:5px 0 0;color:#a41720;font-size:17px}
-    h3{margin:20px 0 6px;font-size:16px}
-    p,ol,ul{margin:6px 0 12px}
-    ol,ul{padding-left:24px}
-    li+li{margin-top:4px}
-    .iteration-table{overflow-x:auto}
-    table{width:100%;min-width:1130px;border-collapse:collapse;table-layout:fixed;background:#fff;font-size:13px}
-    th,td{padding:8px 10px;border:1px solid #dedede;vertical-align:middle}
-    th{background:#e4e4e4;font-weight:600}
-    td{text-align:center}
-    td:nth-child(4),td:nth-child(5),td:nth-child(10){text-align:left}
-    td:nth-child(5){line-height:1.65}
-    td:nth-child(5) strong{display:inline-block;margin-bottom:2px}
-    td:nth-child(6){white-space:nowrap}
-    td:nth-child(7){color:#a41720}
-    th:nth-child(1){width:44px}
-    th:nth-child(2){width:96px}
-    th:nth-child(3){width:93px}
-    th:nth-child(4){width:120px}
-    th:nth-child(6){width:111px}
-    th:nth-child(7){width:93px}
-    th:nth-child(8){width:97px}
-    th:nth-child(9){width:55px}
-    th:nth-child(10){width:117px}
-    tbody tr:hover{background:#f6faff}
-    @media(max-width:620px){
-      .topbar nav,main{padding:12px}
-      h1{font-size:21px}
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <nav aria-label="版本更新导航">
-      <a href="index.html">返回统一入口</a>
-      <a href="https://github.com/xiniubyken/prototypes/blob/main/commercial/00_%E5%85%A5%E5%8F%A3/%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0.md">查看 Markdown 原文</a>
-    </nav>
-  </header>
-  <main>
-    <article>
-<h1>商用工程迭代表</h1>
-<h2>New 0107</h2>
-<p>在「查看页面」列打开对应原型。APP 与 H5 共用移动端原型。</p>
-<div class="iteration-table" role="region" aria-label="迭代明细" tabindex="0">
-<table>
-<thead>
-<tr>
-<th>No.</th>
-<th>更新时间</th>
-<th>PC/APP/H5</th>
-<th>需求类型</th>
-<th>需求描述</th>
-<th>查看页面</th>
-<th>版本号</th>
-<th>变更来源</th>
-<th>产品</th>
-<th>备注</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>工程项目单录入</td>
-<td><strong>用户端 · 新建工程项目单</strong><br>1、使用方信息新增必填「客户属地」，默认留空并提示「请选择」。<br>2、选「国内」时沿用原工商核对。选「个人」或「国外」时隐藏客户名称、采购单位的核对按钮并跳过天眼查。<br>3、选「已签单」时增加是否工商备案。选「否」时，合同客户跳过天眼查。<br>4、项目状态可选「跟进中」「已中标」「已签单」，取消「已流标」选项。</td>
-<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95.html">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>2</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>工程项目单录入</td>
-<td><strong>用户端 · 驳回重提工程项目单</strong><br>1、带入原单客户属地、客户名称和采购单位。历史缺属地时带入「国内」。<br>2、原样带入的名称免重复核对。修改字段后，按属地规则重新判断是否核对。<br>3、已签单时带入原备案值，缺值带入「是」。按备案值决定是否核对合同客户。</td>
-<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95.html?scene=reject">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html#reject">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>3</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>工程项目单录入</td>
-<td><strong>用户端 · 复制新建工程项目单</strong><br>1、带入原单客户属地、客户名称和采购单位。历史缺属地时带入「国内」。<br>2、原样带入的名称免重复核对。修改字段后，按属地规则重新判断是否核对。<br>3、已签单时带入原备案值，缺值带入「是」。按备案值决定是否核对合同客户。</td>
-<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95.html?scene=copy">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html#copy">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>4</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>工程项目单录入</td>
-<td><strong>管理端 · 工程项目单代客申请</strong><br>1、使用方信息新增必填「客户属地」，默认留空并提示「请选择」。<br>2、选「国内」时沿用原工商核对。选「个人」或「国外」时隐藏客户名称、采购单位的核对按钮并跳过天眼查。<br>3、选「已签单」时增加是否工商备案。选「否」时，合同客户跳过天眼查。<br>4、项目状态为「跟进中」「已中标」「已流标」「已丢单」「已签单」。<br>5、客户名称、采购单位、合同客户的天眼查限额按账号每日 30 次，00:00 重置。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BB%A3%E5%BB%BA%E9%A1%B9%E7%9B%AE%E5%8D%95.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BB%A3%E5%BB%BA%E9%A1%B9%E7%9B%AE%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>5</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>工程项目单详情与审批进度</td>
-<td><strong>用户端 · 工程项目单详情</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。<br>3、移动端从「审批进度」点击登录审批卡片进入单据详情，点击「审批流程」查看流程。</td>
-<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85.html?no=GC202606250001&status=%E5%AE%A1%E6%89%B9%E4%B8%AD">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?no=GC202606250001&status=%E5%AE%A1%E6%89%B9%E4%B8%AD#%E5%AE%A1%E6%89%B9%E4%B8%AD%2F%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>6</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>工程项目单详情与审批进度</td>
-<td><strong>管理端 · 工程项目单详情</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。<br>3、移动端从「审批进度」点击登录审批卡片进入单据详情，点击「审批流程」查看流程。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85.html?no=GC202606250001&status=%E5%AE%A1%E6%89%B9%E4%B8%AD">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?no=GC202606250001&status=%E5%AE%A1%E6%89%B9%E4%B8%AD#%E5%AE%A1%E6%89%B9%E4%B8%AD%2F%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>7</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>工程项目单详情与审批进度</td>
-<td><strong>管理端 · 签单确认</strong><br>1、PC 从底部「签单确认」进入，APP/H5 从「操作 → 签单确认」打开表单。<br>2、补充合同信息时增加是否工商备案。选「否」时，合同客户跳过天眼查。<br>3、合同客户仍必填。附件继续按是否有合同选择。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85.html?no=GC202606250001&status=%E8%B7%9F%E8%BF%9B%E4%B8%AD">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E9%A1%B9%E7%9B%AE%E5%8D%95%E8%AF%A6%E6%83%85_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?no=GC202606250001&status=%E8%B7%9F%E8%BF%9B%E4%B8%AD#%E8%B7%9F%E8%BF%9B%E4%B8%AD">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>8</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>工程项目单详情与审批进度</td>
-<td><strong>用户端 · 工程登录单据详情</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。<br>3、补齐移动端工程登录单据详情，返回时回到审批进度。PC 通过「查看」进入。</td>
-<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E5%AE%A1%E6%89%B9%E8%BF%9B%E5%BA%A6-%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6&recordStatus=%E9%80%9A%E8%BF%87">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E5%AE%A1%E6%89%B9%E8%BF%9B%E5%BA%A6-%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6&recordStatus=%E9%80%9A%E8%BF%87">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td>APP/H5 新增详情页</td>
-</tr>
-<tr>
-<td>9</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>工程项目单详情与审批进度</td>
-<td><strong>管理端 · 工程登录单据详情</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。<br>3、补齐移动端工程登录单据详情，返回时回到审批进度。PC 通过「查看」进入。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%AE%A1%E6%89%B9%E8%BF%9B%E5%BA%A6-%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6&recordStatus=%E9%80%9A%E8%BF%87">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%AE%A1%E6%89%B9%E8%BF%9B%E5%BA%A6-%E5%B7%A5%E7%A8%8B%E7%99%BB%E5%BD%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6&recordStatus=%E9%80%9A%E8%BF%87">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td>APP/H5 新增详情页</td>
-</tr>
-<tr>
-<td>10</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>管理端工程审批</td>
-<td><strong>非跨区登录 · 审批办理</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。客户名称、采购单位继续只读。<br>2、原单已签单时只读带入备案值，历史缺值显示「是」。<br>3、审批首次改为「已签单」时可选是否工商备案，按备案值核对合同客户。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E9%9D%9E%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E9%9D%9E%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>11</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>管理端工程审批</td>
-<td><strong>非跨区登录 · 审批查看</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E9%9D%9E%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E9%9D%9E%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>12</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>管理端工程审批</td>
-<td><strong>省内跨区登录 · 审批办理</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。客户名称、采购单位继续只读。<br>2、原单已签单时只读带入备案值，历史缺值显示「是」。<br>3、审批首次改为「已签单」时可选是否工商备案，按备案值核对合同客户。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%86%85%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%86%85%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>13</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>管理端工程审批</td>
-<td><strong>省内跨区登录 · 审批查看</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%86%85%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%86%85%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>14</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>管理端工程审批</td>
-<td><strong>省外跨区登录 · 审批办理</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。客户名称、采购单位继续只读。<br>2、原单已签单时只读带入备案值，历史缺值显示「是」。<br>3、审批首次改为「已签单」时可选是否工商备案，按备案值核对合同客户。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%A4%96%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%A4%96%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E8%B7%9F%E8%BF%9B%E4%B8%AD">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>15</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>管理端工程审批</td>
-<td><strong>省外跨区登录 · 审批查看</strong><br>1、使用方信息新增只读客户属地，历史缺值显示「国内」。<br>2、已签单时只读展示是否工商备案，历史缺值显示「是」。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%A4%96%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%9C%81%E5%A4%96%E8%B7%A8%E5%8C%BA%E5%AE%A1%E6%89%B9%E9%A1%B5_%E6%9F%A5%E7%9C%8B%E7%89%88_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html?projectStatus=%E5%B7%B2%E7%AD%BE%E5%8D%95&filing=%E5%90%A6">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>16</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>管理端工程审批</td>
-<td><strong>登录延期审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%99%BB%E5%BD%95%E5%BB%B6%E6%9C%9F%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E7%99%BB%E5%BD%95%E5%BB%B6%E6%9C%9F%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>17</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>管理端工程审批</td>
-<td><strong>工程项目单作废审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BD%9C%E5%BA%9F%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BD%9C%E5%BA%9F%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>18</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>批价申请与审批</td>
-<td><strong>用户端 · 新建／重提／复制工程批价单</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。<br>2、切换关联工程单时随参考卡片更新。</td>
-<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E6%89%B9%E4%BB%B7%E5%8D%95.html">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E5%B7%A5%E7%A8%8B%E6%89%B9%E4%BB%B7%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>19</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>批价申请与审批</td>
-<td><strong>用户端 · 新建二次批价</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
-<td><a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/PC/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7.html">PC</a> · <a href="../20_%E7%94%A8%E6%88%B7%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%94%A8%E6%88%B7%E7%AB%AF-%E6%96%B0%E5%BB%BA%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>20</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>批价申请与审批</td>
-<td><strong>管理端 · 批价单代客申请</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。<br>2、切换关联工程单时随参考卡片更新。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%89%B9%E4%BB%B7%E5%8D%95%E4%BB%A3%E5%AE%A2%E7%94%B3%E8%AF%B7.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%89%B9%E4%BB%B7%E5%8D%95%E4%BB%A3%E5%AE%A2%E7%94%B3%E8%AF%B7_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>21</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>批价申请与审批</td>
-<td><strong>管理端 · 新建二次批价</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%96%B0%E5%BB%BA%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%96%B0%E5%BB%BA%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>22</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>批价申请与审批</td>
-<td><strong>管理端 · 工程批价审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%89%B9%E4%BB%B7%E5%8D%95%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E5%B7%A5%E7%A8%8B%E5%AE%A1%E6%89%B9_%E6%89%B9%E4%BB%B7%E5%8D%95_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>23</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>批价申请与审批</td>
-<td><strong>管理端 · 二次批价审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E4%BA%8C%E6%AC%A1%E6%89%B9%E4%BB%B7%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>24</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>批价申请与审批</td>
-<td><strong>管理端 · 提货延期审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%8F%90%E8%B4%A7%E5%BB%B6%E6%9C%9F%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%8F%90%E8%B4%A7%E5%BB%B6%E6%9C%9F%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>25</td>
-<td>2026-1210</td>
-<td>PC/APP/H5</td>
-<td>批价申请与审批</td>
-<td><strong>管理端 · 批价单作废审批</strong><br>1、关联项目参考 → 使用方信息，展示关联工程单的最新客户属地，历史缺值显示「国内」。</td>
-<td><a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/PC/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%89%B9%E4%BB%B7%E5%8D%95%E4%BD%9C%E5%BA%9F%E5%AE%A1%E6%89%B9%E9%A1%B5.html">PC</a> · <a href="../10_%E7%AE%A1%E7%90%86%E7%AB%AF/%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%AE%A1%E7%90%86%E7%AB%AF-%E6%89%B9%E4%BB%B7%E5%8D%95%E4%BD%9C%E5%BA%9F%E5%AE%A1%E6%89%B9%E9%A1%B5_%E7%A7%BB%E5%8A%A8%E7%AB%AF.html">APP/H5</a></td>
-<td><strong>New 0107</strong></td>
-<td>需求申请单<br>评审确认</td>
-<td></td>
-<td></td>
-</tr>
-</tbody></table>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>商用工程 · 版本更新</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192f4c;font:15px/1.55 "Microsoft YaHei",sans-serif}header{background:white;border-bottom:1px solid #dbe3ed}main,nav{max-width:1340px;margin:auto;padding:0 28px}nav,.bar,.line,.tabs,.flex{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{min-height:62px}nav strong{font-size:19px}nav span{border-left:1px solid #d3dae5;padding-left:16px}nav small{margin-left:auto;background:#fff5db;color:#936016;padding:3px 10px;border-radius:5px}small,aside{font-size:13px;color:#61738a}.bar,.line{justify-content:space-between}.bar{margin:19px 0}button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #d1dbe8;padding:7px 14px;border-radius:6px;cursor:pointer}button:hover,a:hover{color:#1454b8;background:#edf5ff}input{cursor:text;width:216px}select{font-weight:bold;min-width:122px}a,.link{color:#1161cf;text-decoration:none;cursor:pointer;font-size:14px;white-space:nowrap}.link{padding:2px;border:0;background:none}.tabs{gap:0;background:#e3eaf4;padding:3px;border-radius:8px}.tabs button{border:0;background:transparent;color:#46607e}.tabs .on{background:white;box-shadow:0 1px 4px #1536591c;color:#095fd2;font-weight:bold}.layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:16px}article,section{background:#fff;border:1px solid #dce4ed;border-radius:10px;padding:22px}section{padding:14px}section input{width:100%;margin-bottom:14px}section>small{padding-left:8px}section button{display:block;width:100%;text-align:left;padding:12px;border:0;margin-top:6px}section button small{display:block;margin-bottom:3px}section button b{float:right;font-size:13px;color:#687e98;background:#f3f6fa;border-radius:5px;padding:2px 7px}.selected{background:#eaf3ff;box-shadow:inset 3px 0 #1677ff;color:#0c58b7;font-weight:bold}.selected b{color:white;background:#186de3}h1,h2,h3,p{margin:0}h1{font-size:22px}h2{font-size:16px;border-left:4px solid #307bea;padding-left:9px;line-height:1.2;margin:22px 0 12px}.line aside{margin-top:4px}.links{display:flex;gap:16px}.matrix{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{border-bottom:1px solid #e6ecf3;padding:14px 12px}th{background:#f5f8fc;font-size:13px;color:#556a85;font-weight:400;padding:10px 12px}td small{margin-top:2px;display:block}td strong{font-size:15px}em{font-style:normal;font-size:13px;font-weight:bold;display:inline-block;padding:3px 9px;background:#edf1f6;color:#63748b;border-radius:5px}em.hit{color:#0b5ec8;background:#e5f1ff}tr.mute td{background:#fcfdff;color:#738299}.legend{display:flex;gap:12px;align-items:center;padding-top:15px;font-size:13px;color:#53657c}.legend i{width:10px;height:10px;background:#2877e2;border-radius:2px}.legend i+span+i{background:#c1ccdb}.tip{margin-top:17px;background:#eef5ff;padding:13px 16px;border-radius:7px;color:#21579a;font-size:14px}.tip b{margin-right:12px}dialog{width:min(920px,96vw);border:0;border-radius:12px;color:inherit;padding:24px}dialog::backdrop{background:#13274766}img{width:100%;margin-top:16px;border:1px solid #dde5ed;border-radius:6px}.mobile{max-width:310px;display:block;margin-inline:auto}dialog p{margin:16px 0}dialog select{margin-left:12px}footer{font-size:13px;color:#64768e;margin:14px 0 20px}.back{margin-top:15px}.primary{background:#176ce1;color:white;border:0}
+@media(max-width:930px){.layout{display:block}section{display:flex;align-items:center;overflow:auto;margin-bottom:10px;gap:6px}section>*{flex-shrink:0}section input,section button{width:auto;margin:0}article{padding:12px}nav,main{padding:8px 12px}.bar{margin:8px 0}td,th{padding:9px}.legend{flex-wrap:wrap}}
+
+.bar{margin:14px 0}article{padding:18px 22px}h2{margin:18px 0 10px}td{padding:10px 12px}.preview{background:#f4f7fc;padding:14px;margin-top:12px;border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:18px}.preview.single{grid-template-columns:1fr}.preview img{display:block;margin:6px 0 0;cursor:zoom-in;box-shadow:0 1px 5px #142d4910;border-radius:5px}.preview .demoCtl{margin:4px 0 12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.demoCtl button{padding:4px 14px;font-size:14px}.demoCtl .chosen{background:#1669df;color:#fff;border-color:#1669df}.preview p{font-size:14px;margin:10px 0 0;color:#28548c}.tiny{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.tiny label{display:grid;gap:6px;font-size:14px}.tiny input,.tiny select{padding:7px 12px;width:206px}.tiny .marked{border-color:#1677ff;background:#eef5ff}.tiny button{color:#165fca}.tiny button[hidden]{display:none}#pop{width:fit-content;max-width:96vw}#pop img{max-height:72vh;max-width:90vw;object-fit:contain;width:auto;display:block}.preview.mobileOnly{grid-template-columns:1fr 205px}.preview small{font-size:13px}.preview #mb{max-width:230px}.preview .pic{background:none;border:none;padding:0;width:100%;display:block}.preview .pic:hover{background:transparent}
+@media(max-width:1050px){.layout{grid-template-columns:225px minmax(0,1fr)}.preview{grid-template-columns:1fr 175px}}@media(max-width:690px){.preview,.preview.mobileOnly{grid-template-columns:1fr}article{padding:12px}.preview .pic{width:auto}td:first-child{white-space:normal;min-width:165px}.preview .demoCtl{gap:4px}.demoCtl button{padding:4px 8px}}
+
+.panes{display:grid;grid-template-columns:minmax(0,1fr) 194px;gap:16px;align-items:start}.solo{grid-template-columns:minmax(0,1fr)}.pane{min-width:0}.pane.mob{max-width:390px;width:100%;margin:auto}.canvas{position:relative;margin-top:6px;overflow:hidden;border-radius:5px;box-shadow:0 1px 6px #09214515}.canvas iframe{position:absolute;inset:0;transform-origin:0 0;background:#fff;border:none}.preview{display:block;padding:12px}.preview .demoCtl{margin:0 0 10px;gap:8px}.demoCtl small{color:#28598d}.demoCtl input,.demoCtl select{font-size:14px;padding:4px 9px;width:auto}#pop{width:1240px;max-width:96vw;max-height:94vh;padding:16px}#inside{margin:8px 0}#pop:has(.mob){width:442px}.preview .line{gap:3px}
+@media(max-width:1080px){.panes{grid-template-columns:minmax(0,1fr) 165px}.panes.solo{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.panes{display:block}.pane.mob{margin-top:12px}}
+</style>
+<style>
+[hidden]{display:none!important}nav{gap:18px;flex-wrap:wrap}nav strong{color:#145fc8}nav a{margin-left:auto}nav small{margin:0}nav button{border:0}.bar{margin:14px 0}.layout{grid-template-columns:244px minmax(0,1fr)}section{position:sticky;top:12px;align-self:start}section button{font-size:15px}section button small{margin:5px 0 0;font-weight:400}article{padding:18px 20px}aside{line-height:1.8}.bar .tabs button{padding:6px 13px}.bar select{font-size:15px}.pill{background:#edf5ff;color:#175bc0;border-radius:5px;padding:4px 8px;font-size:13px}.preview{margin-top:10px}.panes{grid-template-columns:minmax(0,1fr) 188px}.demoCtl{margin-bottom:6px}.canvas iframe{position:absolute}h2{margin-top:20px}.matrix{margin-top:12px}.matrix td:first-child{min-width:200px;white-space:normal}#sceneQ{font-size:14px;padding:6px 10px;width:182px}.screen{position:fixed;inset:0;z-index:30;background:#edf2f8;display:flex;flex-direction:column}.screen iframe{width:100%;flex:1;border:0;min-height:0;background:white}.screen iframe.narrow{max-width:430px;align-self:center}.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:white;border-bottom:1px solid #dde5ef;padding:10px 16px;font-size:14px}.top button{padding:6px 10px}.top #focusNote{margin-left:auto}.top b{font-size:15px}#focusNote{color:#91510e}#popup{max-width:780px;width:94vw;max-height:85vh;overflow:auto}#part{line-height:1.9}#part p{padding:10px 0;border-bottom:1px solid #edf1f6}#part a{margin-right:18px}#archives td{white-space:normal;vertical-align:top}#archives td:first-child{min-width:105px}#archives td:nth-child(3){min-width:142px}#archives td:last-child{min-width:260px}#archives td{line-height:1.8}button.primary:hover{background:#105ec6;color:white}#archiveQuery{width:280px}#archives{margin-top:20px}#list .quiet{color:#77869b;border-top:1px solid #e2e9f2;margin-top:16px}.secondary{color:#456583;font-size:14px}.headActions{display:flex;align-items:center;gap:14px}.wideTitle{margin:12px 0}.offnote{padding:16px;color:#64748b}.cardTag{color:#bc2737;font-size:13px}.matrix button.link{font-size:14px}#panel .primary{font-size:14px}#tools{position:sticky;top:0;background:#fff;z-index:3}.layout{align-items:start}#screenTitle{max-width:45vw}#guide{padding:9px 16px;background:#fff6e2;color:#825315;font-size:14px}
+@media(max-width:930px){.layout{display:block}section{position:static}nav a{margin-left:0}.bar{gap:8px}.top #focusNote{margin:0}section button{width:auto}#list .quiet{margin:0;border:0}}@media(max-width:740px){.panes{display:block}.headActions{flex-wrap:wrap}section button{padding:8px}article{padding:12px}nav{gap:8px}.top{gap:5px}.top #screenTitle{max-width:100%}.bar .tabs button{padding:6px}nav span{display:inline}}
+</style>
+<style>main{padding-bottom:26px}.bar .flex strong{font-size:16px;letter-spacing:.2px}nav a{margin-left:auto}#tools #focusNote{color:#61738a}.preview .demoCtl{gap:9px}</style><header><nav><strong>商用工程</strong><span>版本更新</span><button class=link id=historyBtn onclick="toggleHistory()">跨年查询</button><a id=toIndex href="index.html">← 统一入口</a></nav></header>
+<main>
+<div id=home>
+<div class=bar><div class=flex><b>当前排期</b><select id=year aria-label="年度" onchange="openYear(this.value)"></select><select id=version aria-label="版本" onchange="switchVersion()"></select><div class=tabs id=devices></div></div><small id=totals></small></div>
+<div class=layout><section id=list></section><article id=panel></article></div>
 </div>
-<h3>共用规则</h3>
-<ol>
-<li><strong>客户属地</strong>为必填项，可选「个人」「国内」「国外」。选「国内」时，客户名称、采购单位沿用原必填、格式及工商核对。选「个人」或「国外」时，隐藏这两处核对按钮并跳过天眼查，必填和格式规则继续执行。切回「国内」时，已完成核对且内容未改的字段保留结果，改动的字段重新核对。</li>
-<li><strong>是否工商备案</strong>在「已签单」场景出现，首次默认「是」。选「是」时沿用合同客户工商核对。选「否」时隐藏合同客户核对按钮并跳过天眼查，合同客户仍须填写并满足原格式。附件继续由「是否有合同」决定，选「是」上传合同附件，选「否」上传无合同签单说明。</li>
-</ol>
-<h3>导航</h3>
-<ul>
-<li><a href="index.html">统一入口</a>的顶部参考区增加「版本更新」。</li>
-<li><a href="%E9%A1%B5%E9%9D%A2%E7%9B%AE%E5%BD%95.html">页面目录</a>在管理端和用户端的移动端目录中补充「工程登录单据详情」。</li>
-</ul>
-    </article>
-  </main>
-</body>
-</html>
+<article id=archives hidden><div class=line><h1>迭代记录</h1><select id=archiveYear aria-label="查询年份" onchange="past()"></select><input id=archiveQuery type=search placeholder="搜索日期、需求或页面" oninput="past()"></div><div id=archiveBody></div></article>
+
+</main>
+<dialog id=pop><div class=line><h1 id=cap></h1><button onclick="pop.close()">关闭 ×</button></div><div id=inside></div></dialog>
+<dialog id=popup><div class=line><h1 id=topic></h1><button onclick="popup.close()">关闭 ×</button></div><div id=part></div></dialog>
+<div id=screen class=screen hidden><div id=tools class=top><button class=primary onclick="back()">← 返回迭代页</button><b id=screenTitle></b><select id=revision aria-label=本页需求 onchange="switchReq(+this.value)"></select><div id=views class=tabs></div><small id=focusNote></small><button id=mark onclick="toggleMark()">隐藏标注</button><button id=jump onclick="locate()">定位改动</button><button onclick="prd(opened)">PRD</button><a id=current target=_blank>现行原型 ↗</a></div><div id=guide hidden></div><iframe title="原型预览" id=form></iframe></div>
+<script src="迭代/目录.js"></script><script>
+
+const $=x=>document.getElementById(x),el=$,esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),docText=x=>esc(x).replace(/&lt;br\s*\/?&gt;/gi,'<br>').replace(/^(<br>)+/,'')
+let r=0,d=0,q='',filter='',opened=-1,mobile=0,show=true,observer,req=0,which={value:''}
+const form=$('form'),pop=$('pop'),inside=$('inside'),cap=$('cap')
+
+
+window.pageCache={};window.years={}
+const loadScript=src=>new Promise((resolve,reject)=>{let tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=()=>reject(new Error('未找到 '+src));document.head.append(tag)})
+let names=[],state=[],codes=[],docs=[],data=[],issues=[],historyMode=false,epoch=0,activeYear='',v='',latest=catalog.find(y=>y.versions.length)?.year||catalog[0].year
+const year=$('year'),version=$('version'),historyBtn=$('historyBtn')
+year.innerHTML=catalog.map(y=>'<option value="'+y.year+'">'+y.year+' 年</option>').join('')
+const embedded=parent!==window&&location.search.includes('shell=1')
+if(embedded){$('toIndex').textContent='← 返回原页面';$('toIndex').onclick=e=>{e.preventDefault();parent.postMessage({type:'commercial-close-updates'},'*')}}
+async function openYear(y,requested='',pickId=''){
+ const ticket=++epoch
+ year.value=y;let cfg=catalog.find(x=>x.year===y)
+ if(!cfg)return
+ if(!years[y]){try{await loadScript('迭代/'+y+'.js')}catch(e){alert(e.message);return}}
+ if(ticket!==epoch)return
+ activeYear=y;let annual=years[y]
+ data=annual.items;docs=annual.cards;issues=annual.issues;names=issues.map(x=>x.title);codes=issues.map(x=>x.id);state=issues.map(x=>x.status)
+ version.innerHTML=cfg.versions.map(x=>'<option>'+esc(x)+'</option>').join('')
+ version.hidden=!cfg.versions.length
+ v=version.value=cfg.versions.includes(requested)?requested:cfg.versions[0]||''
+ r=Math.max(0,codes.indexOf(pickId));d=0;q=filter=''
+ historyMode=!cfg.versions.length
+ if(historyMode){archiveQuery.value='';showHistory(y)}
+ else{home.hidden=false;archives.hidden=true;historyBtn.textContent='跨年查询';render()}
+ scrollTo(0,0)
+}
+function switchVersion(){openYear(activeYear,version.value)}
+async function showHistory(y){for(let cfg of catalog)if(cfg.snaps&&!years[cfg.year])await loadScript('迭代/'+cfg.year+'.js');
+ home.hidden=true;archives.hidden=false;historyBtn.textContent='返回当前计划';archiveYear.value=y;past()
+}
+function toggleHistory(){
+ if(!archives.hidden){if(historyMode)openYear(latest);else{archives.hidden=true;home.hidden=false;historyBtn.textContent='跨年查询';document.querySelectorAll('.canvas iframe').forEach(fit)}}
+ else{archiveQuery.value='';showHistory('all')}
+ scrollTo(0,0)
+}
+archiveYear.innerHTML='<option value="all">全部年份</option>'+year.innerHTML
+function past(){
+ const norm=x=>x.replaceAll('工程单列表','项目单列表').replaceAll('工程项目列表','项目单列表').toLowerCase()
+ const term=norm(archiveQuery.value.trim())
+ const found=searchRows.filter(a=>(archiveYear.value==='all'||a[0]===archiveYear.value)&&norm(a.join(' ')).includes(term))
+ const snapshots=Object.entries(years).flatMap(([y,b])=>b.snaps.map(a=>[y,...a])).filter(a=>(archiveYear.value==='all'||a[0]===archiveYear.value)&&norm(a.join(' ')).includes(term))
+ let html='<h2>'+found.length+' 条记录</h2><div class=matrix><table><tr><th>年度 / 日期</th><th>版本或端型</th><th>需求</th><th>状态或变更内容</th></tr>'+found.map(a=>'<tr><td>'+(a[1]?a[0]:esc(a[3]))+'</td><td>'+esc(a[1]?a[3]:a[4])+'</td><td>'+(a[1]?'<button class=link onclick="jumpTo('+searchRows.indexOf(a)+')">'+esc(a[2])+' →</button>':esc(a[2]))+'</td><td>'+(a[1]?esc(a[5]+' · '+a[4]):docText(a[5]))+'</td></tr>').join('')+'</table></div>'
+ if(snapshots.length)html+='<h2>交付快照</h2>'+snapshots.map(([y,v,id,sc,end,date,proto,prd])=>'<p>'+esc([y,v,id,sc,end,date].join(' · '))+'　'+[proto,prd].map((l,i)=>l==='-'?'未归档':'<a target=_blank href="'+esc(l)+'">当时'+(i?' PRD':'原型')+' ↗</a>').join('　')+'</p>').join('')
+ archiveBody.innerHTML=html
+}
+function jumpTo(idx){const a=searchRows[idx];openYear(a[0],a[3],a[1])}
+function match(k,i,j){return !!data[i]?.links[j]&&data[i].changes[k]?.v[j]===v}
+function brief(k,i){return data[i].changes[k].desc}
+let loadId=0
+
+let values=['国内','是','2027-02-10','零售采买']
+function pane(i,big=false){return '<div class="pane '+(i?'mob':'')+'">'+(big?'':'<div class=line><strong>'+(i?'移动端':'PC')+'</strong><button class=link onclick="zoom('+i+')">放大查看 ↗</button></div>')+'<div class=canvas><iframe title="'+(i?'移动端':'PC')+'使用方信息卡片" data-platform="'+i+'"></iframe></div></div>'}
+function inlineDemo(){if(!docs[2*r])return '';
+let controls=r<2?(r?['是','否']:['国内','个人','国外']).map(x=>'<button data-value="'+x+'" onclick="setValue(this.dataset.value)">'+x+'</button>').join(''):r===2?'<input type=date onchange="setValue(this.value)">':'<select onchange="setValue(this.value)"><option>酒店/宾馆</option><option>零售采买</option></select>'
+return '<div class=preview><div class=demoCtl><b>'+names[r]+'</b>'+controls+'<small id=hint></small></div><div class="panes '+(d?'solo':'')+'">'+(d===2?'':pane(0))+(d===1?'':pane(1))+'</div></div>'
+}
+function zoom(i){cap.textContent=(i?'移动端':'PC')+' · 使用方信息';inside.innerHTML=pane(i,true);pop.showModal();mount(inside)}
+pop.onclose=()=>inside.replaceChildren()
+function fit(frame){
+let el=frame.contentDocument?.getElementById('whole');if(!el)return
+let w=+frame.dataset.platform?390:1170,scale=frame.parentNode.clientWidth/w
+frame.style.width=w+'px';let h=el.offsetHeight+2
+frame.style.height=h+'px';frame.style.transform='scale('+scale+')';frame.parentNode.style.height=Math.ceil(h*scale)+'px'
+}
+function mount(parent){
+for(let frame of parent.querySelectorAll('iframe')){
+frame.onload=()=>{let doc=frame.contentDocument;if(!doc)return
+doc.addEventListener('change',e=>{if(e.target.dataset.sync==r)setValue(e.target.value)})
+setValue(values[r])}
+frame.srcdoc=docs[2*r+Number(frame.dataset.platform)]
+}setValue(values[r])
+}
+function setValue(v){values[r]=v
+let hint=document.getElementById('hint');if(!hint)return
+hint.textContent=[v==='国内'?'显示客户名称和采购单位的核对按钮。':'隐藏两处核对按钮，跳过天眼查。',v==='是'?'合同客户需工商核对。':'合同客户仍必填，跳过工商核对。','执行单位后新增必填日期。','新增「零售采买」，排在选项末尾。'][r]
+document.querySelectorAll('.demoCtl button').forEach(b=>b.classList.toggle('chosen',b.dataset.value===v))
+let ctrl=document.querySelector('.demoCtl input,.demoCtl select');if(ctrl){if(r===3&&![...ctrl.options].some(o=>o.value===v))ctrl.add(new Option(v,v),ctrl.options.length-1);ctrl.value=v}
+for(let f of document.querySelectorAll('.canvas iframe')){
+let doc=f.contentDocument;if(!doc?.getElementById('whole'))continue
+for(let el of doc.querySelectorAll('[data-sync]')){if(el.type==='radio')el.checked=el.value===values[1];else if(el.dataset.sync==r)el.value=v;else if(el.id==='locality0107')el.value='国内'}
+for(let el of doc.querySelectorAll('.biz-check-wrap button')){
+let sign=el.closest('.biz-check-wrap').dataset.bizName==='signCustomer'
+let affected=sign?r===1:r===0
+el.classList.toggle('affected',affected)
+el.classList.toggle('off',affected&&(sign?v==='否':v!=='国内'))
+}
+fit(f)
+}}
+window.addEventListener('resize',()=>document.querySelectorAll('.canvas iframe').forEach(fit))
+
+function rows(k){return data.map((x,i)=>i).filter(i=>[0,1].some(j=>(!d||j===d-1)&&match(k,i,j))).sort((a,b)=>(a||99)-(b||99))}
+function switchD(i){d=i;q=filter='';render()}
+function pick(i){r=i;filter='';render();window.scrollTo(0,0)}
+function render(focus=false){
+devices.innerHTML=['全部端','PC','移动端'].map((s,i)=>'<button class="'+(i===d?'on':'')+'" onclick="switchD('+i+')">'+s+'</button>').join('')
+let valid=issues.map((_,i)=>i).filter(k=>issues[k].flag!=='暂缓'&&rows(k).length)
+let keys=valid.filter(k=>names[k].includes(q)||rows(k).some(i=>data[i].title.includes(q)))
+let paused=issues.map((_,i)=>i).filter(k=>issues[k].flag==='暂缓'&&issues[k].version===v);keys.push(...paused.filter(i=>names[i].includes(q)))
+if(!keys.includes(r))r=keys[0]??0
+totals.textContent=valid.length+' 项需求　·　'+paused.length+' 项暂缓　·　'+new Set(valid.flatMap(rows)).size+' 个场景'
+list.innerHTML='<input id=qry type=search placeholder="搜索需求或场景" oninput="q=this.value;filter=\'\';render(true)"><small>需求清单</small>'+keys.map(k=>'<button data-key="'+k+'" class="'+(k===r?'selected ':'')+(paused.includes(k)?'quiet':'')+'" onclick="pick('+k+')"><b>'+(paused.includes(k)?'暂缓':rows(k).length+' 场景')+'</b>'+names[k]+'<small>'+state[k]+'</small></button>').join('')
+$('qry').value=q;if(focus)$('qry').focus()
+if(!keys.length){panel.innerHTML='<div class=offnote>当前筛选下没有匹配的需求。 <button onclick="switchD(0)">清除筛选</button></div>';return}
+if(paused.includes(r)){panel.innerHTML='<h1>客户类型　<small>暂缓</small></h1><p class=offnote>新增「总包」并移除「总部」的方案待定，未计入开发场景。</p>';return}
+let i=rows(r)[0],j=d?d-1:match(r,i,0)?0:1
+panel.innerHTML='<div class=line><h1>'+names[r]+'</h1><div class=headActions><button id=launch class=primary onclick="launch('+i+','+j+')">定位到原型 →</button></div></div><div class=line><aside>用户端　›　新建工程项目单　›　使用方信息'+(r===1?'　›　已签单':'')+'</aside><small><span class=cardTag>红框为改动项</span>'+(r<2?' · 橙框为联动项':'')+'</small></div>'+inlineDemo()+'<div class=line style="margin-top:17px"><h2 style="margin:0" id=scTitle></h2><input type=search id=sceneQ placeholder="筛选角色或场景" oninput="filter=this.value;table()"></div><div id=matrix class=matrix></div>'
+$('sceneQ').value=filter;table();mount(panel)
+}
+function table(){
+let ids=rows(r).filter(i=>(data[i].role+data[i].title+brief(r,i)).includes(filter))
+scTitle.textContent='涉及页面场景（'+ids.length+'）'
+matrix.innerHTML='<table><tr><th>场景与改动</th>'+(d===2?'':'<th>PC</th>')+(d===1?'':'<th>移动端</th>')+'<th>规则与文档</th></tr>'+ids.map(i=>'<tr><td><strong>'+data[i].title+'</strong><small>'+data[i].role+' · '+brief(r,i)+'</small></td>'+[0,1].map(j=>d&&d!==j+1?'':'<td>'+(match(r,i,j)?'<button class=link onclick="launch('+i+','+j+')">查看原型 →</button>':'<small>'+(data[i].links[j]?'本版不涉及':'—')+'</small>')+'</td>').join('')+'<td><button class=link onclick="prd('+i+')">'+(data[i].ref?'查看参照':'查看 PRD')+'</button></td></tr>').join('')+'</table>'+(!ids.length?'<div class=offnote>未找到对应场景</div>':'')
+}
+function popupText(t,h){topic.textContent=t;part.innerHTML=h;popup.showModal()}
+function prd(i){
+let k=opened<0?r:req,x=data[i],office=x.wps[opened<0?(d===2?1:0):mobile]||x.wps[0],texts=x.summary.filter(t=>t.includes(names[k])).map(t=>t.split('|').slice(1,5)).slice(0,5)
+popupText(x.title+' · '+names[k],'<p><b>本次改动</b><br>'+brief(k,i)+'</p><p><b>现行'+(x.ref?'查看参照':' PRD')+'</b><br>'+(texts.map(t=>docText(t[0])+'　'+docText(t[2])).join('<br>')||'未在现行文档表格中定位到该字段，以上为本次计划。')+'</p>'+(office?'<a target=_blank href="'+esc(office)+'">打开 WPS 文档 ↗</a>':''))
+}
+function back(){loadId++;observer?.disconnect();$('screen').hidden=true;document.body.style.overflow='';form.removeAttribute('srcdoc');form.onload=null;opened=-1}
+function toggleMark(){show=!show;if(show)locate();else paint()}
+function switchReq(k){launch(opened,mobile,k)}
+async function launch(i,j,k=r){
+observer?.disconnect();opened=i;mobile=j;req=k;show=true;which.value=codes[k]
+$('screen').hidden=false;document.body.style.overflow='hidden'
+let ticket=++loadId,id=data[i].ids[j],url=new URL(data[i].links[j],document.baseURI).href
+focusNote.textContent='加载中';guide.hidden=true;form.onload=null;form.removeAttribute('srcdoc')
+if(!pageCache[id]){try{await loadScript('迭代/原型/'+id+'.js')}catch(e){guide.hidden=false;guide.textContent='资源加载失败，请返回后重试。';return}}
+if(ticket!==loadId)return
+let src=pageCache[id].replace('__ORIGINAL__',url.split(/[?#]/)[0])
+current.href=url;form.className=j?'narrow':''
+screenTitle.textContent=activeYear+' · '+v+' · '+data[i].title
+revision.innerHTML=issues.map((_,n)=>n).filter(n=>match(n,i,j)).map(n=>'<option value="'+n+'">'+names[n]+'</option>').join('')
+revision.value=k
+views.innerHTML=['PC','移动端'].map((t,h)=>match(k,i,h)?'<button class="'+(h===j?'on':'')+'" onclick="launch('+i+','+h+','+k+')">'+t+'</button>':'').join('')
+focusNote.textContent='载入中';guide.hidden=true
+let path=new URL(url),params=JSON.stringify(path.search),hash=JSON.stringify(path.hash)
+src=src.replaceAll('history.replaceState(', 'void(').replaceAll('new URLSearchParams(location.search)','new URLSearchParams('+params+')').replace('window.location&&window.location.hash',hash)
+form.onload=()=>{
+const w=form.contentWindow,doc=form.contentDocument
+if(!doc.body||!doc.body.children.length||ticket!==loadId)return
+doc.querySelectorAll('details').forEach(e=>{if(e.textContent.includes('失败开关')||e.textContent.includes('本地样例'))e.hidden=true})
+
+if(i>0&&i<=3&&!j)doc.querySelectorAll('.scene-btn')[i-1]?.click()
+if(i>0&&i<=3&&j&&w.scene)w.scene(['','new','reject','copy'][i])
+if(i>0&&i<=3&&k===0){let l=doc.getElementById('locality0107');if(l){l.value=values[0];l.dispatchEvent(new w.Event('change',{bubbles:true}))}}
+setTimeout(()=>{if(doc!==form.contentDocument||opened<0||ticket!==loadId)return;locate()
+observer=new MutationObserver(()=>{if(doc===form.contentDocument&&opened>=0)paint()});observer.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});setTimeout(()=>{if(form.contentDocument===doc&&show&&opened>=0&&!doc.querySelector(".demoHot"))paint()?.scrollIntoView({block:"center"})},230)},100)
+}
+form.srcdoc=src
+}
+function lookup(label){
+const doc=form.contentDocument
+return [...doc.querySelectorAll('label,.lab,.il,.info-label,span,div,th,td')].find(x=>x.offsetHeight&&x.offsetWidth&&x.childElementCount<4&&(x.textContent.replace(/New\s*0107|\s|[*：:]/g,'')===label))
+}
+function paint(){
+let doc=form.contentDocument,w=form.contentWindow
+doc.querySelectorAll('.demoHot,.demoLink').forEach(x=>x.classList.remove('demoHot','demoLink'))
+mark.textContent=show?'隐藏标注':'显示标注'
+if(!show){focusNote.textContent='标注已隐藏';guide.hidden=true;return}
+let target
+if(opened>=1&&opened<=4){
+let row=lookup('执行单位')?.parentElement
+if(row&&!doc.getElementById('bidDate')){
+let node=doc.createElement('div');node.className=mobile?'fi':'form-item'
+node.innerHTML=mobile?'<div class="lab">预计中标时间 <span class="req">*</span></div><input id=bidDate type=date class=in style="width:100%;min-width:0" required>':'<label class="form-label" for=bidDate>预计中标时间 <span class="req">*</span></label><input id=bidDate type=date class=form-ctrl required>'
+row.after(node)}
+const industry=lookup('行业大类')?.parentElement.querySelector('select,button')
+if(mobile){if(w.INDUSTRY_OPTS&&!w.INDUSTRY_OPTS.includes('零售采买'))w.INDUSTRY_OPTS.push('零售采买')}else if(industry?.options&&![...industry.options].some(o=>o.text==='零售采买'))industry.add(new Option('零售采买'))
+target=[doc.getElementById('locality0107'),doc.querySelector('.filing-0107'),doc.getElementById('bidDate'),industry][req]
+}
+if(!target?.offsetHeight){
+const label=lookup(names[req])||[...doc.querySelectorAll('div,span,td')].find(x=>x.offsetHeight&&x.childElementCount<2&&x.textContent.trim().startsWith(names[req])&&x.textContent.trim().length<22);target=label?.parentElement?.offsetHeight>0&&label.parentElement.offsetHeight<150?label.parentElement:label
+}
+if(!target?.offsetHeight&&req===2&&opened>4){
+let label=lookup('执行单位');if(label?.classList.contains('k')){let k=label.cloneNode(false),v=label.nextElementSibling.cloneNode(false);k.textContent='预计中标时间';v.textContent='--';label.nextElementSibling.after(k,v);target=k}
+if(!target){
+let pos=lookup('执行单位')?.parentElement
+if(pos&&pos.offsetHeight>0&&pos.offsetHeight<140){
+let copy=pos.cloneNode(false);copy.removeAttribute('id');copy.innerHTML='<div style="font-size:13px;padding:5px">预计中标时间</div><div style="padding:5px">--</div>';pos.after(copy);target=copy}}}
+if(target?.offsetHeight){
+target.classList.add('demoHot')
+if(req<2)doc.querySelectorAll('.biz-check-wrap button').forEach(b=>{if((b.closest('.biz-check-wrap').dataset.bizName==='signCustomer')===(req===1))b.classList.add('demoLink')})
+focusNote.textContent=req>=2||target.dataset.sample||target.querySelector('[data-sample]')?'待更新':'已定位';guide.hidden=true
+return target}
+focusNote.textContent='场景说明';guide.hidden=false
+guide.textContent=names[req]+' · '+brief(req,opened)+'。'+(opened===7?'打开「签单确认」后查看。':opened>=16?'请展开关联项目参考，查看使用方信息。':'当前画面未找到可见字段，请结合本次规则查看。')
+}
+function locate(){
+show=true
+const doc=form.contentDocument,w=form.contentWindow
+if(req===1&&[5,6].includes(opened)&&!mobile&&w.mc&&!lookup('是否工商备案')){w.mc('已签单');w.refreshSignedReadback0107?.()}
+if(opened===5&&mobile&&req===0&&!lookup('客户属地')){
+const a=lookup('客户名称')||lookup('采购单位');if(a){let n=a.cloneNode(false),v=a.nextElementSibling.cloneNode(false);n.textContent='客户属地';v.textContent='国内';n.dataset.sample='true';a.before(n,v)}}
+if(req===1&&[5,6].includes(opened)&&mobile){const st=doc.getElementById('stateSelect');let opt=st&&[...st.options].find(x=>x.textContent.includes('已签单'));if(opt&&opt.value!==st.value){st.value=opt.value;st.dispatchEvent(new w.Event('change',{bubbles:true}))}}
+if(opened===4&&!lookup('执行单位')){
+if(mobile&&w.dealerState&&w.DEALERS){w.dealerState.active=w.DEALERS[0];w.confirmDealer()}
+if(!mobile&&w.openDealerModal){w.openDealerModal();const box=doc.querySelector('#dealerListTbody input[name=dealerChk]');if(box){box.checked=true;w.confirmDealer()}else w.closeDealerModal?.()}}
+if(opened===0){
+if(!lookup('行业大类'))doc.querySelector('#expandBtn')?.click()
+const row=lookup('行业大类')?.parentElement
+if(row&&!doc.getElementById('listDate')){let cp=row.cloneNode(false);cp.innerHTML='<span class="label">预计中标时间</span><input type=date id=listDate style="width:145px;height:31px;border:1px solid #dce1ea;border-radius:4px">';row.after(cp)}
+}
+if(opened===7&&!lookup('是否工商备案')){if(mobile)w.openMobileSign0107?.();else w.showSign?.()}
+if(opened>=16&&!lookup('客户属地')){
+if([18,20].includes(opened)){
+if(mobile&&w.PROJECTS&&w.selectProjectData){w.selectProjectData(w.PROJECTS[0]);w.switchTab?.('ref')}
+if(opened===20&&!mobile&&w.openProjectModal){w.openProjectModal();const tr=doc.querySelector('tr[data-idx]');if(tr){w.currentProjectRow=tr;w.confirmProject()}else w.closeProjectModal?.()}
+if(!mobile&&w.applyProjectData&&w.projectListData)w.applyProjectData(w.projectListData[0])
+}
+if(mobile)[...doc.querySelectorAll('button')].find(x=>x.textContent.trim()==='关联项目参考'&&x.offsetHeight)?.click()
+}
+if(req===1&&[1,2,3,4,10,12,14].includes(opened)&&!doc.querySelector('.filing-0107')?.offsetHeight){
+if(mobile&&opened<=4&&w.vals&&w.renderStateExt){w.pstate=w.vals.status='已签单';w.refreshVals?.();w.renderStateExt()}
+else{let st=doc.querySelector('#projectStatus,#m5ProjectStatus,#spProjectStatus,#projectState');if(st){st.value=[...st.options].find(o=>o.textContent.trim()==='已签单')?.value||'已签单';st.dispatchEvent(new w.Event('change',{bubbles:true}))}}}
+const hot=paint()
+if(opened<=3&&hot&&req===2&&hot.type==='date'&&!hot.value)hot.value=values[2]
+if(opened<=3&&req===1&&values[1]==='否'&&hot)hot.querySelector('input[value=否]')?.click()
+if(opened<=3&&req===3&&hot?.tagName==='SELECT'&&[...hot.options].some(opt=>opt.value===values[3]))hot.value=values[3]
+if(!hot&&req===1)setTimeout(()=>{if(doc===form.contentDocument&&opened>=0&&show)paint()?.scrollIntoView({block:'center'})},90)
+const card=hot?.closest('.form-card')
+;(card&&card.offsetHeight<doc.querySelector('.form-page-scroll')?.clientHeight?card:hot)?.scrollIntoView({block:'center'})
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.open&&!$('screen').hidden)back()})
+openYear(latest)
+</script></html>

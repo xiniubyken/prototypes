@@ -34,6 +34,8 @@
   iframe.mobile{max-width:430px;margin:auto;box-shadow:0 0 20px #18354b1a}
   @media(max-width:620px){header{gap:8px 12px;padding:8px 10px}button{padding:7px 10px}.reference-links{gap:9px}}
   @media(max-width:450px){header{display:grid;grid-template-columns:auto 1fr}.roles,.reference-links{justify-self:end}.reference-links{margin:0}}
+  #updatesPanel{position:fixed;inset:0;z-index:1000;background:#f4f7fb}
+  #updatesEntry{font-size:14px;text-decoration:none;color:#145fc8;background:#eaf3ff;padding:7px 12px;border-radius:5px;font-weight:600}
 </style>
 <header>
   <strong>商用工程</strong>
@@ -47,9 +49,10 @@
     <button type="button" data-mode="h5">H5</button>
   </nav>
   <nav class="reference-links" aria-label="项目参考">
-    <a href="版本更新.html">版本更新</a><a href="流程参考.html">流程参考</a><a class="note" href="页面目录.html">页面目录</a>
+    <a id="updatesEntry" href="版本更新.html">版本更新</a><a href="流程参考.html">流程参考</a><a class="note" href="页面目录.html">页面目录</a>
   </nav>
 </header>
+<iframe id="updatesPanel" title="商用工程版本更新" hidden></iframe>
 <div id="views">
   <nav class="mobile-review-actions" id="mobileReviewActions" aria-label="原型操作" hidden>
     <button type="button" id="mobileReviewBack" hidden><span class="mobile-review-icon" aria-hidden="true">‹</span>返回</button>
@@ -85,7 +88,31 @@
     activeFrame?.contentWindow.postMessage({type:'commercial-review-back'}, '*');
   });
 
+  const updatesEntry=document.getElementById('updatesEntry');
+  const updatesPanel=document.getElementById('updatesPanel');
+  let returnHash=location.hash.replace(/\/updates$/,'');
+  updatesEntry.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+    e.preventDefault();
+    returnHash=location.hash;
+    location.hash=(location.hash.slice(1)||'pc')+'/updates';
+  });
+  addEventListener('message',e=>{
+    if(e.source!==updatesPanel.contentWindow||e.data?.type!=='commercial-close-updates')return;
+    history.replaceState(null,'',location.href.split('#')[0]+returnHash);
+    render();
+  });
   function render() {
+    const updatesOpen=location.hash.endsWith('/updates');
+    updatesPanel.hidden=!updatesOpen;
+    document.querySelector('header').inert=updatesOpen;
+    document.getElementById('views').inert=updatesOpen;
+    if(updatesOpen){
+      if(!updatesPanel.hasAttribute('src'))updatesPanel.src='版本更新.html?shell=1';
+      updatesPanel.focus();
+      return;
+    }
+
     const [first, second] = location.hash.slice(1).split('/');
     role = first === 'user' ? 'user' : 'admin';
     const selectedMode = Object.hasOwn(roles, first) ? second : first;

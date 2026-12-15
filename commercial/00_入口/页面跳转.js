@@ -626,3 +626,10 @@
     }
   }, true);
 })();
+
+// 普通业务页隐藏旧版标记，版本入口单独控制当前改动的高亮。
+(function hideIterationBadges(){
+  const css=document.createElement('style');
+  css.textContent='.change-0107{display:none!important}';
+  document.head.append(css);
+})();
