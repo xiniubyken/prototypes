@@ -283,6 +283,11 @@ textarea.form-ctrl{height:72px;resize:vertical;padding-top:7px;line-height:1.5;}
 
 </style>
 <script>
+function referenceValue(project,key,fallback){
+  const data=engineering0107.get(project);
+  const value=data[key]||engineering0107.params.get(key)||fallback;
+  return key==='customerType'&&value==='总部'?'总包':value;
+}
 const engineering0107 = (() => {
   const params = new URLSearchParams(location.search);
   const key = 'commercial-engineering-0107';
@@ -1271,11 +1276,21 @@ var FoldRecord = (function() {
     const fromLabel=label?.nextElementSibling?.firstChild?.textContent.trim();
     const number=document.querySelector('#refProjectNo,#refProjNo,#refPjNo,#refNo,#pjDispNo,[data-order-context]')?.textContent.trim().match(/[\w-]*GC[\w-]+/i)?.[0];
     document.querySelectorAll('[data-0107-field="locality"]').forEach(n=>{
-      n.textContent=engineering0107.locality(number||context.get('project')||engineering0107.projectNumber());
+      const project=number||context.get('project')||engineering0107.projectNumber();
+      const locationValue=engineering0107.locality(project);
+      if(n.textContent!==locationValue)n.textContent=locationValue;
+      for(const [label,key,id] of [['客户类型','customerType','refCustType'],['行业大类','industry','refIndustry']]){
+        const valueNode=document.getElementById(id)||[...document.querySelectorAll('.kl,.k,span')].find(el=>el.textContent.trim()===label)?.nextElementSibling;
+        if(!valueNode)continue;
+        const value=referenceValue(project,key,valueNode.textContent.trim());
+        if(value&&valueNode.textContent!==value)valueNode.textContent=value;
+      }
     });
  }
  const ref0107=document.querySelector('[data-0107-field="locality"]');
  if(ref0107){
+    const refChange=new MutationObserver(readReference0107);
+    for(const node of document.querySelectorAll('#refIndustry,#refCustType,#refProjectNo'))refChange.observe(node,{childList:true,characterData:true,subtree:true});
     document.addEventListener('click',()=>queueMicrotask(readReference0107));
     document.addEventListener('change',()=>queueMicrotask(readReference0107));
     window.addEventListener('focus',readReference0107);

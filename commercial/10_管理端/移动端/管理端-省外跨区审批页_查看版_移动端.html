@@ -1175,6 +1175,27 @@ textarea.input{min-height:92px;padding:10px 12px;font-size:14px;resize:none;line
 
 </style>
 <script>
+function readJanuaryValue(key,empty){
+ const value=engineering0107.get(engineering0107.projectNumber())[key]||new URLSearchParams(location.search).get(key);
+ if(key==='bidDate'){
+   const date=document.createElement('input');date.type='date';date.value=value||'';
+   return date.value||empty;
+ }
+ return key==='customerType'&&value==='总部'?'总包':value||empty;
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const choice=readJanuaryValue('customerType','');
+ const cell=document.querySelector('#fi_customerType select,#usageCustomerType');
+ if(choice&&cell?.options){
+   let opt=[...cell.options].find(o=>o.text===choice);
+   if(opt)cell.value=opt.value;
+ }
+ if(choice)for(const el of document.querySelectorAll('#fi_customerType .field-readonly,[data-jan-type]'))el.textContent=choice;
+ if(choice)for(const el of document.querySelectorAll('.row .lab'))if(el.textContent.trim()==='客户类型'&&!el.nextElementSibling?.querySelector('select')){
+    const v=el.nextElementSibling;if(v)v.textContent=choice;
+ }
+ for(const el of document.querySelectorAll('[data-jan]'))el.textContent=readJanuaryValue(el.dataset.jan,el.textContent);
+});
 const engineering0107 = (() => {
   const params = new URLSearchParams(location.search);
   const key = 'commercial-engineering-0107';
@@ -1290,7 +1311,7 @@ const engineering0107 = (() => {
       <div class="section-bd" id="usageBody">
         <div class="row"><div class="lab req">项目名称</div><div class="val"><input class="input" id="usageProjectName" value="希望小学A项目" style="height:36px;text-align:right"></div></div>
         <div class="row"><div class="lab req">客户类型</div><div class="val"><select class="input" id="usageCustomerType" style="height:36px;text-align:right"><option>客户</option><option>经销商</option><option>代理商</option><option>总包</option><option>其他</option></select></div></div>
-        <div class="row"><div class="lab req">行业大类</div><div class="val"><select class="input" id="usageIndustry" style="height:36px;text-align:right"><option>酒店/宾馆</option><option>商场/写字楼</option><option>工厂/园区</option><option>学校/医院</option></select></div></div>
+        <div class="row"><div class="lab">行业大类</div><div class="val"><span data-jan="industry">酒店/宾馆</span></div></div>
         <div class="row"><div class="lab">客户属地<span class="change-0107">New 0107</span></div><div class="val"><span data-0107-field="locality"></span></div></div><div class="row"><div class="lab req">客户名称</div><div class="val">珠海华邑酒店有限公司 <button class="copy" onclick="copyText('珠海华邑酒店有限公司')">复制</button></div></div>
         <div class="row"><div class="lab req">采购单位</div><div class="val">珠海华邑酒店有限公司 <button class="copy" onclick="copyText('珠海华邑酒店有限公司')">复制</button></div></div>
         <div class="row"><div class="lab req">使用方负责人</div><div class="val">张建华</div></div>
@@ -1300,6 +1321,7 @@ const engineering0107 = (() => {
         <div class="row"><div class="lab req">项目地址</div><div class="val multiline">江西省 南昌市 红谷滩区 沙井街道 红谷中大道88号</div></div>
         <div class="row"><div class="lab approval-change-tag">跨区类型</div><div class="val"><span class="chip gray">省外跨区</span></div></div>
         <div class="row"><div class="lab req">执行单位</div><div class="val">珠海某安装工程队（当前经销商）</div></div>
+        <div class="row"><div class="lab">预计中标时间</div><div class="val" data-jan="bidDate">--</div></div>
 
         <div class="section" style="margin:6px 0 0;box-shadow:none;border:1px solid #f0f2f6">
           <div class="section-bd" style="padding:0">

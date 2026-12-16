@@ -304,6 +304,27 @@ button{cursor:pointer}
 
 </style>
 <script>
+function readJanuaryValue(key,empty){
+ const value=engineering0107.get(engineering0107.projectNumber())[key]||new URLSearchParams(location.search).get(key);
+ if(key==='bidDate'){
+   const date=document.createElement('input');date.type='date';date.value=value||'';
+   return date.value||empty;
+ }
+ return key==='customerType'&&value==='总部'?'总包':value||empty;
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const choice=readJanuaryValue('customerType','');
+ const cell=document.querySelector('#fi_customerType select,#usageCustomerType');
+ if(choice&&cell?.options){
+   let opt=[...cell.options].find(o=>o.text===choice);
+   if(opt)cell.value=opt.value;
+ }
+ if(choice)for(const el of document.querySelectorAll('#fi_customerType .field-readonly,[data-jan-type]'))el.textContent=choice;
+ if(choice)for(const el of document.querySelectorAll('.row .lab'))if(el.textContent.trim()==='客户类型'&&!el.nextElementSibling?.querySelector('select')){
+    const v=el.nextElementSibling;if(v)v.textContent=choice;
+ }
+ for(const el of document.querySelectorAll('[data-jan]'))el.textContent=readJanuaryValue(el.dataset.jan,el.textContent);
+});
 const engineering0107 = (() => {
   const params = new URLSearchParams(location.search);
   const key = 'commercial-engineering-0107';
@@ -868,10 +889,13 @@ function render(){
   var usageMap = {};
   usageBase.forEach(function(r){ usageMap[r[0]] = r[1]; });
   var usageOrder = [
-    "项目名称","客户类型","客户名称","采购单位","行业大类","使用方负责人","联系方式",
-    "项目预计设备金额","空调面积/容积","项目地址","跨区类型","跨区编号","执行单位"
+    "项目名称","客户类型","客户属地","客户名称","采购单位","行业大类","使用方负责人","联系方式",
+    "项目预计设备金额","空调面积/容积","项目地址","跨区类型","跨区编号","执行单位","预计中标时间"
   ];
   var urows = usageOrder.map(function(k){
+    if(k==="客户类型") return kvRow(k, readJanuaryValue("customerType","工程商"), null);
+    if(k==="预计中标时间") return kvRow(k, readJanuaryValue("bidDate","--"), null);
+    if(k==="行业大类") return kvRow(k, readJanuaryValue("industry","商业综合体"), null);
     if(k==="跨区类型") return kvRow(k, s.cr[0], null);
     if(k==="跨区编号") return kvRow(k, s.cr[1] || "—", null);
     return kvRow(k, usageMap[k] || "—", null);
@@ -1201,7 +1225,7 @@ function goBack(){ history.back(); }
  if(engineering0107.params.get('tab')==='progress'){
    const tab=document.querySelector('[data-panel="progress"]');if(tab)tab.click();
  }
-
+ 
 </script>
 </body>
 </html>

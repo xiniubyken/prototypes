@@ -651,6 +651,27 @@ textarea.form-ctrl{height:72px;resize:vertical;padding-top:7px;line-height:1.5;}
 
 </style>
 <script>
+function readJanuaryValue(key,empty){
+ const value=engineering0107.get(engineering0107.projectNumber())[key]||new URLSearchParams(location.search).get(key);
+ if(key==='bidDate'){
+   const date=document.createElement('input');date.type='date';date.value=value||'';
+   return date.value||empty;
+ }
+ return key==='customerType'&&value==='总部'?'总包':value||empty;
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const choice=readJanuaryValue('customerType','');
+ const cell=document.querySelector('#fi_customerType select,#usageCustomerType');
+ if(choice&&cell?.options){
+   let opt=[...cell.options].find(o=>o.text===choice);
+   if(opt)cell.value=opt.value;
+ }
+ if(choice)for(const el of document.querySelectorAll('#fi_customerType .field-readonly,[data-jan-type]'))el.textContent=choice;
+ if(choice)for(const el of document.querySelectorAll('.row .lab'))if(el.textContent.trim()==='客户类型'&&!el.nextElementSibling?.querySelector('select')){
+    const v=el.nextElementSibling;if(v)v.textContent=choice;
+ }
+ for(const el of document.querySelectorAll('[data-jan]'))el.textContent=readJanuaryValue(el.dataset.jan,el.textContent);
+});
 const engineering0107 = (() => {
   const params = new URLSearchParams(location.search);
   const key = 'commercial-engineering-0107';
@@ -880,18 +901,8 @@ const engineering0107 = (() => {
 
       <!-- 行业大类，直接下拉 -->
       <div class="form-item" id="fi_industry">
-        <label class="form-label">行业大类 <span class="req">*</span></label>
-        <select class="form-ctrl">
-          <option value="">请选择</option>
-          <option value="hotel" selected>酒店/宾馆</option>
-          <option value="estate">房地产</option>
-          <option value="hospital">医院</option>
-          <option value="school">学校</option>
-          <option value="government">政府/公共机构</option>
-          <option value="retail">商超/零售</option>
-          <option value="factory">工业厂房</option>
-          <option value="other">其他</option>
-        </select>
+        <label class="form-label">行业大类</label>
+        <div class="field-readonly" data-jan="industry">酒店/宾馆</div>
       </div>
 
       <!-- 客户名称（新字段，只读） -->
@@ -954,6 +965,7 @@ const engineering0107 = (() => {
         <label class="form-label">执行单位 <span class="req">*</span></label>
         <div class="field-readonly">珠海某安装工程队（当前经销商）</div>
       </div>
+      <div class="form-item"><label class="form-label">预计中标时间</label><div class="field-readonly" data-jan="bidDate">--</div></div>
 
     </div><!-- /form-grid -->
 
@@ -2801,6 +2813,7 @@ function spDoBizCheck(){
    const signed=approvalControl0107.value==='已签单';
    const active=signInputs0107().find(node=>node.getClientRects().length);
    const values={status:approvalControl0107.value};
+   const option=document.querySelector('#fi_customerType select,#usageCustomerType')?.selectedOptions[0];if(option?.value)values.customerType=option.text;
    if(signed){values.filing=approvalValue0107();values.contractCustomer=active?.value.trim();}
    engineering0107.set(engineering0107.projectNumber(),values);
  }

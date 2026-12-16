@@ -602,7 +602,7 @@ const engineering0107 = (() => {
 
       <div class="section-block">
         <div class="section-title" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>使用方信息</span><span class="chev"></span></div>
-        <div class="row"><div class="lab">客户属地<span class="change-0107">New 0107</span></div><div class="val"><select id="locality0107" class="form-ctrl input in" aria-label="客户属地" required><option value="">请选择</option><option>个人</option><option>国内</option><option>国外</option></select></div></div><div class="section-body" id="usageForm"></div>
+        <div class="row"><div class="lab">客户属地 <span class="req">*</span></div><div class="val"><select id="locality0107" class="form-ctrl input in" aria-label="客户属地" required><option value="">请选择</option><option>个人</option><option>国内</option><option>国外</option></select></div></div><div class="section-body" id="usageForm"></div>
         <div class="section-body" id="stateExtBox" style="padding-top:0"></div>
       </div>
 
@@ -742,7 +742,7 @@ const engineering0107 = (() => {
 var BIZ_OPTS=["中央空调","冷链"];
 var CATEGORY_OPTS=["中央空调","多联机","新风","冷水机组","精密空调","机房空调","船用空调","移动空调"];
 var CUST_OPTS=["客户","供应商","设计院","工程商","总包","其他"];
-var INDUSTRY_OPTS=["房地产","酒店/宾馆","医院","学校","政府/公共机构","商超/零售","工业厂房","其他"];
+var INDUSTRY_OPTS=["房地产","酒店/宾馆","医院","学校","政府/公共机构","商超/零售","工业厂房","其他","零售采买"];
 var EXEC_OPTS=["珠海华鸿电器销售有限公司","广州天河制冷设备有限公司","深圳前海智能空调工程有限公司","某分销商A","某分销商B"];
 
 var ADDR={ "贵州省":{ "贵阳市":["云岩区","南明区"] }, "广东省":{ "珠海市":["香洲区","斗门区","金湾区"], "广州市":["天河区","越秀区"], "深圳市":["南山区","福田区"] },
@@ -1290,6 +1290,7 @@ function captureContract(){
   if(amount)contractData.amount=amount.value;
 }
 function renderUsage(){
+  const preservedChecks=[...document.querySelectorAll("#usageForm .biz-check-wrap")].map(w=>[w.dataset.bizName,w.dataset.checked]);
   captureUsage();
   var h="";
   h+=fi("项目名称 <span class=\"req\">*</span>",'<input class="in" id="u_projectName" value="'+esc(usageData.projectName)+'" placeholder="请输入项目名称，最多100个字符" maxlength="100">');
@@ -1306,11 +1307,13 @@ function renderUsage(){
   h+=fi("详细地址",'<input class="in" id="u_detailAddress" value="'+esc(usageData.detailAddress)+'" placeholder="请输入" maxlength="50">');
   h+=fi("跨区类型",'<button class="selrow"><span class="val" style="color:#8f959e" id="mobileCrossRegionTag">'+crossRegionText()+'</span></button>','根据项目地址自动判断');
   h+=fi("执行单位 <span class=\"req\">*</span>",selRow("exec","exec","请选择"));
+  h+=fi("预计中标时间 <span class=req>*</span>",'<input type="date" id="bidDate" class="in" required aria-label="预计中标时间" style="min-width:0;max-width:100%" value="'+esc(usageData.bidDate||"")+'" oninput="usageData.bidDate=this.value;syncSubmitState()">');
   h+=fi("项目状态 <span class=\"req\">*</span>",selRow("status","status","请选择"));
   document.getElementById("usageForm").innerHTML=h;
   refreshVals();
   renderBizStatus("customerName");
   renderBizStatus("purchaseUnit");
+  if(preservedChecks.length)queueMicrotask(updateIntake0107);
   syncContact();
   syncSubmitState();
 }
@@ -1363,7 +1366,8 @@ function syncSubmitState(){
     ready=ready&&!!contractData.customer.trim()&&!!contractData.amount.trim();
   }
   if(pstate==="已丢单")ready=ready&&fileReady("file_f");var bizPass=function(n){var st=bizState[n];return !st||st.status==="verified"||st.status==="confirmed"||st.status==="idle";};
-  btn.disabled=!(ready&&document.getElementById("locality0107")?.value);
+  ready=ready&&!!document.getElementById("locality0107")?.value&&!!document.getElementById("bidDate")?.value;
+  btn.disabled=!ready;
   btn.setAttribute("aria-disabled",ready?"false":"true");
 }
 function upBtn(tag){
@@ -1409,12 +1413,12 @@ function renderContractRows(){var box=document.getElementById("hcRows");if(!box)
 var dlgOkFn=null;
 function dlg(msg,ok,noCancel){document.getElementById("dlgMsg").textContent=msg;dlgOkFn=ok||function(){};document.getElementById("dlgWrap").classList.add("show");}
 function closeDlg(e){if(e&&e.target!==document.getElementById("dlgWrap"))return;document.getElementById("dlgWrap").classList.remove("show");}
-function dlgOk(){var f=dlgOkFn;closeDlg();if(f){saveIntake0107();f();}}
+function dlgOk(){var f=dlgOkFn;closeDlg();if(f)f();}
 function doSubmit(){
   updateIntake0107();if(!validIntake0107())return;
   var btn=document.getElementById("submitBtn");
   if(btn&&btn.disabled){toast("请先完善必填信息并添加商品");return;}
-  dlg("确定提交工程登录申请吗？",function(){CommercialNavigation.go("管理端-工程项目列表");});
+  dlg("确定提交工程登录申请吗？",function(){saveIntake0107();CommercialNavigation.go("管理端-工程项目列表");});
 }
 /* 场景（演示） */
 function scene(s){
@@ -1456,6 +1460,12 @@ function scene(s){
 const approvalStatus0107="";const businessState0107=bizState;let lastScene0107,lastFilingMount0107;
 
 function validIntake0107(){
+ const bid=document.getElementById('bidDate');
+ if(!bid?.value||!bid.checkValidity()){bid?.reportValidity();return false;}
+ for(const id of ['intakeIndustry','customerType']){
+   const el=document.getElementById(id);
+   if(el){el.required=true;if(!el.reportValidity())return false;}
+ }
  const locality=document.getElementById('locality0107');
  if(!locality?.value){locality?.reportValidity();return false;}
  const active=[...document.querySelectorAll('.biz-check-wrap[data-biz-name]')].filter(w=>w.getClientRects().length);
@@ -1487,18 +1497,18 @@ function saveIntake0107(){
  const signed=typeof pstate!=='undefined'?pstate:document.getElementById(approvalStatus0107)?.value;
  const fields=[...document.querySelectorAll('.biz-check-wrap[data-biz-name]')];
  const getText=key=>fields.find(w=>w.dataset.bizName.toLowerCase().includes(key))?.querySelector('input')?.value.trim();
- engineering0107.set(engineering0107.projectNumber(),{locality:local.value,status:signed,filing:document.querySelector('[name=filing0107]:checked')?.value||'是',customerName:getText('customername'),purchaseUnit:getText('purchaseunit'),contractCustomer:getText('signcustomer')});
+ engineering0107.set(engineering0107.projectNumber(),{customerType:document.getElementById('customerType')?.selectedOptions[0]?.text||window.vals?.cust,bidDate:document.getElementById('bidDate').value,industry:document.getElementById('intakeIndustry')?.value||window.vals?.industry,locality:local.value,status:signed,filing:document.querySelector('[name=filing0107]:checked')?.value||'是',customerName:getText('customername'),purchaseUnit:getText('purchaseunit'),contractCustomer:getText('signcustomer')});
 }
 function updateIntake0107(){
  const local=document.getElementById('locality0107');
  const signed=document.getElementById(approvalStatus0107)?.value==='已签单'||(typeof pstate!=='undefined'&&pstate==='已签单');
- const filing=document.querySelector('[name="filing0107"]:checked')?.value||'是';
+ let filing=document.querySelector('[name="filing0107"]:checked')?.value||'是';
  const filingField=document.querySelector('[data-filing-choice]');
- if(filingField&&filingField!==lastFilingMount0107&&lastFilingMount0107){
-  const value=lastFilingMount0107.querySelector('input:checked')?.value||'是';
+ if(filingField&&filingField!==lastFilingMount0107){
+  const value=lastFilingMount0107?.querySelector('input:checked')?.value||(['reject','copy'].includes(lastScene0107)?engineering0107.filing():'是');
   filingField.querySelectorAll('input').forEach(input=>input.checked=input.value===value);
  }
- if(filingField)lastFilingMount0107=filingField;
+ if(filingField){lastFilingMount0107=filingField;filing=filingField.querySelector('input:checked')?.value||'是';}
  if(filingField)filingField.closest('.change-0107-filing-row').hidden=!signed;
  document.querySelectorAll('.biz-check-wrap[data-biz-name]').forEach(w=>{
     const name=w.dataset.bizName;
@@ -1526,6 +1536,25 @@ function setupIntake0107(){
  if(scene!==lastScene0107 || !local.dataset.initialized0107){
     local.dataset.initialized0107='1';
     lastScene0107=scene;
+    if(carry&&old.customerType){const type=old.customerType==="总部"?"总包":old.customerType;const select=document.getElementById("customerType");if(select){const opt=[...select.options].find(o=>o.text===type);if(opt)select.value=opt.value}else if(CUST_OPTS.includes(type))vals.cust=type;}
+    lastFilingMount0107=null;
+    const params=new URLSearchParams(location.search);
+    const bid=document.getElementById('bidDate');
+    const industry=document.getElementById('intakeIndustry');
+    const originalIndustry=old.industry||params.get('industry')||'酒店/宾馆';
+    if(bid){
+      bid.value=carry?(old.bidDate||params.get('bidDate')||''):'';
+      if(typeof usageData!=='undefined')usageData.bidDate=bid.value;
+    }
+    if(industry){
+      if(!industry.dataset.initial)industry.dataset.initial=industry.value;
+      if(carry&&![...industry.options].some(o=>o.value===originalIndustry))industry.add(new Option(originalIndustry,originalIndustry),industry.options.length-1);
+      industry.value=carry?originalIndustry:industry.dataset.initial;
+    }else if(typeof vals!=='undefined'){
+      if(carry&&!INDUSTRY_OPTS.includes(originalIndustry))INDUSTRY_OPTS.splice(INDUSTRY_OPTS.length-1,0,originalIndustry);
+      vals.industry=carry?originalIndustry:'';
+      refreshVals();
+    }
     local.value=carry?engineering0107.locality(n):'';
     document.querySelectorAll('[name="filing0107"]').forEach(el=>el.checked=el.value===(carry?engineering0107.filing(n):'是'));
     for(const w of document.querySelectorAll('.biz-check-wrap[data-biz-name]')){
@@ -1536,11 +1565,12 @@ function setupIntake0107(){
       if(carry&&old[field])input.value=old[field];
       if(carry&&old[field]&&typeof usageData!=='undefined')usageData[field]=old[field];
       const st=businessState0107[name];
-      if(copy&&input.value.trim()) {st.status='copied';st.originalVal=input.value.trim();}
+      if(carry&&input.value.trim()) {st.status='copied';st.originalVal=input.value.trim();}
       else if(st.status==='copied')st.status='idle';
     }
  }
  updateIntake0107();
+ if(typeof syncSubmitState==='function')syncSubmitState();
 }
 function wrapIntakeCheck0107(fn,limit){
  return function(name,...args){

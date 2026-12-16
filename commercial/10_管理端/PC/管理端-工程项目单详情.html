@@ -364,6 +364,27 @@ textarea.fi{min-height:64px;padding:8px 10px;resize:vertical}
 
 </style>
 <script>
+function readJanuaryValue(key,empty){
+ const value=engineering0107.get(engineering0107.projectNumber())[key]||new URLSearchParams(location.search).get(key);
+ if(key==='bidDate'){
+   const date=document.createElement('input');date.type='date';date.value=value||'';
+   return date.value||empty;
+ }
+ return key==='customerType'&&value==='总部'?'总包':value||empty;
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const choice=readJanuaryValue('customerType','');
+ const cell=document.querySelector('#fi_customerType select,#usageCustomerType');
+ if(choice&&cell?.options){
+   let opt=[...cell.options].find(o=>o.text===choice);
+   if(opt)cell.value=opt.value;
+ }
+ if(choice)for(const el of document.querySelectorAll('#fi_customerType .field-readonly,[data-jan-type]'))el.textContent=choice;
+ if(choice)for(const el of document.querySelectorAll('.row .lab'))if(el.textContent.trim()==='客户类型'&&!el.nextElementSibling?.querySelector('select')){
+    const v=el.nextElementSibling;if(v)v.textContent=choice;
+ }
+ for(const el of document.querySelectorAll('[data-jan]'))el.textContent=readJanuaryValue(el.dataset.jan,el.textContent);
+});
 const engineering0107 = (() => {
   const params = new URLSearchParams(location.search);
   const key = 'commercial-engineering-0107';
@@ -499,11 +520,11 @@ const engineering0107 = (() => {
 <div class="ch"><span class="detail-change-new">使用方信息</span></div>
 <div class="cb"><div class="ig">
 <div class="ii"><div class="il">项目名称</div><div>某商业综合体空调项目</div></div>
-<div class="ii"><div class="il">客户类型</div><div>工程商</div></div>
+<div class="ii"><div class="il">客户类型</div><div data-jan-type>工程商</div></div>
 <div class="ii"><div class="il">客户属地<span class="change-0107">New 0107</span></div><div><span data-0107-field="locality"></span></div></div>
 <div class="ii"><div class="il">客户名称</div><div>XX建设工程有限公司</div></div>
 <div class="ii"><div class="il">采购单位</div><div>XX商业管理有限公司</div></div>
-<div class="ii"><div class="il">行业大类</div><div>商业综合体</div></div>
+<div class="ii"><div class="il">行业大类</div><div data-jan="industry">商业综合体</div></div>
 <div class="ii"><div class="il">使用方负责人</div><div>张经理</div></div>
 <div class="ii"><div class="il">联系方式</div><div>138****5678</div></div>
 <div class="ii"><div class="il">项目预计设备金额</div><div>¥500万元</div></div>
@@ -512,6 +533,7 @@ const engineering0107 = (() => {
 <div class="ii"><div class="il detail-change-new">跨区类型</div><div><span class="cross-region-tag intra" id="crType">省内跨区</span></div></div>
 <div class="ii" id="crCodeWrap"><div class="il">跨区编号</div><div id="crCode">GZ-2026-001</div></div>
 <div class="ii"><div class="il">执行单位</div><div>XX工程服务有限公司</div></div>
+<div class="ii"><div class="il">预计中标时间</div><div data-jan="bidDate">--</div></div>
 </div>
 <!-- 状态子区块（由render动态填充至卡片内） -->
 <div id="stateBlock"></div></div></div>

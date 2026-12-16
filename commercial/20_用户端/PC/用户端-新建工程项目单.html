@@ -738,7 +738,7 @@ const engineering0107 = (() => {
           <option value="other">其他</option>
         </select>
       </div>
-<div class="form-item"><label class="form-label">客户属地<span class="change-0107">New 0107</span></label><select id="locality0107" class="form-ctrl input in" aria-label="客户属地" required><option value="">请选择</option><option>个人</option><option>国内</option><option>国外</option></select></div>
+<div class="form-item"><label class="form-label">客户属地 <span class="req">*</span></label><select id="locality0107" class="form-ctrl input in" aria-label="客户属地" required><option value="">请选择</option><option>个人</option><option>国内</option><option>国外</option></select></div>
 
       <!-- 客户名称 → NM-2 + 工商校验手动确认（2026-07-20） -->
       <div class="form-item">
@@ -765,10 +765,10 @@ const engineering0107 = (() => {
       <!-- 行业大类 → S02-1（直接复用） -->
       <div class="form-item">
         <label class="form-label">行业大类 <span class="req">*</span></label>
-        <select class="form-ctrl">
-          <option>请选择</option>
+        <select id="intakeIndustry" required class="form-ctrl">
+          <option value="">请选择</option>
           <option selected>酒店/宾馆</option>
-          <option>房地产</option><option>医院</option><option>学校</option><option>政府/公共机构</option><option>商超/零售</option><option>工业厂房</option><option>其他</option>
+          <option>房地产</option><option>医院</option><option>学校</option><option>政府/公共机构</option><option>商超/零售</option><option>工业厂房</option><option>其他</option><option>零售采买</option>
         </select>
       </div>
       <!-- 使用方负责人 → I01-1（直接复用） -->
@@ -839,6 +839,7 @@ const engineering0107 = (() => {
           <option>某分销商B</option>
         </select>
       </div>
+      <div class="form-item"><label class="form-label" for="bidDate">预计中标时间 <span class="req">*</span></label><input class="form-ctrl" type="date" id="bidDate" required></div>
 
     </div>
     <!-- /使用方信息-表单区域 -->
@@ -1226,7 +1227,7 @@ function switchScene(scene) {
   if (scene !== 'new' && choice && choice.value) customer.value = choice.value;
   else customer.value = 'customer';
   document.querySelectorAll('.scene-btn').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
+  document.querySelectorAll('.scene-btn')[['new','reject','copy'].indexOf(scene)]?.classList.add('active');
 
   var noticeReject = document.getElementById('noticeReject');
   var noticeCopy   = document.getElementById('noticeCopy');
@@ -1685,6 +1686,12 @@ setAddressOptions('userProvince',Object.keys(userAddressData),'广东省');setAd
 const approvalStatus0107="projectStatus";const businessState0107=bizState;let lastScene0107,lastFilingMount0107;
 
 function validIntake0107(){
+ const bid=document.getElementById('bidDate');
+ if(!bid?.value||!bid.checkValidity()){bid?.reportValidity();return false;}
+ for(const id of ['intakeIndustry','customerType']){
+   const el=document.getElementById(id);
+   if(el){el.required=true;if(!el.reportValidity())return false;}
+ }
  const locality=document.getElementById('locality0107');
  if(!locality?.value){locality?.reportValidity();return false;}
  const active=[...document.querySelectorAll('.biz-check-wrap[data-biz-name]')].filter(w=>w.getClientRects().length);
@@ -1716,18 +1723,18 @@ function saveIntake0107(){
  const signed=typeof pstate!=='undefined'?pstate:document.getElementById(approvalStatus0107)?.value;
  const fields=[...document.querySelectorAll('.biz-check-wrap[data-biz-name]')];
  const getText=key=>fields.find(w=>w.dataset.bizName.toLowerCase().includes(key))?.querySelector('input')?.value.trim();
- engineering0107.set(engineering0107.projectNumber(),{locality:local.value,status:signed,filing:document.querySelector('[name=filing0107]:checked')?.value||'是',customerName:getText('customername'),purchaseUnit:getText('purchaseunit'),contractCustomer:getText('signcustomer')});
+ engineering0107.set(engineering0107.projectNumber(),{customerType:document.getElementById('customerType')?.selectedOptions[0]?.text||window.vals?.cust,bidDate:document.getElementById('bidDate').value,industry:document.getElementById('intakeIndustry')?.value||window.vals?.industry,locality:local.value,status:signed,filing:document.querySelector('[name=filing0107]:checked')?.value||'是',customerName:getText('customername'),purchaseUnit:getText('purchaseunit'),contractCustomer:getText('signcustomer')});
 }
 function updateIntake0107(){
  const local=document.getElementById('locality0107');
  const signed=document.getElementById(approvalStatus0107)?.value==='已签单'||(typeof pstate!=='undefined'&&pstate==='已签单');
- const filing=document.querySelector('[name="filing0107"]:checked')?.value||'是';
+ let filing=document.querySelector('[name="filing0107"]:checked')?.value||'是';
  const filingField=document.querySelector('[data-filing-choice]');
- if(filingField&&filingField!==lastFilingMount0107&&lastFilingMount0107){
-  const value=lastFilingMount0107.querySelector('input:checked')?.value||'是';
+ if(filingField&&filingField!==lastFilingMount0107){
+  const value=lastFilingMount0107?.querySelector('input:checked')?.value||(['reject','copy'].includes(lastScene0107)?engineering0107.filing():'是');
   filingField.querySelectorAll('input').forEach(input=>input.checked=input.value===value);
  }
- if(filingField)lastFilingMount0107=filingField;
+ if(filingField){lastFilingMount0107=filingField;filing=filingField.querySelector('input:checked')?.value||'是';}
  if(filingField)filingField.closest('.change-0107-filing-row').hidden=!signed;
  document.querySelectorAll('.biz-check-wrap[data-biz-name]').forEach(w=>{
     const name=w.dataset.bizName;
@@ -1755,6 +1762,25 @@ function setupIntake0107(){
  if(scene!==lastScene0107 || !local.dataset.initialized0107){
     local.dataset.initialized0107='1';
     lastScene0107=scene;
+    if(carry&&old.customerType){const type=old.customerType==="总部"?"总包":old.customerType;const select=document.getElementById("customerType");if(select){const opt=[...select.options].find(o=>o.text===type);if(opt)select.value=opt.value}else if(CUST_OPTS.includes(type))vals.cust=type;}
+    lastFilingMount0107=null;
+    const params=new URLSearchParams(location.search);
+    const bid=document.getElementById('bidDate');
+    const industry=document.getElementById('intakeIndustry');
+    const originalIndustry=old.industry||params.get('industry')||'酒店/宾馆';
+    if(bid){
+      bid.value=carry?(old.bidDate||params.get('bidDate')||''):'';
+      if(typeof usageData!=='undefined')usageData.bidDate=bid.value;
+    }
+    if(industry){
+      if(!industry.dataset.initial)industry.dataset.initial=industry.value;
+      if(carry&&![...industry.options].some(o=>o.value===originalIndustry))industry.add(new Option(originalIndustry,originalIndustry),industry.options.length-1);
+      industry.value=carry?originalIndustry:industry.dataset.initial;
+    }else if(typeof vals!=='undefined'){
+      if(carry&&!INDUSTRY_OPTS.includes(originalIndustry))INDUSTRY_OPTS.splice(INDUSTRY_OPTS.length-1,0,originalIndustry);
+      vals.industry=carry?originalIndustry:'';
+      refreshVals();
+    }
     local.value=carry?engineering0107.locality(n):'';
     document.querySelectorAll('[name="filing0107"]').forEach(el=>el.checked=el.value===(carry?engineering0107.filing(n):'是'));
     for(const w of document.querySelectorAll('.biz-check-wrap[data-biz-name]')){
@@ -1765,11 +1791,12 @@ function setupIntake0107(){
       if(carry&&old[field])input.value=old[field];
       if(carry&&old[field]&&typeof usageData!=='undefined')usageData[field]=old[field];
       const st=businessState0107[name];
-      if(copy&&input.value.trim()) {st.status='copied';st.originalVal=input.value.trim();}
+      if(carry&&input.value.trim()) {st.status='copied';st.originalVal=input.value.trim();}
       else if(st.status==='copied')st.status='idle';
     }
  }
  updateIntake0107();
+ if(typeof syncSubmitState==='function')syncSubmitState();
 }
 function wrapIntakeCheck0107(fn,limit){
  return function(name,...args){
@@ -1790,6 +1817,8 @@ const observe0107=new MutationObserver(records=>{
   if(records.some(rec=>[...rec.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('.biz-check-wrap')||n.querySelector?.('.biz-check-wrap')))))setupIntake0107();
 });
 observe0107.observe(document.body,{childList:true,subtree:true});
+const initialScene=new URLSearchParams(location.search).get('scene');
+if(['reject','copy'].includes(initialScene))switchScene(initialScene);
 setupIntake0107();
 
 doBizCheck=wrapIntakeCheck0107(doBizCheck,50);doTianyanCheck=wrapIntakeCheck0107(doTianyanCheck,30);document.getElementById("btnSubmit")?.addEventListener("click",function(event){updateIntake0107();if(!validIntake0107()){event.preventDefault();event.stopImmediatePropagation();}else saveIntake0107();},true);

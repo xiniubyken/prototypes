@@ -244,30 +244,20 @@ doc.querySelectorAll('.demoHot,.demoLink').forEach(x=>x.classList.remove('demoHo
 mark.textContent=show?'隐藏标注':'显示标注'
 if(!show){focusNote.textContent='标注已隐藏';guide.hidden=true;return}
 let target
+if(opened===0&&req===2)target=doc.getElementById('listDate')?.closest('.search-item')
+if(opened===0&&req===3)target=doc.querySelector('#searchGrid input[value="零售采买"]')?.closest('.search-item')
 if(opened===0&&req===4)target=doc.querySelector('#searchGrid input[value="总包"]')?.closest('.search-item')
 if(opened>=1&&opened<=4){
-let row=lookup('执行单位')?.parentElement
-if(row&&!doc.getElementById('bidDate')){
-let node=doc.createElement('div');node.className=mobile?'fi':'form-item'
-node.innerHTML=mobile?'<div class="lab">预计中标时间 <span class="req">*</span></div><input id=bidDate type=date class=in style="width:100%;min-width:0" required>':'<label class="form-label" for=bidDate>预计中标时间 <span class="req">*</span></label><input id=bidDate type=date class=form-ctrl required>'
-row.after(node)}
 const industry=lookup('行业大类')?.parentElement.querySelector('select,button')
-if(mobile){if(w.INDUSTRY_OPTS&&!w.INDUSTRY_OPTS.includes('零售采买'))w.INDUSTRY_OPTS.push('零售采买')}else if(industry?.options&&![...industry.options].some(o=>o.text==='零售采买'))industry.add(new Option('零售采买'))
 target=[doc.getElementById('locality0107'),doc.querySelector('.filing-0107'),doc.getElementById('bidDate'),industry,lookup('客户类型')?.parentElement.querySelector('select,button')][req]
 }
 if(!target?.offsetHeight){
 const label=lookup(names[req])||[...doc.querySelectorAll('div,span,td')].find(x=>x.offsetHeight&&x.childElementCount<2&&x.textContent.trim().startsWith(names[req])&&x.textContent.trim().length<22);target=label?.parentElement?.offsetHeight>0&&label.parentElement.offsetHeight<150?label.parentElement:label
 }
-if(!target?.offsetHeight&&req===2&&opened>4){
-let label=lookup('执行单位');if(label?.classList.contains('k')){let k=label.cloneNode(false),v=label.nextElementSibling.cloneNode(false);k.textContent='预计中标时间';v.textContent='--';label.nextElementSibling.after(k,v);target=k}
-if(!target){
-let pos=lookup('执行单位')?.parentElement
-if(pos&&pos.offsetHeight>0&&pos.offsetHeight<140){
-let copy=pos.cloneNode(false);copy.removeAttribute('id');copy.innerHTML='<div style="font-size:13px;padding:5px">预计中标时间</div><div style="padding:5px">--</div>';pos.after(copy);target=copy}}}
 if(target?.offsetHeight){
 target.classList.add('demoHot')
 if(req<2)doc.querySelectorAll('.biz-check-wrap button').forEach(b=>{if((b.closest('.biz-check-wrap').dataset.bizName==='signCustomer')===(req===1))b.classList.add('demoLink')})
-focusNote.textContent=req===4&&opened>0?'示例数据':(req===2||req===3)||target.dataset.sample||target.querySelector('[data-sample]')?'待更新':'已定位';guide.hidden=true
+focusNote.textContent=req===4&&opened>0?'示例数据':'已定位';guide.hidden=true
 return target}
 focusNote.textContent='场景说明';guide.hidden=false
 guide.textContent=names[req]+' · '+brief(req,opened)+'。'+(opened===7?'打开「签单确认」后查看。':opened>=16?'请展开关联项目参考，查看使用方信息。':'当前画面未找到可见字段，请结合本次规则查看。')
@@ -276,16 +266,12 @@ function locate(){
 show=true
 const doc=form.contentDocument,w=form.contentWindow
 if(req===1&&[5,6].includes(opened)&&!mobile&&w.mc&&!lookup('是否工商备案')){w.mc('已签单');w.refreshSignedReadback0107?.()}
-if(opened===5&&mobile&&req===0&&!lookup('客户属地')){
-const a=lookup('客户名称')||lookup('采购单位');if(a){let n=a.cloneNode(false),v=a.nextElementSibling.cloneNode(false);n.textContent='客户属地';v.textContent='国内';n.dataset.sample='true';a.before(n,v)}}
 if(req===1&&[5,6].includes(opened)&&mobile){const st=doc.getElementById('stateSelect');let opt=st&&[...st.options].find(x=>x.textContent.includes('已签单'));if(opt&&opt.value!==st.value){st.value=opt.value;st.dispatchEvent(new w.Event('change',{bubbles:true}))}}
 if(opened===4&&!lookup('执行单位')){
 if(mobile&&w.dealerState&&w.DEALERS){w.dealerState.active=w.DEALERS[0];w.confirmDealer()}
 if(!mobile&&w.openDealerModal){w.openDealerModal();const box=doc.querySelector('#dealerListTbody input[name=dealerChk]');if(box){box.checked=true;w.confirmDealer()}else w.closeDealerModal?.()}}
 if(opened===0){
 if(!doc.querySelector('#searchGrid.expanded'))doc.querySelector('#expandBtn')?.click()
-const row=lookup('行业大类')?.parentElement
-if(row&&!doc.getElementById('listDate')){let cp=row.cloneNode(false);cp.innerHTML='<span class="label">预计中标时间</span><input type=date id=listDate style="width:145px;height:31px;border:1px solid #dce1ea;border-radius:4px">';row.after(cp)}
 }
 if(opened===7&&!lookup('是否工商备案')){if(mobile)w.openMobileSign0107?.();else w.showSign?.()}
 if(opened>=16&&!lookup('客户属地')){
@@ -310,9 +296,10 @@ if(req===4&&opened>0){
  }
 }
 const hot=paint()
-if(opened<=3&&hot&&req===2&&hot.type==='date'&&!hot.value)hot.value=values[2]
+if(opened>=1&&opened<=4&&hot&&req===2&&hot.type==='date'&&!hot.value&&values[2]){hot.value=values[2];hot.dispatchEvent(new w.Event('input',{bubbles:true}));focusNote.textContent='示例数据'}
 if(opened<=3&&req===1&&values[1]==='否'&&hot)hot.querySelector('input[value=否]')?.click()
-if(opened<=3&&req===3&&hot?.tagName==='SELECT'&&[...hot.options].some(opt=>opt.value===values[3]))hot.value=values[3]
+if(opened>0&&opened<=4&&mobile&&req===3&&w.vals){w.vals.industry=values[3];w.refreshVals?.()}
+if(opened<=4&&req===3&&hot?.tagName==='SELECT'&&[...hot.options].some(opt=>opt.value===values[3]))hot.value=values[3]
 if(!hot&&req===1)setTimeout(()=>{if(doc===form.contentDocument&&opened>=0&&show)paint()?.scrollIntoView({block:'center'})},90)
 const card=hot?.closest('.form-card')
 ;(card&&card.offsetHeight<doc.querySelector('.form-page-scroll')?.clientHeight?card:hot)?.scrollIntoView({block:'center'})

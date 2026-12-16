@@ -249,6 +249,27 @@ button{cursor:pointer}
 
 </style>
 <script>
+function readJanuaryValue(key,empty){
+ const value=engineering0107.get(engineering0107.projectNumber())[key]||new URLSearchParams(location.search).get(key);
+ if(key==='bidDate'){
+   const date=document.createElement('input');date.type='date';date.value=value||'';
+   return date.value||empty;
+ }
+ return key==='customerType'&&value==='总部'?'总包':value||empty;
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const choice=readJanuaryValue('customerType','');
+ const cell=document.querySelector('#fi_customerType select,#usageCustomerType');
+ if(choice&&cell?.options){
+   let opt=[...cell.options].find(o=>o.text===choice);
+   if(opt)cell.value=opt.value;
+ }
+ if(choice)for(const el of document.querySelectorAll('#fi_customerType .field-readonly,[data-jan-type]'))el.textContent=choice;
+ if(choice)for(const el of document.querySelectorAll('.row .lab'))if(el.textContent.trim()==='客户类型'&&!el.nextElementSibling?.querySelector('select')){
+    const v=el.nextElementSibling;if(v)v.textContent=choice;
+ }
+ for(const el of document.querySelectorAll('[data-jan]'))el.textContent=readJanuaryValue(el.dataset.jan,el.textContent);
+});
 const engineering0107 = (() => {
   const params = new URLSearchParams(location.search);
   const key = 'commercial-engineering-0107';
@@ -475,7 +496,7 @@ var USAGE_FIXED = {
   "项目地址":"广东省珠海市香洲区前山街道南沙湾社区光明巷街道122号",
   "执行单位":"XX工程服务有限公司"
 };
-var USAGE_ORDER = ["项目名称","客户类型","客户属地","客户名称","采购单位","行业大类","使用方负责人","联系方式","项目预计设备金额","空调面积/容积","项目地址","跨区类型","跨区编号","执行单位"];
+var USAGE_ORDER = ["项目名称","客户类型","客户属地","客户名称","采购单位","行业大类","使用方负责人","联系方式","项目预计设备金额","空调面积/容积","项目地址","跨区类型","跨区编号","执行单位","预计中标时间"];
 
 /* ---- 设备清单（设计稿：3 台普通设备、无"非"角标；展开 5 台；合计在卡底） ---- */
 var EQUIP_SHOW = 3;                 // 收起默认展示 3 台
@@ -664,6 +685,9 @@ function render(){
   Object.keys(USAGE_FIXED).forEach(function(k){ uMap[k]=USAGE_FIXED[k]; });uMap["客户属地"]="国内";
   var urows = USAGE_ORDER.map(function(k){
     if(k==="项目名称") return kvRow(k, uMap[k]||"—", "doCopyName");
+    if(k==="客户类型") return kvRow(k, readJanuaryValue("customerType","工程商"), null);
+    if(k==="预计中标时间") return kvRow(k, readJanuaryValue("bidDate","--"), null);
+    if(k==="行业大类") return kvRow(k, readJanuaryValue("industry","商业综合体"), null);
     if(k==="跨区类型") return kvRow(k, s.cr.type, null);
     if(k==="跨区编号") return kvRow(k, (s.cr.code ? s.cr.code : "—"), null);
     return kvRow(k, uMap[k] || "—", null);
@@ -1083,7 +1107,7 @@ function goBack(){ history.back(); }
  if(engineering0107.params.get('tab')==='progress'){
    const tab=document.querySelector('[data-panel="progress"]');if(tab)tab.click();
  }
-
+ 
  let verifiedSign0107='';
  const filingValue0107=()=>document.querySelector('#signModal [name="filing0107"]:checked')?.value||'是';
  function refreshDetailSign0107(){
