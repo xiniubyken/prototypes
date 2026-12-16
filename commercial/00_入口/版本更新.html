@@ -9,6 +9,27 @@
 .panes{display:grid;grid-template-columns:minmax(0,1fr) 194px;gap:16px;align-items:start}.solo{grid-template-columns:minmax(0,1fr)}.pane{min-width:0}.pane.mob{max-width:390px;width:100%;margin:auto}.canvas{position:relative;margin-top:6px;overflow:hidden;border-radius:5px;box-shadow:0 1px 6px #09214515}.canvas iframe{position:absolute;inset:0;transform-origin:0 0;background:#fff;border:none}.preview{display:block;padding:12px}.preview .demoCtl{margin:0 0 10px;gap:8px}.demoCtl small{color:#28598d}.demoCtl input,.demoCtl select{font-size:14px;padding:4px 9px;width:auto}#pop{width:1240px;max-width:96vw;max-height:94vh;padding:16px}#inside{margin:8px 0}#pop:has(.mob){width:442px}.preview .line{gap:3px}
 .preview .zoomCard{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;cursor:zoom-in}
 .preview .zoomCard:focus-visible{outline:2px solid #1669df;outline-offset:-3px}
+.checks{margin:0;padding-left:1.5em;line-height:1.75;font-size:14px;white-space:normal}
+.checks li::marker{color:#657c9e;font-variant-numeric:tabular-nums}
+#matrix th,#matrix td{padding:12px 10px;text-align:center}
+#matrix :is(th,td):nth-child(-n+2){text-align:left;white-space:normal}
+#matrix :is(th,td):first-child{width:24%;min-width:150px}
+#matrix :is(th,td):nth-child(n+3){width:10%}
+#matrix .role{display:block;color:#61738a;font-size:13px;margin-bottom:3px}
+#matrix tbody tr:hover{background:#f8faff}
+#matrix .compactDevice{display:none}
+@media(max-width:760px){
+  #matrix table,#matrix tbody{display:block}
+  #matrix thead{display:none}
+  #matrix tbody tr{display:flex;flex-wrap:wrap;padding:14px 0 10px;border-top:1px solid #dbe3ed;gap:8px 16px}
+  #matrix tbody tr td:nth-child(n){border:0;padding:0;width:auto;min-width:0}
+  #matrix tbody tr td:nth-child(-n+2){width:100%}
+  #matrix td:nth-child(2)::before{content:"本次改动与验收";display:block;color:#61738a;font-size:13px;margin-bottom:3px}
+  #matrix .role{display:inline-block;margin:0 8px 0 0}
+  #matrix .compactDevice{display:inline}
+  #matrix .deviceAction{display:none}
+  #matrix .link{min-height:36px}
+}
 @media(max-width:1080px){.panes{grid-template-columns:minmax(0,1fr) 165px}.panes.solo{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.panes{display:block}.pane.mob{margin-top:12px}}
 </style>
 <style>
@@ -80,6 +101,10 @@ function past(){
 function jumpTo(idx){const a=searchRows[idx];openYear(a[0],a[3],a[1])}
 function match(k,i,j){return !!data[i]?.links[j]&&data[i].changes[k]?.v[j]===v}
 function brief(k,i){return data[i].changes[k].desc}
+function checksFor(k,i){return data[i].changes[k].checks||[brief(k,i)]}
+function checklist(k,i){
+return '<ol class="checks">'+checksFor(k,i).map(text=>'<li>'+esc(text)+'</li>').join('')+'</ol>'
+}
 let loadId=0
 
 let values=['国内','是','2027-02-10','零售采买']
@@ -147,18 +172,27 @@ $('qry').value=q;if(focus)$('qry').focus()
 if(!keys.length){panel.innerHTML='<div class=offnote>当前筛选下没有匹配的需求。 <button onclick="switchD(0)">清除筛选</button></div>';return}
 if(paused.includes(r)){panel.innerHTML='<h1>客户类型　<small>暂缓</small></h1><p class=offnote>新增「总包」并移除「总部」的方案待定，未计入开发场景。</p>';return}
 let i=rows(r)[0],j=d?d-1:match(r,i,0)?0:1
-panel.innerHTML='<div class=line><h1>'+names[r]+'</h1><div class=headActions><button id=launch class=primary onclick="launch('+i+','+j+')">定位到原型 →</button></div></div><div class=line><aside>用户端　›　新建工程项目单　›　使用方信息'+(r===1?'　›　已签单':'')+'</aside><small><span class=cardTag>红框为改动项</span>'+(r<2?' · 橙框为联动项':'')+'</small></div>'+inlineDemo()+'<div class=line style="margin-top:17px"><h2 style="margin:0" id=scTitle></h2><input type=search id=sceneQ placeholder="筛选角色或场景" oninput="filter=this.value;table()"></div><div id=matrix class=matrix></div>'
+panel.innerHTML='<div class=line><h1>'+names[r]+'</h1><div class=headActions><button id=launch class=primary onclick="launch('+i+','+j+')">定位到原型 →</button></div></div><div class=line><aside>用户端　›　新建工程项目单　›　使用方信息'+(r===1?'　›　已签单':'')+'</aside><small><span class=cardTag>红框为改动项</span>'+(r<2?' · 橙框为联动项':'')+'</small></div>'+inlineDemo()+'<div class=line style="margin-top:17px"><h2 style="margin:0" id=scTitle></h2><input type=search id=sceneQ placeholder="搜索场景或验收内容" oninput="filter=this.value;table()"></div><div id=matrix class=matrix></div>'
 $('sceneQ').value=filter;table();mount(panel)
 }
 function table(){
-let ids=rows(r).filter(i=>(data[i].role+data[i].title+brief(r,i)).includes(filter))
+let ids=rows(r).filter(i=>(data[i].role+data[i].title+checksFor(r,i).join(' ')).includes(filter.trim()))
 scTitle.textContent='涉及页面场景（'+ids.length+'）'
-matrix.innerHTML='<table><tr><th>场景与改动</th>'+(d===2?'':'<th>PC</th>')+(d===1?'':'<th>移动端</th>')+'<th>规则与文档</th></tr>'+ids.map(i=>'<tr><td><strong>'+data[i].title+'</strong><small>'+data[i].role+' · '+brief(r,i)+'</small></td>'+[0,1].map(j=>d&&d!==j+1?'':'<td>'+(match(r,i,j)?'<button class=link onclick="launch('+i+','+j+')">查看原型 →</button>':'<small>'+(data[i].links[j]?'本版不涉及':'—')+'</small>')+'</td>').join('')+'<td><button class=link onclick="prd('+i+')">'+(data[i].ref?'查看参照':'查看 PRD')+'</button></td></tr>').join('')+'</table>'+(!ids.length?'<div class=offnote>未找到对应场景</div>':'')
+const ends=[0,1].filter(j=>!d||d===j+1),labels=['PC','移动端']
+const head='<thead><tr><th>页面与场景</th><th>本次改动与验收</th>'+ends.map(j=>'<th>'+labels[j]+'</th>').join('')+'<th>文档</th></tr></thead>'
+const body=ids.map(i=>{
+  const page='<td><span class="role">'+esc(data[i].role)+'</span><strong>'+esc(data[i].title)+'</strong></td>'
+  const actions=ends.map(j=>match(r,i,j)?
+    '<td><button class="link" onclick="launch('+i+','+j+')"><span class="compactDevice">'+labels[j]+' 原型</span><span class="deviceAction">查看原型</span> →</button></td>':
+    '<td><span class="compactDevice">'+labels[j]+' </span>'+(data[i].links[j]?'本版不涉及':'—')+'</td>').join('')
+  return '<tr>'+page+'<td>'+checklist(r,i)+'</td>'+actions+'<td><button class="link" onclick="prd('+i+')">'+(data[i].ref?'查看参照':'查看 PRD')+'</button></td></tr>'
+}).join('')
+matrix.innerHTML='<table>'+head+'<tbody>'+body+'</tbody></table>'+(!ids.length?'<div class=offnote>未找到对应场景</div>':'')
 }
 function popupText(t,h){topic.textContent=t;part.innerHTML=h;popup.showModal()}
 function prd(i){
 let k=opened<0?r:req,x=data[i],office=x.wps[opened<0?(d===2?1:0):mobile]||x.wps[0],texts=x.summary.filter(t=>t.includes(names[k])).map(t=>t.split('|').slice(1,5)).slice(0,5)
-popupText(x.title+' · '+names[k],'<p><b>本次改动</b><br>'+brief(k,i)+'</p><p><b>现行'+(x.ref?'查看参照':' PRD')+'</b><br>'+(texts.map(t=>docText(t[0])+'　'+docText(t[2])).join('<br>')||'未在现行文档表格中定位到该字段，以上为本次计划。')+'</p>'+(office?'<a target=_blank href="'+esc(office)+'">打开 WPS 文档 ↗</a>':''))
+popupText(x.title+' · '+names[k],'<b>本次改动与验收</b>'+checklist(k,i)+'<p><b>现行'+(x.ref?'查看参照':' PRD')+'</b><br>'+(texts.map(t=>docText(t[0])+'　'+docText(t[2])).join('<br>')||'未在现行文档表格中定位到该字段，以上为本次计划。')+'</p>'+(office?'<a target=_blank href="'+esc(office)+'">打开 WPS 文档 ↗</a>':''))
 }
 function back(){loadId++;observer?.disconnect();$('screen').hidden=true;document.body.style.overflow='';form.removeAttribute('srcdoc');form.onload=null;opened=-1}
 function toggleMark(){show=!show;if(show)locate();else paint()}
