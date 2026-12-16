@@ -274,6 +274,7 @@ if(opened===0){
 if(!doc.querySelector('#searchGrid.expanded'))doc.querySelector('#expandBtn')?.click()
 }
 if(opened===7&&!lookup('是否工商备案')){if(mobile)w.openMobileSign0107?.();else w.showSign?.()}
+if(!mobile&&opened>=22&&w.toggleDrawer&&!doc.getElementById('drawerPanel')?.classList.contains('open'))w.toggleDrawer();
 if(opened>=16&&!lookup('客户属地')){
 if([18,20].includes(opened)){
 if(mobile&&w.PROJECTS&&w.selectProjectData){w.selectProjectData(w.PROJECTS[0]);w.switchTab?.('ref')}

@@ -1688,7 +1688,7 @@ const approvalStatus0107="projectStatus";const businessState0107=bizState;let la
 function validIntake0107(){
  const bid=document.getElementById('bidDate');
  if(!bid?.value||!bid.checkValidity()){bid?.reportValidity();return false;}
- for(const id of ['intakeIndustry','customerType']){
+ for(const id of ['intakeIndustry','customerType','m5CustomerType']){
    const el=document.getElementById(id);
    if(el){el.required=true;if(!el.reportValidity())return false;}
  }
@@ -1723,7 +1723,7 @@ function saveIntake0107(){
  const signed=typeof pstate!=='undefined'?pstate:document.getElementById(approvalStatus0107)?.value;
  const fields=[...document.querySelectorAll('.biz-check-wrap[data-biz-name]')];
  const getText=key=>fields.find(w=>w.dataset.bizName.toLowerCase().includes(key))?.querySelector('input')?.value.trim();
- engineering0107.set(engineering0107.projectNumber(),{customerType:document.getElementById('customerType')?.selectedOptions[0]?.text||window.vals?.cust,bidDate:document.getElementById('bidDate').value,industry:document.getElementById('intakeIndustry')?.value||window.vals?.industry,locality:local.value,status:signed,filing:document.querySelector('[name=filing0107]:checked')?.value||'是',customerName:getText('customername'),purchaseUnit:getText('purchaseunit'),contractCustomer:getText('signcustomer')});
+ engineering0107.set(engineering0107.projectNumber(),{customerType:document.querySelector('#customerType,#m5CustomerType')?.selectedOptions[0]?.text||window.vals?.cust,bidDate:document.getElementById('bidDate').value,industry:document.getElementById('intakeIndustry')?.value||window.vals?.industry,locality:local.value,status:signed,filing:document.querySelector('[name=filing0107]:checked')?.value||'是',customerName:getText('customername'),purchaseUnit:getText('purchaseunit'),contractCustomer:getText('signcustomer')});
 }
 function updateIntake0107(){
  const local=document.getElementById('locality0107');
