@@ -7,6 +7,8 @@
 @media(max-width:1050px){.layout{grid-template-columns:225px minmax(0,1fr)}.preview{grid-template-columns:1fr 175px}}@media(max-width:690px){.preview,.preview.mobileOnly{grid-template-columns:1fr}article{padding:12px}.preview .pic{width:auto}td:first-child{white-space:normal;min-width:165px}.preview .demoCtl{gap:4px}.demoCtl button{padding:4px 8px}}
 
 .panes{display:grid;grid-template-columns:minmax(0,1fr) 194px;gap:16px;align-items:start}.solo{grid-template-columns:minmax(0,1fr)}.pane{min-width:0}.pane.mob{max-width:390px;width:100%;margin:auto}.canvas{position:relative;margin-top:6px;overflow:hidden;border-radius:5px;box-shadow:0 1px 6px #09214515}.canvas iframe{position:absolute;inset:0;transform-origin:0 0;background:#fff;border:none}.preview{display:block;padding:12px}.preview .demoCtl{margin:0 0 10px;gap:8px}.demoCtl small{color:#28598d}.demoCtl input,.demoCtl select{font-size:14px;padding:4px 9px;width:auto}#pop{width:1240px;max-width:96vw;max-height:94vh;padding:16px}#inside{margin:8px 0}#pop:has(.mob){width:442px}.preview .line{gap:3px}
+.preview .zoomCard{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;cursor:zoom-in}
+.preview .zoomCard:focus-visible{outline:2px solid #1669df;outline-offset:-3px}
 @media(max-width:1080px){.panes{grid-template-columns:minmax(0,1fr) 165px}.panes.solo{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.panes{display:block}.pane.mob{margin-top:12px}}
 </style>
 <style>
@@ -22,7 +24,7 @@
 <article id=archives hidden><div class=line><h1>迭代记录</h1><select id=archiveYear aria-label="查询年份" onchange="past()"></select><input id=archiveQuery type=search placeholder="搜索日期、需求或页面" oninput="past()"></div><div id=archiveBody></div></article>
 
 </main>
-<dialog id=pop><div class=line><h1 id=cap></h1><button onclick="pop.close()">关闭 ×</button></div><div id=inside></div></dialog>
+<dialog id=pop aria-labelledby="cap" closedby="any"><div class=line><h1 id=cap></h1><button onclick="pop.close()">关闭 ×</button></div><div id=inside></div></dialog>
 <dialog id=popup><div class=line><h1 id=topic></h1><button onclick="popup.close()">关闭 ×</button></div><div id=part></div></dialog>
 <div id=screen class=screen hidden><div id=tools class=top><button class=primary onclick="back()">← 返回迭代页</button><b id=screenTitle></b><select id=revision aria-label=本页需求 onchange="switchReq(+this.value)"></select><div id=views class=tabs></div><small id=focusNote></small><button id=mark onclick="toggleMark()">隐藏标注</button><button id=jump onclick="locate()">定位改动</button><button onclick="prd(opened)">PRD</button><a id=current target=_blank>现行原型 ↗</a></div><div id=guide hidden></div><iframe title="原型预览" id=form></iframe></div>
 <script src="迭代/目录.js"></script><script>
@@ -81,13 +83,23 @@ function brief(k,i){return data[i].changes[k].desc}
 let loadId=0
 
 let values=['国内','是','2027-02-10','零售采买']
-function pane(i,big=false){return '<div class="pane '+(i?'mob':'')+'">'+(big?'':'<div class=line><strong>'+(i?'移动端':'PC')+'</strong><button class=link onclick="zoom('+i+')">放大查看 ↗</button></div>')+'<div class=canvas><iframe title="'+(i?'移动端':'PC')+'使用方信息卡片" data-platform="'+i+'"></iframe></div></div>'}
+function pane(i,big=false){
+const platform=i?'移动端':'PC'
+const heading=big?'':'<div class=line><strong>'+platform+'</strong></div>'
+const trigger=big?'':'<button type="button" class="zoomCard" aria-label="放大'+platform+'示例" aria-haspopup="dialog" onclick="zoom('+i+')"></button>'
+return '<div class="pane '+(i?'mob':'')+'">'+heading+'<div class=canvas><iframe '+(big?'':'inert tabindex="-1" ')+'title="'+platform+'使用方信息卡片" data-platform="'+i+'"></iframe>'+trigger+'</div></div>'
+}
 function inlineDemo(){if(!docs[2*r])return '';
 let controls=r<2?(r?['是','否']:['国内','个人','国外']).map(x=>'<button data-value="'+x+'" onclick="setValue(this.dataset.value)">'+x+'</button>').join(''):r===2?'<input type=date onchange="setValue(this.value)">':'<select onchange="setValue(this.value)"><option>酒店/宾馆</option><option>零售采买</option></select>'
 return '<div class=preview><div class=demoCtl><b>'+names[r]+'</b>'+controls+'<small id=hint></small></div><div class="panes '+(d?'solo':'')+'">'+(d===2?'':pane(0))+(d===1?'':pane(1))+'</div></div>'
 }
 function zoom(i){cap.textContent=(i?'移动端':'PC')+' · 使用方信息';inside.innerHTML=pane(i,true);pop.showModal();mount(inside)}
-pop.onclose=()=>inside.replaceChildren()
+if(!('closedBy' in pop))pop.addEventListener('click',e=>{
+  if(e.target!==pop)return
+  const rect=pop.getBoundingClientRect()
+  if(e.clientX<rect.left||e.clientX>=rect.right||e.clientY<rect.top||e.clientY>=rect.bottom)pop.close()
+})
+pop.onclose=()=>{if(!pop.open)inside.replaceChildren()}
 function fit(frame){
 let el=frame.contentDocument?.getElementById('whole');if(!el)return
 let w=+frame.dataset.platform?390:1170,scale=frame.parentNode.clientWidth/w
