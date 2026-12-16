@@ -256,6 +256,7 @@ a:hover{text-decoration:underline;}
               <div class="ms-item"><input type="checkbox" value="供应商"> <span class="ms-label">供应商</span></div>
               <div class="ms-item"><input type="checkbox" value="设计院"> <span class="ms-label">设计院</span></div>
               <div class="ms-item"><input type="checkbox" value="工程商"> <span class="ms-label">工程商</span></div>
+              <div class="ms-item"><input type="checkbox" value="总包"> <span class="ms-label">总包</span></div>
               <div class="ms-item"><input type="checkbox" value="其他"> <span class="ms-label">其他</span></div>
             </div>
           </div>
@@ -642,7 +643,7 @@ var sampleRows = [
   {
     projectNo:'GC202606250002', dealer:'深圳格力贸易有限公司', account:'szgl01',
     projectName:'南山区办公楼中央空调项目', projectType:'单体项目', estimatedAmount:'580',
-    customerType:'工程商', customerName:'深圳南山建设集团', purchaser:'深圳南山建设集团',
+    customerType:'总包', customerName:'深圳南山建设集团', purchaser:'深圳南山建设集团',
     executor:'深圳格力贸易有限公司', crossArea:'非跨区', industry:'办公楼',
     totalAmount:'¥290,000', address:'广东省深圳市南山区科技路8号', loginTime:'2026-06-24 14:20',
     bizLine:'中央空调', loginOrder:'1', relatedNo:'-',
@@ -710,6 +711,8 @@ var sampleRows = [
     canVoid:false
   }
 ];
+// 旧名称仅在客户类型字段映射，查询、表格和导出共用展示值。
+sampleRows.forEach(function(row){if(row.customerType==='总部') row.customerType='总包';});
 
 /* ====== 渲染表格 ====== */
 /* 列配置定义：每列对应表头th的索引（0=操作, 1=序号, ...） */

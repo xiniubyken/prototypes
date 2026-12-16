@@ -31,6 +31,8 @@
   #matrix .link{min-height:36px}
 }
 @media(max-width:1080px){.panes{grid-template-columns:minmax(0,1fr) 165px}.panes.solo{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.panes{display:block}.pane.mob{margin-top:12px}}
+
+#part .fieldRules{margin:18px 0 12px;border-top:1px solid #dce5f1;padding-top:15px}#part .fieldRules h2{font-size:15px;margin:0 0 8px}#part .fieldGroup{padding:10px 14px;background:#f5f8fc;border-radius:6px;margin-bottom:8px}#part .fieldGroup strong{display:block;color:#174e97}#part .fieldGroup ol{margin:6px 0 0;padding-left:23px;line-height:1.8}#part .fieldGroup li{margin:2px 0}#part .fieldGroup small{font-size:13px;color:#496381;margin-left:10px;font-weight:400}#part .fieldRules h2 small{font-size:12px;color:#61738a;margin-left:10px;font-weight:400}
 </style>
 <style>
 [hidden]{display:none!important}nav{gap:18px;flex-wrap:wrap}nav strong{color:#145fc8}nav a{margin-left:auto}nav small{margin:0}nav button{border:0}.bar{margin:14px 0}.layout{grid-template-columns:244px minmax(0,1fr)}section{position:sticky;top:12px;align-self:start}section button{font-size:15px}section button small{margin:5px 0 0;font-weight:400}article{padding:18px 20px}aside{line-height:1.8}.bar .tabs button{padding:6px 13px}.bar select{font-size:15px}.pill{background:#edf5ff;color:#175bc0;border-radius:5px;padding:4px 8px;font-size:13px}.preview{margin-top:10px}.panes{grid-template-columns:minmax(0,1fr) 188px}.demoCtl{margin-bottom:6px}.canvas iframe{position:absolute}h2{margin-top:20px}.matrix{margin-top:12px}.matrix td:first-child{min-width:200px;white-space:normal}#sceneQ{font-size:14px;padding:6px 10px;width:182px}.screen{position:fixed;inset:0;z-index:30;background:#edf2f8;display:flex;flex-direction:column}.screen iframe{width:100%;flex:1;border:0;min-height:0;background:white}.screen iframe.narrow{max-width:430px;align-self:center}.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:white;border-bottom:1px solid #dde5ef;padding:10px 16px;font-size:14px}.top button{padding:6px 10px}.top #focusNote{margin-left:auto}.top b{font-size:15px}#focusNote{color:#91510e}#popup{max-width:780px;width:94vw;max-height:85vh;overflow:auto}#part{line-height:1.9}#part p{padding:10px 0;border-bottom:1px solid #edf1f6}#part a{margin-right:18px}#archives td{white-space:normal;vertical-align:top}#archives td:first-child{min-width:105px}#archives td:nth-child(3){min-width:142px}#archives td:last-child{min-width:260px}#archives td{line-height:1.8}button.primary:hover{background:#105ec6;color:white}#archiveQuery{width:280px}#archives{margin-top:20px}#list .quiet{color:#77869b;border-top:1px solid #e2e9f2;margin-top:16px}.secondary{color:#456583;font-size:14px}.headActions{display:flex;align-items:center;gap:14px}.wideTitle{margin:12px 0}.offnote{padding:16px;color:#64748b}.cardTag{color:#bc2737;font-size:13px}.matrix button.link{font-size:14px}#panel .primary{font-size:14px}#tools{position:sticky;top:0;background:#fff;z-index:3}.layout{align-items:start}#screenTitle{max-width:45vw}#guide{padding:9px 16px;background:#fff6e2;color:#825315;font-size:14px}
@@ -107,7 +109,7 @@ return '<ol class="checks">'+checksFor(k,i).map(text=>'<li>'+esc(text)+'</li>').
 }
 let loadId=0
 
-let values=['国内','是','2027-02-10','零售采买']
+let values=['国内','是','2027-02-10','零售采买','总包']
 function pane(i,big=false){
 const platform=i?'移动端':'PC'
 const heading=big?'':'<div class=line><strong>'+platform+'</strong></div>'
@@ -115,7 +117,7 @@ const trigger=big?'':'<button type="button" class="zoomCard" aria-label="放大'
 return '<div class="pane '+(i?'mob':'')+'">'+heading+'<div class=canvas><iframe '+(big?'':'inert tabindex="-1" ')+'title="'+platform+'使用方信息卡片" data-platform="'+i+'"></iframe>'+trigger+'</div></div>'
 }
 function inlineDemo(){if(!docs[2*r])return '';
-let controls=r<2?(r?['是','否']:['国内','个人','国外']).map(x=>'<button data-value="'+x+'" onclick="setValue(this.dataset.value)">'+x+'</button>').join(''):r===2?'<input type=date onchange="setValue(this.value)">':'<select onchange="setValue(this.value)"><option>酒店/宾馆</option><option>零售采买</option></select>'
+let controls=r===4?'<select aria-label="客户类型" onchange="setValue(this.value)"><option>客户</option><option>供应商</option><option>设计院</option><option>工程商</option><option selected>总包</option><option>其他</option></select>':r<2?(r?['是','否']:['国内','个人','国外']).map(x=>'<button data-value="'+x+'" onclick="setValue(this.dataset.value)">'+x+'</button>').join(''):r===2?'<input type=date onchange="setValue(this.value)">':'<select onchange="setValue(this.value)"><option>酒店/宾馆</option><option>零售采买</option></select>'
 return '<div class=preview><div class=demoCtl><b>'+names[r]+'</b>'+controls+'<small id=hint></small></div><div class="panes '+(d?'solo':'')+'">'+(d===2?'':pane(0))+(d===1?'':pane(1))+'</div></div>'
 }
 function zoom(i){cap.textContent=(i?'移动端':'PC')+' · 使用方信息';inside.innerHTML=pane(i,true);pop.showModal();mount(inside)}
@@ -141,7 +143,7 @@ frame.srcdoc=docs[2*r+Number(frame.dataset.platform)]
 }
 function setValue(v){values[r]=v
 let hint=document.getElementById('hint');if(!hint)return
-hint.textContent=[v==='国内'?'显示客户名称和采购单位的核对按钮。':'隐藏两处核对按钮，跳过天眼查。',v==='是'?'合同客户需工商核对。':'合同客户仍必填，跳过工商核对。','执行单位后新增必填日期。','新增「零售采买」，排在选项末尾。'][r]
+hint.textContent=[v==='国内'?'显示客户名称和采购单位的核对按钮。':'隐藏两处核对按钮，跳过天眼查。',v==='是'?'合同客户需工商核对。':'合同客户仍必填，跳过工商核对。','执行单位后新增必填日期。','新增「零售采买」，排在选项末尾。','原选项「总部」更名为「总包」，其余选项不变。'][r]
 document.querySelectorAll('.demoCtl button').forEach(b=>b.classList.toggle('chosen',b.dataset.value===v))
 let ctrl=document.querySelector('.demoCtl input,.demoCtl select');if(ctrl){if(r===3&&![...ctrl.options].some(o=>o.value===v))ctrl.add(new Option(v,v),ctrl.options.length-1);ctrl.value=v}
 for(let f of document.querySelectorAll('.canvas iframe')){
@@ -170,7 +172,7 @@ totals.textContent=valid.length+' 项需求　·　'+paused.length+' 项暂缓�
 list.innerHTML='<input id=qry type=search placeholder="搜索需求或场景" oninput="q=this.value;filter=\'\';render(true)"><small>需求清单</small>'+keys.map(k=>'<button data-key="'+k+'" class="'+(k===r?'selected ':'')+(paused.includes(k)?'quiet':'')+'" onclick="pick('+k+')"><b>'+(paused.includes(k)?'暂缓':rows(k).length+' 场景')+'</b>'+names[k]+'<small>'+state[k]+'</small></button>').join('')
 $('qry').value=q;if(focus)$('qry').focus()
 if(!keys.length){panel.innerHTML='<div class=offnote>当前筛选下没有匹配的需求。 <button onclick="switchD(0)">清除筛选</button></div>';return}
-if(paused.includes(r)){panel.innerHTML='<h1>客户类型　<small>暂缓</small></h1><p class=offnote>新增「总包」并移除「总部」的方案待定，未计入开发场景。</p>';return}
+if(paused.includes(r)){panel.innerHTML='<h1>'+esc(names[r])+'　<small>暂缓</small></h1><p class=offnote>'+esc(state[r])+'</p>';return}
 let i=rows(r)[0],j=d?d-1:match(r,i,0)?0:1
 panel.innerHTML='<div class=line><h1>'+names[r]+'</h1><div class=headActions><button id=launch class=primary onclick="launch('+i+','+j+')">定位到原型 →</button></div></div><div class=line><aside>用户端　›　新建工程项目单　›　使用方信息'+(r===1?'　›　已签单':'')+'</aside><small><span class=cardTag>红框为改动项</span>'+(r<2?' · 橙框为联动项':'')+'</small></div>'+inlineDemo()+'<div class=line style="margin-top:17px"><h2 style="margin:0" id=scTitle></h2><input type=search id=sceneQ placeholder="搜索场景或验收内容" oninput="filter=this.value;table()"></div><div id=matrix class=matrix></div>'
 $('sceneQ').value=filter;table();mount(panel)
@@ -191,8 +193,14 @@ matrix.innerHTML='<table>'+head+'<tbody>'+body+'</tbody></table>'+(!ids.length?'
 }
 function popupText(t,h){topic.textContent=t;part.innerHTML=h;popup.showModal()}
 function prd(i){
-let k=opened<0?r:req,x=data[i],office=x.wps[opened<0?(d===2?1:0):mobile]||x.wps[0],texts=x.summary.filter(t=>t.includes(names[k])).map(t=>t.split('|').slice(1,5)).slice(0,5)
-popupText(x.title+' · '+names[k],'<b>本次改动与验收</b>'+checklist(k,i)+'<p><b>现行'+(x.ref?'查看参照':' PRD')+'</b><br>'+(texts.map(t=>docText(t[0])+'　'+docText(t[2])).join('<br>')||'未在现行文档表格中定位到该字段，以上为本次计划。')+'</p>'+(office?'<a target=_blank href="'+esc(office)+'">打开 WPS 文档 ↗</a>':''))
+const k=opened<0?r:req,x=data[i],office=x.wps[opened<0?(d===2?1:0):mobile]||x.wps[0]
+const fields=x.summary.map(t=>t.split('|').slice(1,4).map(c=>c.trim())).filter(t=>t[0]?.replace(/^--/,'')===names[k]).filter(t=>codes[k]!=='SY-FILE'||!x.title.startsWith('工程单详情')||(x.title.endsWith('签单确认')?t[1]==='单选':t[1]==='文本'))
+const groups=fields.map(([name,ctrl,rules])=>{
+let lines=rules.split(/<br\s*\/?>/i).map(v=>v.replace(/^\s*(?:\d+、|[①-⑩])\s*/,'')).filter(Boolean)
+let section=fields.length>1?(ctrl==='文本'?'数据列表':'搜索栏')+' · ':''
+return '<div class=fieldGroup><strong>'+esc(section+names[k])+'<small>'+esc(ctrl)+'</small></strong><ol>'+lines.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol></div>'
+}).join('')
+popupText(x.title+' · '+names[k],'<b>本次改动与验收</b>'+checklist(k,i)+'<section class=fieldRules><h2>'+(x.ref?'查看页字段规则':'PRD 字段规则')+'<small>按最新确认的需求整理</small></h2>'+(groups||'当前文档尚未收录此字段。')+'</section>'+(office?'<a target=_blank rel=noopener href="'+esc(office)+'">打开 WPS 文档 ↗</a>':''))
 }
 function back(){loadId++;observer?.disconnect();$('screen').hidden=true;document.body.style.overflow='';form.removeAttribute('srcdoc');form.onload=null;opened=-1}
 function toggleMark(){show=!show;if(show)locate();else paint()}
@@ -236,6 +244,7 @@ doc.querySelectorAll('.demoHot,.demoLink').forEach(x=>x.classList.remove('demoHo
 mark.textContent=show?'隐藏标注':'显示标注'
 if(!show){focusNote.textContent='标注已隐藏';guide.hidden=true;return}
 let target
+if(opened===0&&req===4)target=doc.querySelector('#searchGrid input[value="总包"]')?.closest('.search-item')
 if(opened>=1&&opened<=4){
 let row=lookup('执行单位')?.parentElement
 if(row&&!doc.getElementById('bidDate')){
@@ -244,7 +253,7 @@ node.innerHTML=mobile?'<div class="lab">预计中标时间 <span class="req">*</
 row.after(node)}
 const industry=lookup('行业大类')?.parentElement.querySelector('select,button')
 if(mobile){if(w.INDUSTRY_OPTS&&!w.INDUSTRY_OPTS.includes('零售采买'))w.INDUSTRY_OPTS.push('零售采买')}else if(industry?.options&&![...industry.options].some(o=>o.text==='零售采买'))industry.add(new Option('零售采买'))
-target=[doc.getElementById('locality0107'),doc.querySelector('.filing-0107'),doc.getElementById('bidDate'),industry][req]
+target=[doc.getElementById('locality0107'),doc.querySelector('.filing-0107'),doc.getElementById('bidDate'),industry,lookup('客户类型')?.parentElement.querySelector('select,button')][req]
 }
 if(!target?.offsetHeight){
 const label=lookup(names[req])||[...doc.querySelectorAll('div,span,td')].find(x=>x.offsetHeight&&x.childElementCount<2&&x.textContent.trim().startsWith(names[req])&&x.textContent.trim().length<22);target=label?.parentElement?.offsetHeight>0&&label.parentElement.offsetHeight<150?label.parentElement:label
@@ -258,7 +267,7 @@ let copy=pos.cloneNode(false);copy.removeAttribute('id');copy.innerHTML='<div st
 if(target?.offsetHeight){
 target.classList.add('demoHot')
 if(req<2)doc.querySelectorAll('.biz-check-wrap button').forEach(b=>{if((b.closest('.biz-check-wrap').dataset.bizName==='signCustomer')===(req===1))b.classList.add('demoLink')})
-focusNote.textContent=req>=2||target.dataset.sample||target.querySelector('[data-sample]')?'待更新':'已定位';guide.hidden=true
+focusNote.textContent=req===4&&opened>0?'示例数据':(req===2||req===3)||target.dataset.sample||target.querySelector('[data-sample]')?'待更新':'已定位';guide.hidden=true
 return target}
 focusNote.textContent='场景说明';guide.hidden=false
 guide.textContent=names[req]+' · '+brief(req,opened)+'。'+(opened===7?'打开「签单确认」后查看。':opened>=16?'请展开关联项目参考，查看使用方信息。':'当前画面未找到可见字段，请结合本次规则查看。')
@@ -274,7 +283,7 @@ if(opened===4&&!lookup('执行单位')){
 if(mobile&&w.dealerState&&w.DEALERS){w.dealerState.active=w.DEALERS[0];w.confirmDealer()}
 if(!mobile&&w.openDealerModal){w.openDealerModal();const box=doc.querySelector('#dealerListTbody input[name=dealerChk]');if(box){box.checked=true;w.confirmDealer()}else w.closeDealerModal?.()}}
 if(opened===0){
-if(!lookup('行业大类'))doc.querySelector('#expandBtn')?.click()
+if(!doc.querySelector('#searchGrid.expanded'))doc.querySelector('#expandBtn')?.click()
 const row=lookup('行业大类')?.parentElement
 if(row&&!doc.getElementById('listDate')){let cp=row.cloneNode(false);cp.innerHTML='<span class="label">预计中标时间</span><input type=date id=listDate style="width:145px;height:31px;border:1px solid #dce1ea;border-radius:4px">';row.after(cp)}
 }
@@ -290,6 +299,16 @@ if(mobile)[...doc.querySelectorAll('button')].find(x=>x.textContent.trim()==='�
 if(req===1&&[1,2,3,4,10,12,14].includes(opened)&&!doc.querySelector('.filing-0107')?.offsetHeight){
 if(mobile&&opened<=4&&w.vals&&w.renderStateExt){w.pstate=w.vals.status='已签单';w.refreshVals?.();w.renderStateExt()}
 else{let st=doc.querySelector('#projectStatus,#m5ProjectStatus,#spProjectStatus,#projectState');if(st){st.value=[...st.options].find(o=>o.textContent.trim()==='已签单')?.value||'已签单';st.dispatchEvent(new w.Event('change',{bubbles:true}))}}}
+if(req===4&&opened>0){
+ const label=lookup('客户类型'),field=label?.nextElementSibling
+ const sel=label?.parentElement.querySelector('select#customerType,select#usageCustomerType,#fi_customerType select')||field?.querySelector('select')||(field?.tagName==='SELECT'?field:null)
+ if(mobile&&opened<=4&&w.vals&&w.refreshVals){w.vals.cust=values[4];w.refreshVals()}
+ else if(sel?.options){let opt=[...sel.options].find(o=>o.text.trim()===values[4]);if(opt)sel.value=opt.value}
+ else if(field&&/^(客户|供应商|设计院|工程商|总包|其他|总部|经销商|代理商|地产公司)$/.test(field.textContent.trim())){
+ const value=[...field.querySelectorAll('*')].reverse().find(v=>v.textContent.trim()===field.textContent.trim())||field
+ value.textContent=values[4];label.dataset.sample='true'
+ }
+}
 const hot=paint()
 if(opened<=3&&hot&&req===2&&hot.type==='date'&&!hot.value)hot.value=values[2]
 if(opened<=3&&req===1&&values[1]==='否'&&hot)hot.querySelector('input[value=否]')?.click()

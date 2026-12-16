@@ -1154,6 +1154,10 @@ function doSubmit(){
 }
 /* 场景（演示） */
 function scene(s){
+  var originalType = new URLSearchParams(location.search).get("customerType");
+  if(originalType==="总部") originalType="总包";
+  if(s!=="new" && CUST_OPTS.includes(originalType)){vals.cust=originalType;refreshVals();}
+  else if(s==="new" && originalType){vals.cust="";refreshVals();}
   document.getElementById("navTitle").textContent=s==="reject"?"驳回重提 · 项目单":"新建工程项目";
   document.getElementById("sceneSel").value=s;
   var nb=document.getElementById("noticeBox");
