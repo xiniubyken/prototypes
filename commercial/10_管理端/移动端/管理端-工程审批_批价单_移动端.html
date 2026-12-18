@@ -415,7 +415,13 @@ const engineering0107 = (() => {
 })();
 
 </script>
-</head>
+<script>
+function planTag(sku){
+ const tags={'SKU-GMV5-10HP':'战斗机','SKU-GJ-120GB':'战斗机','SKU-MLJ-224A1':'非标机','SKU-KFR50LW-5505':'战斗机','SKU-TL-15P':'战斗机','SKU-GRD-72T2':'非标机','SKU-BIND-224A1':'非标机','SKU-BIND-120GB':'战斗机'};
+ return Object.hasOwn(tags,sku)?tags[sku]:'-';
+}
+function actualSku(x){return x.nonstd?(x.bind?x.boundProductSku:''):x.sku}
+</script></head>
 <body>
 <main class="phone">
   <div class="statusbar"><span>9:41</span><span class="status-icons"><span class="signal">▮▮▮</span><span class="wifi">◉</span><span class="battery"></span></span></div>
@@ -658,14 +664,14 @@ const equipData=EQUI.map((x,i)=>({
   point:x.point+'%',
   remark:'',
   nonstd:!!x.nonstd,
-  approve:x.nonstd ? '待绑定商品后填写' : money(x.approve || x.p),
+  approve:x.nonstd ? '-' : money(x.approve || x.p),
   range:x.nonstd ? '--' : (x.range || '¥41,500 ~ ¥48,000'),
   resetPoint:x.nonstd ? '--' : ((x.resetPoint != null ? x.resetPoint : 2.5) + '%'),
   depositRate:(x.depositRate != null ? x.depositRate : 10) + '%',
   /* 【调整 · 2026-10-20】返利比例上限存纯数字：输入框已改 type="number"，带 % 会被浏览器判为非法值而清空 */
   rebateLimit:(x.rebateLimit != null ? x.rebateLimit : ''),
   onlinePrice:x.nonstd ? '' : money(x.onlinePrice || 48000),
-  estimate:x.nonstd ? '待绑定商品后填写' : money(x.estimate || x.p),
+  estimate:x.nonstd ? '-' : money(x.estimate || x.p),
   cate:x.cate || '中央空调'
 }));
 let priceType='regular',selectedStd={},stdMode='browse',currentProductIndex=0,nonStdSeq=1,equipFold=true,certFold=true,attachFold=true,recordAll=true,recordAttachOpen=[false,true,false],cur='审批中',reviewMode='pass';
@@ -700,7 +706,7 @@ function renderStdScreen(){const body=document.getElementById('stdScreenBody'),f
 function confirmStd(){const added=Object.keys(selectedStd);if(!added.length){toast('请先选择商品');return}added.forEach(id=>{const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const sku=String(p.sku||'').trim();if(existingSkuSet().has(sku))return;equipData.push({id:p.id,title:p.name,model:p.model,sku:p.sku,price:money(p.net),qty:selectedStd[id],point:'0.00%',remark:'',nonstd:false,approve:money(p.net),range:'¥41,500 ~ ¥48,000',resetPoint:'2.5%',depositRate:'10%',onlinePrice:'¥48,000',estimate:money(p.net),cate:'中央空调'})});selectedStd={};closeMask('stdMask');renderDetail();toast('已添加商品')}
 function openNonStdForm(){document.getElementById('nonStdBody').innerHTML=`<div class="form-group"><label class="form-label">品类</label><select class="input" id="nonStdCate" style="height:40px"><option>中央空调</option><option>多联机</option><option>新风</option></select></div><div class="form-group"><label class="form-label">商品名称</label><input class="input" id="nonStdName" placeholder="请输入商品名称" style="height:40px;padding:0 12px"></div><div class="form-group"><label class="form-label">型号</label><input class="input" id="nonStdModel" placeholder="请输入型号" style="height:40px;padding:0 12px"></div><div class="form-group"><label class="form-label">SKU编码</label><input class="input" id="nonStdSku" placeholder="请输入SKU编码" style="height:40px;padding:0 12px"></div><div class="form-group"><label class="form-label">商品ID</label><input class="input" id="nonStdId" placeholder="请输入商品ID" style="height:40px;padding:0 12px"></div><div class="form-group"><label class="form-label">申请数量</label><input class="input" id="nonStdQty" type="number" placeholder="0" style="height:40px;padding:0 12px;text-align:right"></div><div class="form-group"><label class="form-label">申请价格</label><input class="input" id="nonStdPrice" type="number" placeholder="0.00" style="height:40px;padding:0 12px;text-align:right"></div><div class="form-group"><label class="form-label">申请点位</label><input class="input" id="nonStdPoint" type="number" placeholder="0%" style="height:40px;padding:0 12px;text-align:right"></div><div class="form-group"><label class="form-label">备注</label><textarea class="input" id="nonStdRemark" placeholder="选填备注" style="min-height:78px;padding:10px 12px"></textarea></div>`;document.getElementById('nonStdMask').classList.add('show');document.getElementById('addMask').classList.remove('show')}
 function closeNonStdForm(){document.getElementById('nonStdMask').classList.remove('show')}
-function confirmNonStd(){const title=(document.getElementById('nonStdName')?.value||'').trim()||'非标商品'+nonStdSeq;const model=(document.getElementById('nonStdModel')?.value||'').trim()||'非标型号';const sku=(document.getElementById('nonStdSku')?.value||'').trim()||('NST-'+String(nonStdSeq).padStart(3,'0'));const itemId=(document.getElementById('nonStdId')?.value||'').trim()||('NID-'+String(nonStdSeq).padStart(3,'0'));const qty=Math.max(1,parseInt(document.getElementById('nonStdQty')?.value,10)||1);const priceVal=(document.getElementById('nonStdPrice')?.value||'');const pointVal=(document.getElementById('nonStdPoint')?.value||'');const remark=(document.getElementById('nonStdRemark')?.value||'').trim();equipData.push({id:itemId,title,model,sku,price:'¥'+(priceVal?Number(priceVal).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}):'0.00'),qty,point:(pointVal?Number(pointVal).toFixed(2):'0.00')+'%',remark,nonstd:true,approve:'待绑定商品后填写',range:'--',resetPoint:'--',depositRate:'10%',onlinePrice:'',estimate:'待绑定商品后填写',cate:(document.getElementById('nonStdCate')?.value||'中央空调')});closeNonStdForm();renderDetail();toast('已添加非标商品')}
+function confirmNonStd(){const title=(document.getElementById('nonStdName')?.value||'').trim()||'非标商品'+nonStdSeq;const model=(document.getElementById('nonStdModel')?.value||'').trim()||'非标型号';const sku=(document.getElementById('nonStdSku')?.value||'').trim()||('NST-'+String(nonStdSeq).padStart(3,'0'));const itemId=(document.getElementById('nonStdId')?.value||'').trim()||('NID-'+String(nonStdSeq).padStart(3,'0'));const qty=Math.max(1,parseInt(document.getElementById('nonStdQty')?.value,10)||1);const priceVal=(document.getElementById('nonStdPrice')?.value||'');const pointVal=(document.getElementById('nonStdPoint')?.value||'');const remark=(document.getElementById('nonStdRemark')?.value||'').trim();equipData.push({id:itemId,title,model,sku,price:'¥'+(priceVal?Number(priceVal).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}):'0.00'),qty,point:(pointVal?Number(pointVal).toFixed(2):'0.00')+'%',remark,nonstd:true,approve:'-',range:'--',resetPoint:'--',depositRate:'10%',onlinePrice:'',estimate:'-',cate:(document.getElementById('nonStdCate')?.value||'中央空调')});closeNonStdForm();renderDetail();toast('已添加非标商品')}
 function toggleEquipFold(){equipFold=!equipFold;renderDetail()}
 function toggleCert(){certFold=!certFold;renderDetail()}
 function toggleAttach(){attachFold=!attachFold;renderDetail()}
@@ -751,7 +757,7 @@ function openAttachView(idx){
 }
 function renderDetail(){
   const equip=equipFold?equipData.slice(0,3):equipData;
-  document.getElementById('equipHost').innerHTML=equip.map((x,i)=>`<div class="equip-wrap"><div class="equip-card batch-equip-card" onclick="openBatchProductDetail(${i})"><div class="prod-img">${IMG}</div><div class="equip-main"><div class="equip-title">${x.nonstd?'<span class="nonstd">非</span>':''}${esc(x.title)}</div><div class="equip-sub">${esc(x.model)}</div><div class="equip-price">申请价格：<b>${esc(x.price)}</b></div></div><div style="position:absolute;right:10px;bottom:12px;color:#999">×${x.qty}</div></div></div>`).join('');
+  document.getElementById('equipHost').innerHTML=equip.map((x,i)=>`<div class="equip-wrap"><div class="equip-card batch-equip-card" onclick="openBatchProductDetail(${i})"><div class="prod-img">${IMG}</div><div class="equip-main"><div class="equip-title">${x.nonstd?'<span class="nonstd">非</span>':''}${esc(x.boundProductName||x.title)}</div><div class="equip-sub">${esc(x.boundProductModel||x.model)}</div><div class="equip-sub">SKU编码　${esc(actualSku(x)||"--")}</div><div class="equip-price">申请价格：<b>${esc(x.price)}</b></div></div><div style="position:absolute;right:10px;bottom:12px;color:#999">×${x.qty}</div></div></div>`).join('');
   document.getElementById('equipFoldBtn').innerHTML=equipFold?'<span>⌄</span>展示全部':'<span>⌃</span>收起';
   document.getElementById('equipSummary').innerHTML=`<div>总数量：<b>28台</b></div><div>总申请金额：<span class="amount">${money(156400)}</span></div>`;
   document.getElementById('certBtn').textContent=certFold?'⌄':'⌃';
@@ -822,13 +828,14 @@ function closeZoom(e){if(e&&e.target!==document.getElementById('zoomWrap'))retur
 let detailIndex=0;
 function openBatchProductDetail(idx){
   currentProductIndex=idx;
-  const item=equipData[idx]||{title:'天丽变频冷暖正1.5匹3级能能能',model:'KFR-35GW/(35512)FNa-B3',sku:'SPU10001001',price:'¥9,999,999',qty:281,point:'20.00%',remark:'备注信息超出回行展示备注信息超出回行展示',nonstd:true,approve:'待绑定商品后填写',range:'--',resetPoint:'--',depositRate:'10%',onlinePrice:'--',estimate:'待绑定商品后填写',cate:'中央空调',id:'NID-001'};
+  const item=equipData[idx]||{title:'天丽变频冷暖正1.5匹3级能能能',model:'KFR-35GW/(35512)FNa-B3',sku:'SPU10001001',price:'¥9,999,999',qty:281,point:'20.00%',remark:'备注信息超出回行展示备注信息超出回行展示',nonstd:true,approve:'-',range:'--',resetPoint:'--',depositRate:'10%',onlinePrice:'--',estimate:'-',cate:'中央空调',id:'NID-001'};
   const isNonStd=!!item.nonstd;
   const standardFields=[
     ['品类',`<input class="pd-input" value="${esc(item.cate||'中央空调')}" readonly>`],
     ['商品名称',`<input class="pd-input" value="${esc(item.title)}" readonly>`],
     ['型号',`<input class="pd-input" value="${esc(item.model)}" readonly>`],
     ['SKU编码',`<input class="pd-input" value="${esc(item.sku)}" readonly>`],
+    ['销售标签',`<div data-col="salesTag">${planTag(actualSku(item))}</div>`],
     ['商品ID',`<input class="pd-input" value="${esc(item.id||'--')}" readonly>`],
     ['申请数量',`<div class="pd-stepper"><button onclick="detailQty(-1)">−</button><input id="detailQty" class="pd-input" value="${esc(item.qty)}"><button onclick="detailQty(1)">＋</button></div>`],
     ['申请价格',`<input class="pd-input" value="${esc(item.price)}">`],
@@ -847,17 +854,18 @@ function openBatchProductDetail(idx){
     ['商品名称',`<input class="pd-input" value="定制机" readonly>`],
     ['型号',`<input class="pd-input" value="${esc(item.model)}">`],
     ['SKU编码',`<div style="color:#8f959e;font-size:15px;line-height:1.5">${esc(item.sku||'--')}</div>`],
+    ['销售标签',`<div data-col="salesTag">${planTag(actualSku(item))}</div>`],
     ['商品ID',`<input class="pd-input" value="${esc(item.id||'--')}" readonly>`],
     ['申请数量',`<div class="pd-stepper"><button onclick="detailQty(-1)">−</button><input id="detailQty" class="pd-input" value="${esc(item.qty)}"><button onclick="detailQty(1)">＋</button></div>`],
     ['申请价格',`<input class="pd-input" value="${esc(item.price)}">`],
     ['申请点位',`<input class="pd-input" value="${esc(item.point)}">`],
-    ['批复价格',`<div style="color:#b4b9c2;font-size:13px;line-height:1.5">${esc('待绑定商品后填写')}</div>`],
+    ['批复价格',`<div style="color:#b4b9c2;font-size:13px;line-height:1.5">${esc('-')}</div>`],
     ['权限区间',`<input class="pd-input" value="--" readonly>`],
     ['批复点位%',`<input class="pd-input" value="${esc(item.resetPoint||'--')}" readonly>`],
     ['定金比例',`<input class="pd-input" value="${esc(item.depositRate||'10%')}">`],
     ['返利比例上限%',`<input class="pd-input pd-rebate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="${item.rebateLimit!=null?esc(item.rebateLimit):''}" placeholder="0~100" oninput="clampRebateRate(this)">`],
     ['网批挂网价',`<input class="pd-input" value="${esc((item.onlinePrice&&item.onlinePrice!=='--')?item.onlinePrice:'')}" placeholder="输入挂网价">`],
-    ['预估价',`<div style="color:#b4b9c2;font-size:13px;line-height:1.5">${esc('待绑定商品后填写')}</div>`],
+    ['预估价',`<div style="color:#b4b9c2;font-size:13px;line-height:1.5">${esc('-')}</div>`],
     ['备注',`<textarea class="pd-ta">${esc(item.remark||'')}</textarea>`]
   ];
   const fields=isNonStd?nonStdFields:standardFields;

@@ -584,7 +584,13 @@ const engineering0107 = (() => {
 })();
 
 </script>
-</head>
+<script>
+function planTag(sku){
+ const tags={'SKU-GMV5-10HP':'战斗机','SKU-GJ-120GB':'战斗机','SKU-MLJ-224A1':'非标机','SKU-KFR50LW-5505':'战斗机','SKU-TL-15P':'战斗机','SKU-GRD-72T2':'非标机','SKU-BIND-224A1':'非标机','SKU-BIND-120GB':'战斗机'};
+ return Object.hasOwn(tags,sku)?tags[sku]:'-';
+}
+function actualSku(x){return x.nonstd?(x.bind?x.boundProductSku:''):x.sku}
+</script></head>
 <body>
 
 <div class="page-root" id="pageRoot">
@@ -681,6 +687,7 @@ const engineering0107 = (() => {
                 <th style="min-width:120px;" data-col="name">商品名称</th>
                 <th style="min-width:90px;" data-col="model">型号</th>
                 <th style="min-width:100px;" data-col="sku">SKU编码</th>
+<th style="min-width:100px" data-col="salesTag">销售标签</th>
                 <th style="min-width:85px;" data-col="id">商品ID</th>
                 <th style="min-width:75px;color:#D32F2F;" data-col="qty">*申请数量</th>
                 <th style="min-width:85px;" data-col="origQty">原申请数量</th>
@@ -1747,7 +1754,7 @@ function renderEquipList() {
       skuHtml = '<span style="color:#1f2329;">' + (eq.boundProductSku || '--') + '</span>';
       idHtml = '<span style="color:#1f2329;">' + (eq.boundProductId || '--') + '</span>';
       effectiveOnlinePrice = eq.boundOnlinePrice || eq.onlinePrice || 0;
-      opHtml = '<a class="btn-bind-link" onclick="openBindModal(\''+eq.seq+'\',this)">更换</a><a onclick="delEquipRow(this)" style="margin-left:6px;">删除</a>';
+      opHtml = '<a onclick="delEquipRow(this)" style="margin-left:6px;">删除</a>';
     } else if(eq.isNonStd) {
       // === 未绑定态（虚拟非标）：品类下拉、名称固定、型号输入框 ===
       var cateOpts = ['中央空调','多联机','新风','冷水机组','精密空调','机房空调'];
@@ -1792,6 +1799,7 @@ function renderEquipList() {
       '<td style="color:#1f2329;" data-col="name">' + nameHtml + '</td>' +
       '<td data-col="model">' + modelHtml + '</td>' +
       '<td style="color:#1f2329;" data-col="sku">' + skuHtml + '</td>' +
+      '<td data-col="salesTag">' + planTag(eq.isNonStd ? (eq.isBound ? eq.boundProductSku : '') : eq.sku) + '</td>' +
       '<td style="color:#1f2329;" data-col="id">' + idHtml + '</td>' +
       '<td data-col="qty"><input class="td-input td-num equip-qty" type="number" value="' + eq.qty + '" min="1" max="9999999" style="width:65px;" data-origqty="' + (eq.origQty || 0) + '" oninput="validateQtyRange(this);compareQtyChange(this,this.dataset.origqty);recalcSummary()" onfocusout="compareQtyChange(this,this.dataset.origqty)"></td>' +
       '<td style="color:#1f2329;" data-col="origQty">' + (eq.origQty || '--') + '</td>' +
@@ -1877,8 +1885,8 @@ function autoCheckChanged() {
 function exportEquipList() {
   var rows = document.querySelectorAll('#pjEquipTbody tr');
   if(rows.length === 0) { alert('设备清单为空，无可导出的数据'); return; }
-  // 导出字段：商品名称、型号、SKU、申请数量
-  var headers = ['商品名称','型号','SKU','申请数量'];
+  // 导出字段：商品名称、型号、SKU、销售标签、申请数量
+  var headers = ['商品名称','型号','SKU','销售标签','申请数量'];
   var csvRows = [headers.join(',')];
   rows.forEach(function(tr){
     var nameEl = tr.querySelector('[data-col="name"]');
@@ -1886,7 +1894,7 @@ function exportEquipList() {
     var skuEl = tr.querySelector('[data-col="sku"]');
     var qtyEl = tr.querySelector('[data-col="qty"] .equip-qty');
     var name = nameEl ? nameEl.textContent.trim() : '';
-    var model = modelEl ? modelEl.textContent.trim() : '';
+    var model = modelEl ? (modelEl.querySelector('.bind-model-real')||modelEl).textContent.trim() : '';
     var sku = skuEl ? skuEl.textContent.trim() : '';
     var qty = qtyEl ? qtyEl.value.trim() : '';
     // 非标行：型号/SKU可能在input里
@@ -1898,7 +1906,8 @@ function exportEquipList() {
       var si = tr.querySelector('[data-col="sku"] input');
       if(si) sku = si.value.trim();
     }
-    csvRows.push([name, model, sku, qty].join(','));
+    var tag=tr.querySelector('[data-col="salesTag"]')?.textContent.trim()||'-';
+    csvRows.push([name,model,sku,tag,qty].map(v=>/[",\r\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v).join(','));
   });
   var csv = csvRows.join('\n');
   var blob = new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8;'});
@@ -1965,6 +1974,7 @@ function addNonStdRow() {
     '<td data-col="name"><span style="color:#1f2329;">定制机</span></td>' +
     '<td data-col="model"><input class="td-input" style="width:85px;" placeholder="输入型号"></td>' +
     '<td data-col="sku" style="color:#8f959e;">--</td>' +
+      '<td data-col="salesTag">' + '-' + '</td>' +
     '<td style="color:#8f959e;" data-col="id">--</td>' +
     '<td data-col="qty"><input class="td-input td-num equip-qty" type="number" value="1" min="1" max="9999999" style="width:65px;" data-origqty="0" oninput="validateQtyRange(this);compareQtyChange(this,this.dataset.origqty);recalcSummary()" onfocusout="compareQtyChange(this,this.dataset.origqty)"></td>' +
     '<td style="color:#1f2329;" data-col="origQty">--</td>' +
@@ -2021,6 +2031,7 @@ var columnConfig = [
   {key:'name',       name:'商品名称',             visible:true},
   {key:'model',      name:'型号',                 visible:true},
   {key:'sku',        name:'SKU编码',              visible:true},
+  {key:'salesTag',name:'销售标签',visible:true},
   {key:'id',         name:'商品ID',               visible:true},
   {key:'qty',        name:'*申请数量',            visible:true},
   {key:'origQty',    name:'原申请数量',            visible:true},
@@ -2055,10 +2066,18 @@ function cfgWidthVal(col) {
   }
   return col.width;
 }
+var defaultEquipColumns=columnConfig.map(c=>c.key),dragIndex,configSnapshot;
 function renderCfgRows(tbody) {
+  tbody.ondragstart=e=>{dragIndex=Number(e.target.closest('tr').dataset.colIdx)};
+  tbody.ondragover=e=>e.preventDefault();
+  tbody.ondrop=e=>{
+    e.preventDefault();const row=e.target.closest('tr');if(!row||dragIndex==null)return;
+    columnConfig.splice(Number(row.dataset.colIdx),0,columnConfig.splice(dragIndex,1)[0]);
+    dragIndex=null;renderCfgRows(tbody);
+  };
   tbody.innerHTML = columnConfig.map(function(col, idx) {
     return '<tr data-col-idx="' + idx + '">' +
-      '<td><span style="cursor:grab;color:#bbb;">&#9776;</span></td>' +
+      '<td><span draggable="true" style="cursor:grab;color:#bbb;">&#9776;</span></td>' +
       '<td>' + (idx+1) + '</td>' +
       '<td>' + col.name + '</td>' +
       '<td style="white-space:nowrap">' +
@@ -2069,7 +2088,7 @@ function renderCfgRows(tbody) {
       '</td></tr>';
   }).join('');
 }
-function openConfig() {
+function openConfig() {configSnapshot=JSON.stringify(columnConfig);
   measureColWidths();
   renderCfgRows(document.getElementById('cfgTableBody'));
   var modal = document.getElementById('configModal');
@@ -2078,16 +2097,17 @@ function openConfig() {
   var inp = document.getElementById('freezeColsInput');
   if (inp) {
     var n = 0;
-    document.querySelectorAll('.col-frozen').forEach(function(){ n++; });
+    document.querySelectorAll('.equip-table thead .col-frozen').forEach(function(){ n++; });
     inp.value = n > 0 ? n.toString() : '0';
     inp.onchange = function() { syncFreezeColumns(); };
     inp.oninput = function() { syncFreezeColumns(); };
   }
 }
-function closeConfig() {
+function closeConfig() {if(configSnapshot){columnConfig=JSON.parse(configSnapshot);configSnapshot=null;}
   document.getElementById('configModal').style.display = 'none';
 }
 function restoreDefaultConfig() {
+  columnConfig.sort((a,b)=>defaultEquipColumns.indexOf(a.key)-defaultEquipColumns.indexOf(b.key));
   columnConfig.forEach(function(col) { col.visible = true; col.width = undefined; });
   measureColWidths();
   renderCfgRows(document.getElementById('cfgTableBody'));
@@ -2109,11 +2129,19 @@ function applyConfig() {
     return;
   }
   syncColumnVisibility();
-  closeConfig();
+  configSnapshot=null;closeConfig();
 }
 
 /* 根据columnConfig同步设备清单table的列显隐 */
 function syncColumnVisibility() {
+  document.querySelectorAll('.equip-table thead tr,#pjEquipTbody tr').forEach(row=>{
+    const cells=new Map([...row.cells].map(c=>[c.dataset.col,c]));
+    for(const col of columnConfig){
+      const cell=cells.get(col.key);if(!cell)continue;
+      if(col.width)cell.style.width=cell.style.minWidth=Number(col.width)+'px';
+      row.appendChild(cell);
+    }
+  });
   var colKeys = columnConfig.map(function(c){ return c.key; });
   columnConfig.forEach(function(col) {
     var ths = document.querySelectorAll('.equip-table thead th[data-col="' + col.key + '"]');
