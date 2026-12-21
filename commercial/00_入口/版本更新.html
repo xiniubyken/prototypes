@@ -118,15 +118,18 @@ const year=$('year'),version=$('version'),historyBtn=$('historyBtn')
 year.innerHTML=catalog.map(y=>'<option value="'+y.year+'">'+y.year+' 年</option>').join('')
 const embedded=parent!==window&&location.search.includes('shell=1')
 if(embedded){$('toIndex').textContent='← 返回首页';$('toIndex').onclick=e=>{e.preventDefault();parent.postMessage({type:'commercial-close-updates'},'*')}}
-async function openYear(y,requested='',pickId='',key=''){
+async function openYear(y,requested='',pickId=''){
  const ticket=++epoch
  year.value=y;let cfg=catalog.find(x=>x.year===y)
  if(!cfg)return
+ const month=cfg.versions.includes(requested)?requested:cfg.versions[0]
+ const snap=versionsFixed.filter(x=>x.y===y&&x.v===month&&x.type==='交付').sort((a,b)=>b.date.localeCompare(a.date))[0]
+ const key=snap?.key||''
  if(!key&&!years[y]){try{await loadScript('迭代/'+y+'.js')}catch(e){alert(e.message);return}}
  if(ticket!==epoch)return
- let choices=versionsFixed.filter(x=>x.y===y),snap=choices.find(x=>x.key===key)
- if(key&&!snap){alert('未登记该快照');return}
- if(snap&&!frozenYears[key]){try{await loadScript('迭代/'+key)}catch(e){alert('快照缺失，无法还原当时版本');year.value=activeYear;version.selectedIndex=[...version.options].findIndex(o=>frozen?o.dataset.key===frozen.meta.key:!o.dataset.key&&o.value===v);return}}
+
+
+ if(snap&&!frozenYears[key]){try{await loadScript('迭代/'+key)}catch(e){alert('快照缺失，无法还原当时版本');year.value=activeYear;version.selectedIndex=[...version.options].findIndex(o=>o.value===v);return}}
  if(ticket!==epoch)return
  if(snap&&!frozenYears[key])throw Error('快照清单不匹配')
  historyBtn.disabled=false
@@ -135,11 +138,11 @@ async function openYear(y,requested='',pickId='',key=''){
  data=annual.items;docs=annual.cards;issues=annual.issues;names=issues.map(x=>x.title);codes=issues.map(x=>x.id);state=issues.map(x=>x.status)
  version.replaceChildren()
  for(let name of cfg.versions)version.add(new Option(name,name))
- for(let x of choices){let o=new Option(x.label,x.v);o.dataset.key=x.key;version.add(o)}
+
  version.hidden=!version.options.length
  v=snap?snap.v:cfg.versions.includes(requested)?requested:cfg.versions[0]||''
- if(snap)version.selectedIndex=cfg.versions.length+choices.indexOf(snap);else version.value=v
- $('phase').textContent=snap?snap.type+'快照':'当前排期'
+ version.value=v
+ $('phase').textContent=snap?'已交付':'当前排期'
 
  r=Math.max(0,codes.indexOf(pickId));d=0;q=filter=''
  historyMode=!cfg.versions.length&&!snap
@@ -147,7 +150,7 @@ async function openYear(y,requested='',pickId='',key=''){
  else{home.hidden=false;archives.hidden=true;historyBtn.textContent='跨年查询';render()}
  scrollTo(0,0)
 }
-function switchVersion(){openYear(activeYear,version.value,'',version.selectedOptions[0].dataset.key||'')}
+function switchVersion(){openYear(activeYear,version.value)}
 async function showHistory(y){for(let cfg of catalog)if(cfg.snaps&&!years[cfg.year])await loadScript('迭代/'+cfg.year+'.js');
  home.hidden=true;archives.hidden=false;historyBtn.textContent='返回当前计划';archiveYear.value=y;past()
 }
@@ -162,11 +165,11 @@ function past(){
  const term=norm(archiveQuery.value.trim())
  const found=searchRows.filter(a=>(archiveYear.value==='all'||a[0]===archiveYear.value)&&norm(a.join(' ')).includes(term))
  const snapshots=Object.entries(years).flatMap(([y,b])=>b.snaps.map(a=>[y,...a])).filter(a=>(archiveYear.value==='all'||a[0]===archiveYear.value)&&norm(a.join(' ')).includes(term))
- let hits=versionsFixed.flatMap(x=>x.issues.map(a=>[x,...a])).filter(([x,id,t])=>(archiveYear.value==='all'||x.y===archiveYear.value)&&norm([x.label,x.y,t,id].join(' ')).includes(term));let html='<h2>'+found.length+' 条记录</h2><div class=matrix><table><tr><th>年度 / 日期</th><th>版本或端型</th><th>需求</th><th>状态或变更内容</th></tr>'+found.map(a=>'<tr><td>'+(a[1]?a[0]:esc(a[3]))+'</td><td>'+esc(a[1]?a[3]:a[4])+'</td><td>'+(a[1]?'<button class=link onclick="jumpTo('+searchRows.indexOf(a)+')">'+esc(a[2])+' →</button>':esc(a[2]))+'</td><td>'+(a[1]?esc(a[5]+' · '+a[4]):docText(a[5]))+'</td></tr>').join('')+'</table></div>'
- if(found.some(a=>!a[1]))html='<p>早期记录仅保留原文，未登记同期原型和 PRD 的记录不提供跳转。</p>'+html;if(hits.length)html='<h2>版本快照</h2>'+hits.map(([x,id,t])=>'<p><button class=link onclick="goFixed('+versionsFixed.indexOf(x)+',&quot;'+id+'&quot;)">'+esc(x.y+' · '+x.label+' / '+t)+' →</button></p>').join('')+html;if(snapshots.length)html+='<h2>交付快照</h2>'+snapshots.map(([y,v,id,sc,end,date,proto,prd])=>'<p>'+esc([y,v,id,sc,end,date].join(' · '))+'　'+[proto,prd].map((l,i)=>l==='-'?'未归档':'<a target=_blank href="'+esc(l)+'">当时'+(i?' PRD':'原型')+' ↗</a>').join('　')+'</p>').join('')
+ let html='<h2>'+found.length+' 条记录</h2><div class=matrix><table><tr><th>年度 / 日期</th><th>版本或端型</th><th>需求</th><th>状态或变更内容</th></tr>'+found.map(a=>'<tr><td>'+(a[1]?a[0]:esc(a[3]))+'</td><td>'+esc(a[1]?a[3]:a[4])+'</td><td>'+(a[1]?'<button class=link onclick="jumpTo('+searchRows.indexOf(a)+')">'+esc(a[2])+' →</button>':esc(a[2]))+'</td><td>'+(a[1]?esc(a[5]+' · '+a[4]):docText(a[5]))+'</td></tr>').join('')+'</table></div>'
+ if(found.some(a=>!a[1]))html='<p>早期记录仅保留原文，未登记同期原型和 PRD 的记录不提供跳转。</p>'+html;if(snapshots.length)html+='<h2>交付快照</h2>'+snapshots.map(([y,v,id,sc,end,date,proto,prd])=>'<p>'+esc([y,v,id,sc,end,date].join(' · '))+'　'+[proto,prd].map((l,i)=>l==='-'?'未归档':'<a target=_blank href="'+esc(l)+'">当时'+(i?' PRD':'原型')+' ↗</a>').join('　')+'</p>').join('')
  archiveBody.innerHTML=html
 }
-function goFixed(n,id){let x=versionsFixed[n];openYear(x.y,x.v,id,x.key)}
+
 function jumpTo(idx){const a=searchRows[idx];openYear(a[0],a[3],a[1])}
 function match(k,i,j){return !!data[i]?.links[j]&&data[i].changes[k]?.v[j]===v}
 function brief(k,i){return data[i].changes[k].desc}
@@ -479,7 +482,7 @@ let path=frozen?frozen.docs[doc.id]:'PRD/'+doc.id+'.html';if(!path)throw Error('
 }
 function syncReview(i,j,k){
 let item=currentDoc(i,j,k),name=names[k]
-$('screenTitle').textContent=(frozen?frozen.meta.label:v)+'  /  '+name
+$('screenTitle').textContent=v+'  /  '+name
 $('changeTitle').textContent=data[i].title
 $('fieldRows').previousElementSibling.querySelector('h3').textContent=frozen?'同期 PRD 规则':'本版 PRD 规则';$('context').textContent=activeYear+' · '+v+'　/　'+data[i].role+' · '+(j?'移动端':'PC')
 $('fullText').dataset.src=item.link
@@ -563,5 +566,5 @@ draw()
 
 
 
-if(location.hash==='#SY-SALES')openYear('2027','New 1月','SY-SALES');else openYear(latest)
+if(location.hash==='#SY-SALES')openYear('2027','1月-需求','SY-SALES');else openYear(latest)
 </script></html>
