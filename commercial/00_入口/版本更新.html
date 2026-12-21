@@ -33,15 +33,51 @@
 @media(max-width:1080px){.panes{grid-template-columns:minmax(0,1fr) 165px}.panes.solo{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.panes{display:block}.pane.mob{margin-top:12px}}
 
 #part .fieldRules{margin:18px 0 12px;border-top:1px solid #dce5f1;padding-top:15px}#part .fieldRules h2{font-size:15px;margin:0 0 8px}#part .fieldGroup{padding:10px 14px;background:#f5f8fc;border-radius:6px;margin-bottom:8px}#part .fieldGroup strong{display:block;color:#174e97}#part .fieldGroup ol{margin:6px 0 0;padding-left:23px;line-height:1.8}#part .fieldGroup li{margin:2px 0}#part .fieldGroup small{font-size:13px;color:#496381;margin-left:10px;font-weight:400}#part .fieldRules h2 small{font-size:12px;color:#61738a;margin-left:10px;font-weight:400}
+</style><style>#changeInfo.sales>:not(.meta,#notes){display:none}
+#changeInfo.sales .meta{z-index:2;padding-top:16px}
+#changeInfo.sales #changeTitle{margin:8px 0 12px;font-size:20px}
+#notes{color:#172e4e;font-size:14px;line-height:1.65}
+#notes .intro{margin:16px 0 13px;color:#425779}
+#notes .lead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}
+#notes .lead b{font-size:16px}
+#notes small{font-size:12px;color:#647997}
+#notes .point{display:flex;text-align:left;width:100%;align-items:flex-start;gap:12px;padding:13px 12px;margin:6px 0;border-radius:9px;border:1px solid transparent;background:white;color:inherit;white-space:normal;line-height:1.65;font-size:14px;cursor:pointer}
+#notes .point:hover{background:#f5f8fd}
+#notes .point.selected{background:#eff6ff;border-color:#b5d2ff}
+#notes .num{display:grid;place-items:center;flex:none;border-radius:50%;width:24px;height:24px;background:#1060ec;color:white;font-weight:700}
+#notes .bodytext{display:block;color:#475e7c;margin-top:3px}
+#notes .point b{font-size:15px}
+#notes .selected b{color:#1057c5}
+#notes .qa{border-top:1px solid #dee7f3;margin-top:12px;padding-top:14px}
+#notes summary{cursor:pointer;padding:9px 0;font-weight:600;color:#203e66}
+#notes details p{margin:0 0 8px;color:#475e7c}
+#notes .refs{margin-top:16px;padding:12px 0;border-top:1px solid #dee7f3;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#notes a{color:#125ecf;text-decoration:none}
+#notes .feedback{color:#965008}
+#prototypeStage{position:relative}
+#pointJump{border-radius:50%;color:white;background:#1060ec;font-weight:700;width:25px;height:25px;padding:0;border:0}#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#pins .outline{position:absolute;box-sizing:border-box;border:2px solid #1464f5;border-radius:5px;background:#1165ff06}
+#pins .outline.sel{box-shadow:0 0 0 3px #1765ff26;background:#1765ff10}
+#pins button{position:absolute;pointer-events:auto;border:3px solid white;background:#1060ec;color:white;border-radius:50%;padding:0;width:31px;height:31px;box-shadow:0 2px 7px #15396842;font:bold 16px Arial;z-index:1;cursor:pointer;display:grid;place-items:center}
+#pins button:hover,#pins .sel button{background:#004fdf;box-shadow:0 0 0 3px #1060ec2b,0 3px 7px #18377142}
+#pins .stem{position:absolute;background:#1060ec;width:2px;height:15px;left:50%;bottom:100%}
+@media(max-width:899px){#notes .lead{margin-top:10px}#notes .point{padding:8px}}
+#notes{border:0;padding:0;box-shadow:none;margin:0}
+#notes .point b{display:block;float:none;padding:0;margin:0;background:none;position:static;text-align:left}
+#notes .point>span:last-child{flex:1;min-width:0;text-align:left}
+#notes .point{align-items:flex-start;justify-content:flex-start}
+#tools .reviewActions{margin-left:auto;display:flex;gap:12px;align-items:center;white-space:nowrap}
+#tools .reviewActions [hidden]{display:none!important}
+@media(max-width:600px){#tools .reviewActions{gap:6px;font-size:12px}#tools{gap:5px}}
 </style>
 <style>
 [hidden]{display:none!important}nav{gap:18px;flex-wrap:wrap}nav strong{color:#145fc8}nav a{margin-left:auto}nav small{margin:0}nav button{border:0}.bar{margin:14px 0}.layout{grid-template-columns:244px minmax(0,1fr)}section{position:sticky;top:12px;align-self:start}section button{font-size:15px}section button small{margin:5px 0 0;font-weight:400}article{padding:18px 20px}aside{line-height:1.8}.bar .tabs button{padding:6px 13px}.bar select{font-size:15px}.pill{background:#edf5ff;color:#175bc0;border-radius:5px;padding:4px 8px;font-size:13px}.preview{margin-top:10px}.panes{grid-template-columns:minmax(0,1fr) 188px}.demoCtl{margin-bottom:6px}.canvas iframe{position:absolute}h2{margin-top:20px}.matrix{margin-top:12px}.matrix td:first-child{min-width:200px;white-space:normal}#sceneQ{font-size:14px;padding:6px 10px;width:182px}.screen{position:fixed;inset:0;z-index:30;background:#edf2f8;display:flex;flex-direction:column}.screen iframe{width:100%;flex:1;border:0;min-height:0;background:white}.screen iframe.narrow{max-width:430px;align-self:center}.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:white;border-bottom:1px solid #dde5ef;padding:10px 16px;font-size:14px}.top button{padding:6px 10px}.top #focusNote{margin-left:auto}.top b{font-size:15px}#focusNote{color:#91510e}#popup{max-width:780px;width:94vw;max-height:85vh;overflow:auto}#part{line-height:1.9}#part p{padding:10px 0;border-bottom:1px solid #edf1f6}#part a{margin-right:18px}#archives td{white-space:normal;vertical-align:top}#archives td:first-child{min-width:105px}#archives td:nth-child(3){min-width:142px}#archives td:last-child{min-width:260px}#archives td{line-height:1.8}button.primary:hover{background:#105ec6;color:white}#archiveQuery{width:280px}#archives{margin-top:20px}#list .quiet{color:#77869b;border-top:1px solid #e2e9f2;margin-top:16px}.secondary{color:#456583;font-size:14px}.headActions{display:flex;align-items:center;gap:14px}.wideTitle{margin:12px 0}.offnote{padding:16px;color:#64748b}.cardTag{color:#bc2737;font-size:13px}.matrix button.link{font-size:14px}#panel .primary{font-size:14px}#tools{position:sticky;top:0;background:#fff;z-index:3}.layout{align-items:start}#screenTitle{max-width:45vw}#guide{padding:9px 16px;background:#fff6e2;color:#825315;font-size:14px}
 @media(max-width:930px){.layout{display:block}section{position:static}nav a{margin-left:0}.bar{gap:8px}.top #focusNote{margin:0}section button{width:auto}#list .quiet{margin:0;border:0}}@media(max-width:740px){.panes{display:block}.headActions{flex-wrap:wrap}section button{padding:8px}article{padding:12px}nav{gap:8px}.top{gap:5px}.top #screenTitle{max-width:100%}.bar .tabs button{padding:6px}nav span{display:inline}}
 </style>
-<style>main{padding-bottom:26px}.bar .flex strong{font-size:16px;letter-spacing:.2px}nav a{margin-left:auto}#tools #focusNote{color:#61738a}.preview .demoCtl{gap:9px}</style><header><nav><strong>商用工程</strong><span>版本更新</span><button class=link id=historyBtn onclick="toggleHistory()">跨年查询</button><a id=toIndex href="index.html">← 统一入口</a></nav></header>
+<style>main{padding-bottom:26px}.bar .flex strong{font-size:16px;letter-spacing:.2px}nav a{margin-left:auto}#tools #focusNote{color:#61738a}.preview .demoCtl{gap:9px}</style><header><nav><strong>商用工程</strong><span>版本更新</span><button class=link id=historyBtn onclick="toggleHistory()">跨年查询</button><a id=toIndex href="index.html">← 首页</a></nav></header>
 <main>
 <div id=home>
-<div class=bar><div class=flex><b>当前排期</b><select id=year aria-label="年度" onchange="openYear(this.value)"></select><select id=version aria-label="版本" onchange="switchVersion()"></select><div class=tabs id=devices></div></div><small id=totals></small></div>
+<div class=bar><div class=flex><b id="phase">当前排期</b><select id=year aria-label="年度" onchange="openYear(this.value)"></select><select id=version aria-label="版本" onchange="switchVersion()"></select><div class=tabs id=devices></div></div><small id=totals></small></div>
 <div class=layout><section id=list></section><article id=panel></article></div>
 </div>
 <article id=archives hidden><div class=line><h1>迭代记录</h1><select id=archiveYear aria-label="查询年份" onchange="past()"></select><input id=archiveQuery type=search placeholder="搜索日期、需求或页面" oninput="past()"></div><div id=archiveBody></div></article>
@@ -49,39 +85,68 @@
 </main>
 <dialog id=pop aria-labelledby="cap" closedby="any"><div class=line><h1 id=cap></h1><button onclick="pop.close()">关闭 ×</button></div><div id=inside></div></dialog>
 <dialog id=popup><div class=line><h1 id=topic></h1><button onclick="popup.close()">关闭 ×</button></div><div id=part></div></dialog>
-<div id=screen class=screen hidden><div id=tools class=top><button class=primary onclick="back()">← 返回迭代页</button><b id=screenTitle></b><select id=revision aria-label=本页需求 onchange="switchReq(+this.value)"></select><div id=views class=tabs></div><small id=focusNote></small><button id=mark onclick="toggleMark()">隐藏标注</button><button id=jump onclick="locate()">定位改动</button><button onclick="prd(opened)">PRD</button><a id=current target=_blank>现行原型 ↗</a></div><div id=guide hidden></div><iframe title="原型预览" id=form></iframe></div>
-<script src="迭代/目录.js"></script><script>
+<div id=screen class=screen hidden><div id=tools class=top><button class=primary onclick="back()">← 返回迭代页</button><b id=screenTitle></b><div id=views class=tabs></div><small id=focusNote></small><button id=jump onclick="locate()">定位改动</button><div class="reviewActions"><div class="tabs"><button data-view="proto" onclick="changeMode('proto')">原型</button><button data-view="pair" onclick="changeMode('pair')">原型与 PRD</button><button data-view="doc" onclick="changeMode('doc')">PRD</button></div></div></div><style>
+#reviewLayout{display:flex;flex:1;min-height:0}#prototypeStage{display:flex;flex-direction:column;min-width:0;flex:1;min-height:0}
+#reviewLayout[data-mode=pair] #prototypeStage{flex:0 0 var(--w,60%)}
+#reviewLayout.moving iframe{pointer-events:none}#reviewSplit{padding:0;border:0;border-radius:0;width:10px;cursor:col-resize;background:#d9e4f1;touch-action:none}
+#reviewSplit:hover{background:#8dbafb}#changeInfo{min-width:0;flex:1;overflow:auto;background:white;padding:0 22px 20px}
+#changeInfo .meta{background:white;padding:18px 0 12px;position:sticky;top:0;border-bottom:1px solid #dce5ee}
+#changeTitle{font-size:19px;margin:6px 0}#changeInfo h3{font-size:15px;margin:18px 0 8px}#changeRows{background:#edf5ff;padding:13px 15px;border-radius:8px}#changeRows li{margin:5px 0}
+#fieldRows p{white-space:pre-line;font-size:14px;line-height:1.8;overflow-wrap:anywhere;margin:8px 0 14px}#fieldRows a,#fullLink{color:#145fce;font-size:14px;text-decoration:none}.origin{background:#f3f6fa;padding:10px;color:#466584}#tools{gap:8px}#tools button,#tools select{font-size:13px;padding:6px 10px}#tools #screenTitle{font-size:14px}#tools #focusNote{display:none}
+#matrix .reviewBtn{display:block;white-space:nowrap;margin:5px auto;color:#125cc3;background:#eaf3ff;border:1px solid #bad9ff;padding:5px 8px;font-size:13px}
+#reviewLayout [hidden]{display:none!important}#sceneLabel{font-size:13px;color:#4c6582}#changeInfo button:disabled{opacity:.42;cursor:default}
+@media(max-width:899px){#reviewLayout{flex-direction:column}#reviewLayout[data-mode=pair] #prototypeStage{flex-basis:var(--h,44%)}#reviewSplit{width:100%;height:9px;cursor:row-resize}#changeInfo{padding:0 14px 16px}#tools{padding:6px}#changeInfo .meta{position:static}#tools button,#tools select{font-size:12px;padding:4px 7px}}
+</style>
+<div id="reviewLayout" data-mode="pair">
+<div id="prototypeStage"><div id=guide hidden></div><iframe title="原型预览" id=form></iframe></div>
+<button id="reviewSplit" aria-label="拖动调整对照宽度"></button>
+<div id="changeInfo"><div class="meta"><small id="context"></small><h2 id="changeTitle"></h2><div class="line"><button id="before">← 上一场景</button><small id="turn"></small><button id="after">下一场景 →</button></div></div>
+<h3><button id="pointJump" aria-label="定位本次改动" onclick="selectNote(0,false)">1</button> 本次改动与验收</h3><div id="changeRows"></div>
+<div class="line"><h3>现行 PRD 规则</h3><a id="fullLink" target="_blank" rel="noopener">完整文档 ↗</a></div><div id="fieldRows"></div>
+</div><iframe id="fullText" title="场景对应 PRD" hidden></iframe></div></div>
+<style>#routePane{position:fixed;inset:0;background:#edf2f8;z-index:10000}#routePane[hidden],.routeLayer[hidden]{display:none}.routeLayer{display:flex;flex-direction:column;height:100%}.routeLayer>div{display:flex;align-items:center;background:white;padding:10px 16px;gap:18px;border-bottom:1px solid #dae1ec;font-weight:600}.routeLayer>p{margin:30px auto}.routeLayer iframe{border:0;flex:1;min-height:0;width:100%;background:white}.routeLayer iframe.narrow{max-width:430px;margin:auto}</style><div id="routePane" hidden></div><script src="迭代/目录.js"></script><script>
 
 const $=x=>document.getElementById(x),el=$,esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),docText=x=>esc(x).replace(/&lt;br\s*\/?&gt;/gi,'<br>').replace(/^(<br>)+/,'')
 let r=0,d=0,q='',filter='',opened=-1,mobile=0,show=true,observer,req=0,which={value:''}
 const form=$('form'),pop=$('pop'),inside=$('inside'),cap=$('cap')
 
 
-window.pageCache={};window.years={}
+window.pageCache={};window.years={};window.frozenYears={};let frozen=null
 const loadScript=src=>new Promise((resolve,reject)=>{let tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=()=>reject(new Error('未找到 '+src));document.head.append(tag)})
 let names=[],state=[],codes=[],docs=[],data=[],issues=[],historyMode=false,epoch=0,activeYear='',v='',latest=catalog.find(y=>y.versions.length)?.year||catalog[0].year
 const year=$('year'),version=$('version'),historyBtn=$('historyBtn')
 year.innerHTML=catalog.map(y=>'<option value="'+y.year+'">'+y.year+' 年</option>').join('')
 const embedded=parent!==window&&location.search.includes('shell=1')
-if(embedded){$('toIndex').textContent='← 返回原页面';$('toIndex').onclick=e=>{e.preventDefault();parent.postMessage({type:'commercial-close-updates'},'*')}}
-async function openYear(y,requested='',pickId=''){
+if(embedded){$('toIndex').textContent='← 返回首页';$('toIndex').onclick=e=>{e.preventDefault();parent.postMessage({type:'commercial-close-updates'},'*')}}
+async function openYear(y,requested='',pickId='',key=''){
  const ticket=++epoch
  year.value=y;let cfg=catalog.find(x=>x.year===y)
  if(!cfg)return
- if(!years[y]){try{await loadScript('迭代/'+y+'.js')}catch(e){alert(e.message);return}}
+ if(!key&&!years[y]){try{await loadScript('迭代/'+y+'.js')}catch(e){alert(e.message);return}}
  if(ticket!==epoch)return
- activeYear=y;let annual=years[y]
+ let choices=versionsFixed.filter(x=>x.y===y),snap=choices.find(x=>x.key===key)
+ if(key&&!snap){alert('未登记该快照');return}
+ if(snap&&!frozenYears[key]){try{await loadScript('迭代/'+key)}catch(e){alert('快照缺失，无法还原当时版本');year.value=activeYear;version.selectedIndex=[...version.options].findIndex(o=>frozen?o.dataset.key===frozen.meta.key:!o.dataset.key&&o.value===v);return}}
+ if(ticket!==epoch)return
+ if(snap&&!frozenYears[key])throw Error('快照清单不匹配')
+ activeYear=y;frozen=snap?frozenYears[key]:null;if(frozen)frozen.meta.key=key
+ let annual=frozen?frozen.annual:years[y]
  data=annual.items;docs=annual.cards;issues=annual.issues;names=issues.map(x=>x.title);codes=issues.map(x=>x.id);state=issues.map(x=>x.status)
- version.innerHTML=cfg.versions.map(x=>'<option>'+esc(x)+'</option>').join('')
- version.hidden=!cfg.versions.length
- v=version.value=cfg.versions.includes(requested)?requested:cfg.versions[0]||''
+ version.replaceChildren()
+ for(let name of cfg.versions)version.add(new Option(name,name))
+ for(let x of choices){let o=new Option(x.label,x.v);o.dataset.key=x.key;version.add(o)}
+ version.hidden=!version.options.length
+ v=snap?snap.v:cfg.versions.includes(requested)?requested:cfg.versions[0]||''
+ if(snap)version.selectedIndex=cfg.versions.length+choices.indexOf(snap);else version.value=v
+ $('phase').textContent=snap?snap.type+'快照':'当前排期'
+
  r=Math.max(0,codes.indexOf(pickId));d=0;q=filter=''
- historyMode=!cfg.versions.length
+ historyMode=!cfg.versions.length&&!snap
  if(historyMode){archiveQuery.value='';showHistory(y)}
  else{home.hidden=false;archives.hidden=true;historyBtn.textContent='跨年查询';render()}
  scrollTo(0,0)
 }
-function switchVersion(){openYear(activeYear,version.value)}
+function switchVersion(){openYear(activeYear,version.value,'',version.selectedOptions[0].dataset.key||'')}
 async function showHistory(y){for(let cfg of catalog)if(cfg.snaps&&!years[cfg.year])await loadScript('迭代/'+cfg.year+'.js');
  home.hidden=true;archives.hidden=false;historyBtn.textContent='返回当前计划';archiveYear.value=y;past()
 }
@@ -96,10 +161,11 @@ function past(){
  const term=norm(archiveQuery.value.trim())
  const found=searchRows.filter(a=>(archiveYear.value==='all'||a[0]===archiveYear.value)&&norm(a.join(' ')).includes(term))
  const snapshots=Object.entries(years).flatMap(([y,b])=>b.snaps.map(a=>[y,...a])).filter(a=>(archiveYear.value==='all'||a[0]===archiveYear.value)&&norm(a.join(' ')).includes(term))
- let html='<h2>'+found.length+' 条记录</h2><div class=matrix><table><tr><th>年度 / 日期</th><th>版本或端型</th><th>需求</th><th>状态或变更内容</th></tr>'+found.map(a=>'<tr><td>'+(a[1]?a[0]:esc(a[3]))+'</td><td>'+esc(a[1]?a[3]:a[4])+'</td><td>'+(a[1]?'<button class=link onclick="jumpTo('+searchRows.indexOf(a)+')">'+esc(a[2])+' →</button>':esc(a[2]))+'</td><td>'+(a[1]?esc(a[5]+' · '+a[4]):docText(a[5]))+'</td></tr>').join('')+'</table></div>'
- if(snapshots.length)html+='<h2>交付快照</h2>'+snapshots.map(([y,v,id,sc,end,date,proto,prd])=>'<p>'+esc([y,v,id,sc,end,date].join(' · '))+'　'+[proto,prd].map((l,i)=>l==='-'?'未归档':'<a target=_blank href="'+esc(l)+'">当时'+(i?' PRD':'原型')+' ↗</a>').join('　')+'</p>').join('')
+ let hits=versionsFixed.flatMap(x=>x.issues.map(a=>[x,...a])).filter(([x,id,t])=>(archiveYear.value==='all'||x.y===archiveYear.value)&&norm([x.label,x.y,t,id].join(' ')).includes(term));let html='<h2>'+found.length+' 条记录</h2><div class=matrix><table><tr><th>年度 / 日期</th><th>版本或端型</th><th>需求</th><th>状态或变更内容</th></tr>'+found.map(a=>'<tr><td>'+(a[1]?a[0]:esc(a[3]))+'</td><td>'+esc(a[1]?a[3]:a[4])+'</td><td>'+(a[1]?'<button class=link onclick="jumpTo('+searchRows.indexOf(a)+')">'+esc(a[2])+' →</button>':esc(a[2]))+'</td><td>'+(a[1]?esc(a[5]+' · '+a[4]):docText(a[5]))+'</td></tr>').join('')+'</table></div>'
+ if(found.some(a=>!a[1]))html='<p>早期记录仅保留原文，未登记同期原型和 PRD 的记录不提供跳转。</p>'+html;if(hits.length)html='<h2>版本快照</h2>'+hits.map(([x,id,t])=>'<p><button class=link onclick="goFixed('+versionsFixed.indexOf(x)+',&quot;'+id+'&quot;)">'+esc(x.y+' · '+x.label+' / '+t)+' →</button></p>').join('')+html;if(snapshots.length)html+='<h2>交付快照</h2>'+snapshots.map(([y,v,id,sc,end,date,proto,prd])=>'<p>'+esc([y,v,id,sc,end,date].join(' · '))+'　'+[proto,prd].map((l,i)=>l==='-'?'未归档':'<a target=_blank href="'+esc(l)+'">当时'+(i?' PRD':'原型')+' ↗</a>').join('　')+'</p>').join('')
  archiveBody.innerHTML=html
 }
+function goFixed(n,id){let x=versionsFixed[n];openYear(x.y,x.v,id,x.key)}
 function jumpTo(idx){const a=searchRows[idx];openYear(a[0],a[3],a[1])}
 function match(k,i,j){return !!data[i]?.links[j]&&data[i].changes[k]?.v[j]===v}
 function brief(k,i){return data[i].changes[k].desc}
@@ -179,49 +245,121 @@ $('qry').value=q;if(focus)$('qry').focus()
 if(!keys.length){panel.innerHTML='<div class=offnote>当前筛选下没有匹配的需求。 <button onclick="switchD(0)">清除筛选</button></div>';return}
 if(paused.includes(r)){panel.innerHTML='<h1>'+esc(names[r])+'　<small>暂缓</small></h1><p class=offnote>'+esc(state[r])+'</p>';return}
 let i=rows(r)[0],j=d?d-1:match(r,i,0)?0:1
-panel.innerHTML='<div class=line><h1>'+names[r]+'</h1><div class=headActions><button id=launch class=primary onclick="launch('+i+','+j+')">定位到原型 →</button></div></div><div class=line><aside>'+(codes[r]==='SY-SALES'?'管理端　›　工程批价审批 / 二次批价审批　›　设备清单':'用户端　›　新建工程项目单　›　使用方信息')+''+(r===1?'　›　已签单':'')+'</aside><small><span class=cardTag>红框为改动项</span>'+(r<2?' · 橙框为联动项':'')+'</small></div>'+inlineDemo()+'<div class=line style="margin-top:17px"><h2 style="margin:0" id=scTitle></h2><input type=search id=sceneQ placeholder="搜索场景或验收内容" oninput="filter=this.value;table()"></div><div id=matrix class=matrix></div>'
+panel.innerHTML='<div class=line><h1>'+names[r]+'</h1><div class=headActions><button id=launch class=primary onclick="compare('+i+','+j+')">对照本次改动 →</button></div></div><div class=line><aside>'+(codes[r]==='SY-SALES'?'管理端　›　工程批价审批 / 二次批价审批　›　设备清单':'用户端　›　新建工程项目单　›　使用方信息')+''+(r===1?'　›　已签单':'')+'</aside><small><span class=cardTag>红框为改动项</span>'+(r<2?' · 橙框为联动项':'')+'</small></div>'+inlineDemo()+'<div class=line style="margin-top:17px"><h2 style="margin:0" id=scTitle></h2><input type=search id=sceneQ placeholder="搜索场景或验收内容" oninput="filter=this.value;table()"></div><div id=matrix class=matrix></div>'
 $('sceneQ').value=filter;table();mount(panel)
 }
 function table(){
 let ids=rows(r).filter(i=>(data[i].role+data[i].title+checksFor(r,i).join(' ')).includes(filter.trim()))
-scTitle.textContent='涉及页面场景（'+ids.length+'）'
+const start=$('launch');start.disabled=!ids.length;start.onclick=()=>{if(ids.length)compare(ids[0],d?d-1:match(r,ids[0],0)?0:1)};scTitle.textContent='涉及页面场景（'+ids.length+'）'
 const ends=[0,1].filter(j=>!d||d===j+1),labels=['PC','移动端']
 const head='<thead><tr><th>页面与场景</th><th>本次改动与验收</th>'+ends.map(j=>'<th>'+labels[j]+'</th>').join('')+'<th>文档</th></tr></thead>'
 const body=ids.map(i=>{
   const page='<td><span class="role">'+esc(data[i].role)+'</span><strong>'+esc(data[i].title)+'</strong></td>'
   const actions=ends.map(j=>match(r,i,j)?
-    '<td><button class="link" onclick="launch('+i+','+j+')"><span class="compactDevice">'+labels[j]+' 原型</span><span class="deviceAction">查看原型</span> →</button></td>':
+    '<td><button class="link" onclick="compare('+i+','+j+',&quot;proto&quot;)"><span class="compactDevice">'+labels[j]+' 原型</span><span class="deviceAction">查看原型</span> →</button><button class="reviewBtn" onclick="compare('+i+','+j+')">原型与 PRD</button></td>':
     '<td><span class="compactDevice">'+labels[j]+' </span>'+(data[i].links[j]?'本版不涉及':'—')+'</td>').join('')
-  return '<tr>'+page+'<td>'+checklist(r,i)+'</td>'+actions+'<td><button class="link" onclick="prd('+i+')">'+(data[i].ref?'查看参照':'查看 PRD')+'</button></td></tr>'
+  return '<tr>'+page+'<td>'+checklist(r,i)+'</td>'+actions+'<td><button class="link" onclick="compare('+i+','+ends.find(j=>match(r,i,j))+',&quot;doc&quot;)">'+(data[i].ref?'查看参照':'查看 PRD')+'</button></td></tr>'
 }).join('')
 matrix.innerHTML='<table>'+head+'<tbody>'+body+'</tbody></table>'+(!ids.length?'<div class=offnote>未找到对应场景</div>':'')
 }
 function popupText(t,h){topic.textContent=t;part.innerHTML=h;popup.showModal()}
-function prd(i){
-const k=opened<0?r:req,x=data[i],office=x.wps[opened<0?(d===2?1:0):mobile]||x.wps[0]
-const fields=x.summary.map(t=>t.split('|').slice(1,4).map(c=>c.trim())).filter(t=>t[0]?.replace(/^--/,'')===names[k]).filter(t=>codes[k]!=='SY-FILE'||!x.title.startsWith('工程单详情')||(x.title.endsWith('签单确认')?t[1]==='单选':t[1]==='文本'))
-const groups=fields.map(([name,ctrl,rules])=>{
-let lines=rules.split(/<br\s*\/?>/i).map(v=>v.replace(/^\s*(?:\d+、|[①-⑩])\s*/,'')).filter(Boolean)
-let section=fields.length>1?(ctrl==='文本'?'数据列表':'搜索栏')+' · ':''
-return '<div class=fieldGroup><strong>'+esc(section+names[k])+'<small>'+esc(ctrl)+'</small></strong><ol>'+lines.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol></div>'
-}).join('')
-popupText(x.title+' · '+names[k],'<b>本次改动与验收</b>'+checklist(k,i)+'<section class=fieldRules><h2>'+(x.ref?'查看页字段规则':'PRD 字段规则')+'<small>按最新确认的需求整理</small></h2>'+(groups||'当前文档尚未收录此字段。')+'</section>'+(office?'<a target=_blank rel=noopener href="'+esc(office)+'">打开 WPS 文档 ↗</a>':''))
+// 在当前端型的预览内导航。原场景 iframe 保持挂载，返回不重置表单。
+const routeStack=[]
+let routeTicket=0
+function prepareScene(source,url){
+ const u=new URL(url,document.baseURI)
+ const file=decodeURIComponent(u.pathname.split('/').pop())
+ const attrs=' data-scene-file="'+esc(file)+'" data-scene-search="'+esc(u.search)+'"'
+ const loader='<script src="'+esc(new URL(frozen?.navigation||'页面跳转.js',document.baseURI).href)+'"'+attrs+'><\/script>'
+ return source.replace(/<\/body>/i,()=>loader+'</body>').replaceAll('history.back()', 'window.__iterationBack()').replace(/<head\b[^>]*>/i,h=>h+'<script>window.__iterationBack=()=>parent.postMessage({type:"iteration-back"},"*")<\/script>')
 }
-function back(){loadId++;observer?.disconnect();$('screen').hidden=true;document.body.style.overflow='';form.removeAttribute('srcdoc');form.onload=null;opened=-1}
-function toggleMark(){show=!show;if(show)locate();else paint()}
-function switchReq(k){launch(opened,mobile,k)}
-async function launch(i,j,k=r){
+function popRoute(){
+ routeTicket++
+ const item=routeStack.pop()
+ if(!item){back();return}
+ item.remove()
+ if(!routeStack.length){$('routePane').hidden=true;return}
+ routeStack.at(-1).hidden=false
+}
+function clearRoutes(){
+ routeTicket++
+ for(const item of routeStack.splice(0))item.remove()
+ $('routePane').hidden=true
+}
+function pushRoute(title){
+ let layer=document.createElement('div')
+ layer.className='routeLayer'
+ const bar=document.createElement('div'),button=document.createElement('button')
+ button.textContent='← 返回上一步';button.onclick=popRoute
+ bar.append(button,document.createTextNode(title))
+ layer.append(bar);routeStack.at(-1)?.setAttribute('hidden','')
+ $('routePane').append(layer);$('routePane').hidden=false;routeStack.push(layer)
+ return layer
+}
+function unavailable(label){
+ const msg=document.createElement('p')
+ msg.textContent=frozen?'此快照未保存该页面，无法还原当时的内容。':'页面资源未能加载，请返回重试。'
+ pushRoute(label).append(msg)
+}
+window.addEventListener('message',async event=>{
+ if($('screen').hidden)return
+ const top=routeStack.at(-1)
+ const current=top?top.querySelector('iframe'):form
+ if(!current||current.contentWindow!==event.source)return
+ const {type,file,context}=event.data||{}
+ if(type==='iteration-back'){popRoute();return}
+ if(type!=='iteration-route'||typeof file!=='string'||!/^((移动端\/)?(管理端|用户端)-[^/\\]+\.html)$/.test(file))return
+ const filename=file.split('/').pop(),title=filename.replace(/(_移动端)?\.html$/,'')
+ const ticket=++routeTicket
+ const params=new URLSearchParams(context||{})
+ const source=data.find(row=>row.links[mobile]&&decodeURIComponent(row.links[mobile].split(/[?#]/)[0].split('/').pop())===filename)
+ const id=source?.ids[mobile]
+ if(frozen&&(!id||!frozen.pages[id]))return unavailable(title)
+ let url=new URL((file.startsWith('移动端/')?'../'+(filename.startsWith('用户端-')?'20_用户端/':'10_管理端/')+'移动端/':'../'+(filename.startsWith('用户端-')?'20_用户端/':'10_管理端/')+'PC/')+filename,document.baseURI)
+ url.search=params
+ if(frozen&&!pageCache[id]){
+  try{await loadScript('迭代/原型/'+id+'.js')}catch{}
+  if(ticket!==routeTicket)return
+  if(!pageCache[id])return unavailable(title)
+ }
+ const layer=pushRoute(title),next=document.createElement('iframe')
+ next.title=title
+ next.className=mobile?'narrow':''
+ if(frozen){
+  let html=pageCache[id].replace('__ORIGINAL__',new URL(frozen.pages[id],document.baseURI).href)
+  html=html.replaceAll('history.replaceState(', 'void(').replaceAll('new URLSearchParams(location.search)','new URLSearchParams('+JSON.stringify(url.search)+')')
+  next.srcdoc=prepareScene(html,url.href)
+ }else{
+  url.searchParams.set('systemEmbed','1')
+  url.searchParams.set('fromPage','1')
+  next.src=url.href
+ }
+ layer.append(next)
+})
+window.addEventListener('message',e=>{
+ if(!routeStack.length||routeStack.at(-1).querySelector('iframe')?.contentWindow!==e.source||e.data?.type!=='commercial-page'||frozen)return
+ if(e.data.back){popRoute();return}
+ const route=e.data.route
+ if(typeof route!=='string'||!route.startsWith('page:'))return
+ const [file,q]=route.slice(5).split('?')
+ window.dispatchEvent(new MessageEvent('message',{source:e.source,data:{type:'iteration-route',file,context:Object.fromEntries(new URLSearchParams(q))}}))
+})
+
+
+function back(){clearRoutes();reviewMode='pair';$('fullText').removeAttribute('src');loadId++;observer?.disconnect();$('screen').hidden=true;document.body.style.overflow='';form.removeAttribute('srcdoc');form.onload=null;opened=-1}
+
+
+async function launch(i,j,k=r){clearRoutes();
 observer?.disconnect();opened=i;mobile=j;req=k;show=true;which.value=codes[k]
 $('screen').hidden=false;document.body.style.overflow='hidden'
 let ticket=++loadId,id=data[i].ids[j],url=new URL(data[i].links[j],document.baseURI).href
 focusNote.textContent='加载中';guide.hidden=true;form.onload=null;form.removeAttribute('srcdoc')
-if(!pageCache[id]){try{await loadScript('迭代/原型/'+id+'.js')}catch(e){guide.hidden=false;guide.textContent='资源加载失败，请返回后重试。';return}}
+syncReview(i,j,k);if(!pageCache[id]){try{await loadScript('迭代/原型/'+id+'.js')}catch(e){guide.hidden=false;guide.textContent='资源加载失败，请返回后重试。';return}}
 if(ticket!==loadId)return
-let src=pageCache[id].replace('__ORIGINAL__',url.split(/[?#]/)[0])
-current.href=url;form.className=j?'narrow':''
-screenTitle.textContent=activeYear+' · '+v+' · '+data[i].title
-revision.innerHTML=issues.map((_,n)=>n).filter(n=>match(n,i,j)).map(n=>'<option value="'+n+'">'+names[n]+'</option>').join('')
-revision.value=k
+let src=pageCache[id].replace('__ORIGINAL__',frozen?new URL(frozen.pages[id],document.baseURI).href:url.split(/[?#]/)[0])
+form.className=j?'narrow':''
+
+
 views.innerHTML=['PC','移动端'].map((t,h)=>match(k,i,h)?'<button class="'+(h===j?'on':'')+'" onclick="launch('+i+','+h+','+k+')">'+t+'</button>':'').join('')
 focusNote.textContent='载入中';guide.hidden=true
 let path=new URL(url),params=JSON.stringify(path.search),hash=JSON.stringify(path.hash)
@@ -229,6 +367,7 @@ src=src.replaceAll('history.replaceState(', 'void(').replaceAll('new URLSearchPa
 form.onload=()=>{
 const w=form.contentWindow,doc=form.contentDocument
 if(!doc.body||!doc.body.children.length||ticket!==loadId)return
+let style=doc.createElement('style');style.textContent='html body .demoHot{outline:2px solid #1464f5!important;background-color:#edf5ff!important}';doc.head.append(style)
 doc.querySelectorAll('details').forEach(e=>{if(e.textContent.includes('失败开关')||e.textContent.includes('本地样例'))e.hidden=true})
 
 if(i>0&&i<=3&&!j)doc.querySelectorAll('.scene-btn')[i-1]?.click()
@@ -237,7 +376,7 @@ if(i>0&&i<=3&&k===0){let l=doc.getElementById('locality0107');if(l){l.value=valu
 setTimeout(()=>{if(doc!==form.contentDocument||opened<0||ticket!==loadId)return;locate()
 observer=new MutationObserver(()=>{if(doc===form.contentDocument&&opened>=0)paint()});observer.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});setTimeout(()=>{if(form.contentDocument===doc&&show&&opened>=0&&!doc.querySelector(".demoHot"))paint()?.scrollIntoView({block:"center"})},230)},100)
 }
-form.srcdoc=src
+form.srcdoc=prepareScene(src,url)
 }
 function lookup(label){
 const doc=form.contentDocument
@@ -246,7 +385,7 @@ return [...doc.querySelectorAll('label,.lab,.il,.info-label,span,div,th,td')].fi
 function paint(){
 let doc=form.contentDocument,w=form.contentWindow
 doc.querySelectorAll('.demoHot,.demoLink').forEach(x=>x.classList.remove('demoHot','demoLink'))
-mark.textContent=show?'隐藏标注':'显示标注'
+
 if(!show){focusNote.textContent='标注已隐藏';guide.hidden=true;return}
 let target
 if(codes[req]==='SY-SALES')target=doc.querySelector('[data-col="salesTag"]')
@@ -261,7 +400,7 @@ if(!target?.offsetHeight){
 const label=lookup(names[req])||[...doc.querySelectorAll('div,span,td')].find(x=>x.offsetHeight&&x.childElementCount<2&&x.textContent.trim().startsWith(names[req])&&x.textContent.trim().length<22);target=label?.parentElement?.offsetHeight>0&&label.parentElement.offsetHeight<150?label.parentElement:label
 }
 if(target?.offsetHeight){
-target.classList.add('demoHot')
+if(!isSales)target.classList.add('demoHot')
 if(req<2)doc.querySelectorAll('.biz-check-wrap button').forEach(b=>{if((b.closest('.biz-check-wrap').dataset.bizName==='signCustomer')===(req===1))b.classList.add('demoLink')})
 focusNote.textContent=req===4&&opened>0?'示例数据':'已定位';guide.hidden=true
 return target}
@@ -308,10 +447,120 @@ if(opened>=1&&opened<=4&&hot&&req===2&&hot.type==='date'&&!hot.value&&values[2])
 if(opened<=3&&req===1&&values[1]==='否'&&hot)hot.querySelector('input[value=否]')?.click()
 if(opened>0&&opened<=4&&mobile&&req===3&&w.vals){w.vals.industry=values[3];w.refreshVals?.()}
 if(opened<=4&&req===3&&hot?.tagName==='SELECT'&&[...hot.options].some(opt=>opt.value===values[3]))hot.value=values[3]
-if(!hot&&req===1)setTimeout(()=>{if(doc===form.contentDocument&&opened>=0&&show)paint()?.scrollIntoView({block:'center'})},90)
+if(!hot&&req===1)setTimeout(()=>{if(doc===form.contentDocument&&opened>=0&&show)paint()?.scrollIntoView({block:'center',inline:'center'})},90)
 const card=hot?.closest('.form-card')
-;(card&&card.offsetHeight<doc.querySelector('.form-page-scroll')?.clientHeight?card:hot)?.scrollIntoView({block:'center'})
+;(card&&card.offsetHeight<doc.querySelector('.form-page-scroll')?.clientHeight?card:hot)?.scrollIntoView({block:'center',inline:'center'})
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.open&&!$('screen').hidden)back()})
+let reviewMode='pair'
+function changeMode(next){
+reviewMode=next;for(let id of ['jump'])$(id).hidden=next==='doc'
+$('reviewLayout').dataset.mode=next
+for(let b of document.querySelectorAll('[data-view]'))b.classList.toggle('on',b.dataset.view===next)
+$('changeInfo').hidden=next!=='pair'
+$('fullText').hidden=next!=='doc'
+$('reviewSplit').hidden=next!=='pair'
+$('prototypeStage').hidden=next==='doc'
+if(next==='doc'&&$('fullText').dataset.src!==$('fullText').getAttribute('src'))$('fullText').src=$('fullText').dataset.src
+if(next!=='doc'&&form.contentDocument?.body?.children.length)setTimeout(()=>{if(show&&reviewMode!=='doc'&&!$('screen').hidden&&form.contentDocument?.body?.children.length)locate()},120)
+}
+function compare(i,j,mode='pair'){
+reviewMode=mode
+launch(i,j,r)
+}
+function currentDoc(i,j,k){
+let doc=data[i].prds[j]
+if(!doc)return null
+let term=names[k],fields=doc.rows.filter(x=>x[1]===term)
+if(!fields.length)fields=doc.rows.filter(x=>x[1].includes(term))
+if(doc.id==='SY012'&&codes[k]==='SY-FILE'&&[6,7].includes(i))fields=doc.rows.filter(a=>a[0]===(i===7?'SY012-145':'SY012-71'))
+let path=frozen?frozen.docs[doc.id]:'PRD/'+doc.id+'.html';if(!path)throw Error('缺少同期 PRD');return {doc,fields,path,link:path+(fields.length?'#'+fields[0][0]:'?q='+encodeURIComponent(term))}
+}
+function syncReview(i,j,k){
+let item=currentDoc(i,j,k),name=names[k]
+$('screenTitle').textContent=(frozen?frozen.meta.label:v)+'  /  '+name
+$('changeTitle').textContent=data[i].title
+$('fieldRows').previousElementSibling.querySelector('h3').textContent=frozen?'同期 PRD 规则':'本版 PRD 规则';$('context').textContent=activeYear+' · '+v+'　/　'+data[i].role+' · '+(j?'移动端':'PC')
+$('fullText').dataset.src=item.link
+$('fullLink').href=$('fullText').dataset.src
+$('changeRows').innerHTML=checklist(k,i)
+$('fieldRows').replaceChildren()
+for(let [key,label,section,rule,from] of item?.fields||[]){
+ let a=document.createElement('a');a.href=item.path+'#'+key;a.textContent=section+' · '+label+' ↗';a.target='_blank';a.rel='noopener'
+ let p=document.createElement('p');p.textContent=rule||'此行未单列交互说明'
+ $('fieldRows').append(a,p)
+ if(from){let note=document.createElement('p');note.className='origin';note.textContent='数据来源　'+from;$('fieldRows').append(note)}
+}
+if(!$('fieldRows').children.length)$('fieldRows').textContent='当前文档没有同名字段，请查看完整 PRD 或关联审批参照。'
+let ids=rows(k).filter(n=>match(k,n,j)&&(k!==r||!filter.trim()||(data[n].role+data[n].title+checksFor(k,n).join(' ')).includes(filter.trim()))),idx=ids.indexOf(i)
+$('turn').textContent=(idx+1)+' / '+ids.length
+for(let [id,delta] of [['before',-1],['after',1]]){
+let next=ids[idx+delta];$(id).disabled=next===undefined;$(id).onclick=()=>launch(next,j,k)
+}
+$('changeInfo').scrollTop=0
+
+renderNotes(i,j,k);changeMode(reviewMode)
+}
+const split=$('reviewSplit'),box=$('reviewLayout')
+split.onpointerdown=e=>{split.setPointerCapture(e.pointerId);box.classList.add('moving')}
+split.onpointermove=e=>{
+ if(!split.hasPointerCapture(e.pointerId))return
+ let rect=box.getBoundingClientRect(),vertical=innerWidth<900
+ let ratio=vertical?(e.clientY-rect.top)/rect.height:(e.clientX-rect.left)/rect.width
+ box.style.setProperty(vertical?'--h':'--w',Math.min(72,Math.max(32,100*ratio))+'%')
+}
+split.onlostpointercapture=()=>box.classList.remove('moving')
+
+const panelNotes=document.createElement('section'),pins=document.createElement('div')
+panelNotes.id='notes';pins.id='pins';$('changeInfo').append(panelNotes);$('prototypeStage').append(pins)
+let activeNote=0,points=[],lastDraw='',isSales=false
+function renderNotes(i,j,k){
+ isSales=codes[k]==='SY-SALES'&&!!data[i].notes?.[j]
+ $('changeInfo').classList.toggle('sales',isSales);panelNotes.hidden=!isSales
+ activeNote=0;lastDraw='';pins.replaceChildren()
+ if(!isSales){points=[[names[k]]];return}
+ const second=data[i].title.includes('二次'),id=second?'SY005':'SY006',field=second?36:37
+ const saved=data[i].notes[j];points=saved.points;panelNotes.innerHTML=saved.html
+ panelNotes.querySelectorAll('.point').forEach((b,n)=>{b.classList.toggle('selected',!n);b.onclick=()=>selectNote(n,false)})
+}
+function targets(){
+ const doc=form.contentDocument
+ if(!doc)return []
+ if(!isSales)return [doc.querySelector(".demoHot")]
+ if(mobile)return [doc.querySelector('#pdMask.show [data-col="salesTag"]')?.closest('.pd-row')]
+ return [doc.querySelector('th[data-col="salesTag"]'),[...doc.querySelectorAll('td[data-col="salesTag"]')].find(t=>t.innerText.trim()==='-'),doc.querySelector('button[onclick*="exportEquipList"]')]
+}
+function selectNote(n,reverse){
+ if(!isSales){if(reviewMode==="proto")changeMode("pair");if(reverse){$("changeInfo").scrollTop=0;$("changeRows").animate([{background:"#c6e1ff"},{background:"#edf5ff"}],500)}else locate();return}
+ if(reverse&&reviewMode==="proto")changeMode("pair");activeNote=n
+ panelNotes.querySelectorAll('.point').forEach((b,i)=>{b.classList.toggle('selected',i===n);b.setAttribute('aria-pressed',i===n);if(reverse&&i===n&&reviewMode==='pair')$('changeInfo').scrollTop+=b.getBoundingClientRect().top-$('changeInfo').querySelector('.meta').getBoundingClientRect().bottom-10})
+ if(!show||mobile&&!targets()[0])locate()
+ const t=targets()[n]
+ panelNotes.querySelector('.feedback').textContent=t?.offsetWidth?'':'当前画面没有可见的对应项，请检查列设置或商品数据。'
+ if(!reverse&&t?.offsetWidth)t.scrollIntoView({block:'center',inline:'center',behavior:'instant'})
+}
+function draw(){
+ requestAnimationFrame(draw)
+ if(!show||reviewMode==='doc'||$('screen').hidden){if(pins.childElementCount)pins.replaceChildren();lastDraw='';return}
+ const doc=form.contentDocument;if(!doc?.body)return
+ 
+ const root=pins.getBoundingClientRect(),fr=form.getBoundingClientRect()
+ let html=''
+ targets().forEach((t,n)=>{
+ if(!t?.offsetWidth)return
+ const a=t.getBoundingClientRect(),cx=a.left+a.width/2,cy=a.top+a.height/2
+ if(!t.contains(doc.elementFromPoint(cx,cy)))return
+ const x=a.left+fr.left-root.left,y=a.top+fr.top-root.top
+ if(x<0||y<0||x+a.width>root.width+1||y+a.height>root.height+1)return
+ const above=n===2&&y>48
+ html+='<div class="outline '+(n===activeNote?'sel':'')+'" style="left:'+x+'px;top:'+y+'px;width:'+a.width+'px;height:'+a.height+'px">'+(above?'<span class="stem"></span>':'')+'<button aria-label="查看说明 '+(n+1)+' '+points[n][0]+'" data-index="'+n+'" style="'+(above?'left:calc(50% - 15px);top:-42px':mobile&&isSales?'left:43%;top:calc(50% - 15px)':n===0?'right:-11px;top:-18px':'right:3px;top:calc(50% - 15px)')+'">'+(n+1)+'</button></div>'
+ })
+ if(html!==lastDraw){pins.innerHTML=html;lastDraw=html}
+}
+pins.onclick=e=>{const b=e.target.closest('button');if(b)selectNote(+b.dataset.index,true)}
+draw()
+
+
+
 if(location.hash==='#SY-SALES')openYear('2027','New 1月','SY-SALES');else openYear(latest)
 </script></html>

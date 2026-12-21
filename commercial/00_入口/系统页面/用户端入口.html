@@ -43,8 +43,8 @@
     <span class="brand-role">用户端</span>
     <nav class="desktop-review-tools" aria-label="原型操作">
       <button type="button" id="back" hidden>‹ 返回</button>
-      <a id="wps" target="_blank" rel="noopener noreferrer" hidden>查看 WPS PRD</a>
-      <a id="standalone" target="_blank" rel="noopener noreferrer">独立打开 ↗</a>
+      <a id="wps" target="_blank" rel="noopener noreferrer" hidden>查看 HTML PRD</a>
+      
     </nav>
   </header>
   <div class="layout">
@@ -70,7 +70,7 @@
       const title = document.getElementById('title');
       const back = document.getElementById('back');
       const wps = document.getElementById('wps');
-      const standalone = document.getElementById('standalone');
+      const standalone = document.createElement('a');
       const buttons = [...menu.querySelectorAll('[data-page]')];
       document.body.classList.toggle('mobile', mobile);
       document.getElementById("productMenu").hidden = mobile;
@@ -115,7 +115,7 @@
           if (button.dataset.page === selectedMenu(page.name)) button.setAttribute('aria-current', 'page');
           else button.removeAttribute('aria-current');
         }
-        const url = new URL('../../' + CommercialNavigation.standalonePath(page.file), location.href);
+        const url = new URL('../../' + CommercialNavigation.standalonePath(page.file), document.baseURI);
         url.search = page.query;
         standalone.href = url;
         const documentUrl = CommercialWps.link(page.file);

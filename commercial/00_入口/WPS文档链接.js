@@ -1,122 +1,50 @@
 (() => {
-  const links = Object.freeze({
-  "用户端-商品详情-工程.html": "https://www.kdocs.cn/l/cugfCWMBnLjH",
-  "用户端-商品详情-工程批价单.html": "https://www.kdocs.cn/l/cnlUPQgxhaKc",
-  "管理端-销司客户字典.html": "https://www.kdocs.cn/l/csosl0U90oW6",
-  "用户端-提货商品详情.html": "https://www.kdocs.cn/l/cqqtnFfOOs0D",
-  "用户端-提货商品详情_移动端.html": "https://www.kdocs.cn/l/cqqtnFfOOs0D",
-  "管理端-返利通用配置.html": "https://www.kdocs.cn/l/ccOGmow4msMJ",
-  "管理端-工程参数配置.html": "https://www.kdocs.cn/l/cp0ZGOcahIOd",
-  "管理端-工程项目列表.html": "https://www.kdocs.cn/l/ccifFayS2iJI",
-  "管理端-工程项目列表_移动端.html": "https://www.kdocs.cn/l/ccifFayS2iJI",
-  "管理端-代建项目单.html": "https://www.kdocs.cn/l/cn3Zwt441zYs",
-  "管理端-代建项目单_移动端.html": "https://www.kdocs.cn/l/cn3Zwt441zYs",
-  "管理端-申请作废.html": "https://www.kdocs.cn/l/coluPocmSBTV",
-  "管理端-申请作废_移动端.html": "https://www.kdocs.cn/l/coluPocmSBTV",
-  "管理端-工程项目单详情.html": "https://www.kdocs.cn/l/cdHQXo2VqBvJ",
-  "管理端-工程项目单详情_移动端.html": "https://www.kdocs.cn/l/cdHQXo2VqBvJ",
-  "管理端-审批进度-工程登录.html": "https://www.kdocs.cn/l/ccaVKYCRT3iz",
-  "管理端-审批进度-工程作废.html": "https://www.kdocs.cn/l/ceMsnCJS4EfJ",
-  "管理端-审批进度-登录延期.html": "https://www.kdocs.cn/l/cqCgCUj2mdg2",
-  "管理端-审批进度-解除地址限制.html": "https://www.kdocs.cn/l/cfy8cbTfvW5F",
-  "管理端-批价单列表.html": "https://www.kdocs.cn/l/crlcCXB6E7RB",
-  "管理端-批价单列表_移动端.html": "https://www.kdocs.cn/l/crlcCXB6E7RB",
-  "管理端-批价单代客申请.html": "https://www.kdocs.cn/l/cag083gTQ7B7",
-  "管理端-批价单代客申请_移动端.html": "https://www.kdocs.cn/l/cag083gTQ7B7",
-  "管理端-批价单申请作废.html": "https://www.kdocs.cn/l/cvkPGI0Q7P0q",
-  "管理端-批价单申请作废_移动端.html": "https://www.kdocs.cn/l/cvkPGI0Q7P0q",
-  "管理端-新建二次批价.html": "https://www.kdocs.cn/l/cm1aUyybwigN",
-  "管理端-新建二次批价_移动端.html": "https://www.kdocs.cn/l/cm1aUyybwigN",
-  "管理端-批价单详情.html": "https://www.kdocs.cn/l/cmarO3tTKnff",
-  "管理端-批价单详情_移动端.html": "https://www.kdocs.cn/l/cmarO3tTKnff",
-  "管理端-批价单-审批进度-工程批价.html": "https://www.kdocs.cn/l/clPwVZx9kn41",
-  "管理端-批价单-审批进度-工程批价_移动端.html": "https://www.kdocs.cn/l/clPwVZx9kn41",
-  "管理端-批价单-审批进度-二次批价.html": "https://www.kdocs.cn/l/ci8k6eVPgoEa",
-  "管理端-批价单-审批进度-二次批价_移动端.html": "https://www.kdocs.cn/l/ci8k6eVPgoEa",
-  "管理端-审批进度-提货延期.html": "https://www.kdocs.cn/l/cezeKq6FqfFH",
-  "管理端-审批进度-批价单作废.html": "https://www.kdocs.cn/l/ciPPhmKJK6Qo",
-  "管理端-工程审批.html": "https://www.kdocs.cn/l/chV0phfh7hSE",
-  "管理端-工程审批_移动端.html": "https://www.kdocs.cn/l/chV0phfh7hSE",
-  "管理端-非跨区审批页.html": "https://www.kdocs.cn/l/cemzHIJCVYxd",
-  "管理端-非跨区审批页_移动端.html": "https://www.kdocs.cn/l/cemzHIJCVYxd",
-  "管理端-非跨区审批页_查看版.html": "https://www.kdocs.cn/l/cu1BlrJLbFPO",
-  "管理端-非跨区审批页_查看版_移动端.html": "https://www.kdocs.cn/l/cu1BlrJLbFPO",
-  "管理端-省内跨区审批页.html": "https://www.kdocs.cn/l/ckPCS7QBNd3y",
-  "管理端-省内跨区审批页_移动端.html": "https://www.kdocs.cn/l/ckPCS7QBNd3y",
-  "管理端-省内跨区审批页_查看版.html": "https://www.kdocs.cn/l/cgO65OsROmrO",
-  "管理端-省内跨区审批页_查看版_移动端.html": "https://www.kdocs.cn/l/cgO65OsROmrO",
-  "管理端-省外跨区审批页.html": "https://www.kdocs.cn/l/cvhuERSLMfTe",
-  "管理端-省外跨区审批页_移动端.html": "https://www.kdocs.cn/l/cvhuERSLMfTe",
-  "管理端-省外跨区审批页_查看版.html": "https://www.kdocs.cn/l/cbC5SOrr6Rf6",
-  "管理端-省外跨区审批页_查看版_移动端.html": "https://www.kdocs.cn/l/cbC5SOrr6Rf6",
-  "管理端-登录延期审批页.html": "https://www.kdocs.cn/l/cvLvPsyrXZFi",
-  "管理端-登录延期审批页_移动端.html": "https://www.kdocs.cn/l/cvLvPsyrXZFi",
-  "管理端-登录延期审批页_查看版.html": "https://www.kdocs.cn/l/ccVlDxaddmP3",
-  "管理端-作废审批页.html": "https://www.kdocs.cn/l/ce9NxDDNN9mp",
-  "管理端-作废审批页_移动端.html": "https://www.kdocs.cn/l/ce9NxDDNN9mp",
-  "管理端-作废审批页_查看版.html": "https://www.kdocs.cn/l/clQoD7RBgIwv",
-  "管理端-解除地址限制审批页.html": "https://www.kdocs.cn/l/cfHBVtgKISkq",
-  "管理端-解除地址限制审批页_移动端.html": "https://www.kdocs.cn/l/cfHBVtgKISkq",
-  "管理端-解除地址限制审批页_查看版.html": "https://www.kdocs.cn/l/ciGuncvdHzTq",
-  "管理端-批价单审批页.html": "https://www.kdocs.cn/l/cn4gbzsXUNns",
-  "管理端-工程审批_批价单_移动端.html": "https://www.kdocs.cn/l/cn4gbzsXUNns",
-  "管理端-批价单审批页_查看版.html": "https://www.kdocs.cn/l/cklpK1u2Nd10",
-  "管理端-批价单审批页_查看版_移动端.html": "https://www.kdocs.cn/l/cklpK1u2Nd10",
-  "管理端-二次批价审批页.html": "https://www.kdocs.cn/l/cde6jn50MIeL",
-  "管理端-二次批价审批页_移动端.html": "https://www.kdocs.cn/l/cde6jn50MIeL",
-  "管理端-二次批价审批页_查看版.html": "https://www.kdocs.cn/l/ctNPUI23uxwl",
-  "管理端-二次批价审批页_查看版_移动端.html": "https://www.kdocs.cn/l/ctNPUI23uxwl",
-  "管理端-提货延期审批页.html": "https://www.kdocs.cn/l/clkNtAHEwbs6",
-  "管理端-提货延期审批页_移动端.html": "https://www.kdocs.cn/l/clkNtAHEwbs6",
-  "管理端-提货延期审批页_查看版.html": "https://www.kdocs.cn/l/cce8I9AGDMjM",
-  "管理端-批价单作废审批页.html": "https://www.kdocs.cn/l/cfyIYkbujKT4",
-  "管理端-批价单作废审批页_移动端.html": "https://www.kdocs.cn/l/cfyIYkbujKT4",
-  "管理端-批价单作废审批页_查看版.html": "https://www.kdocs.cn/l/cgFOMKRJ6mAy",
-  "管理端-关联项目单.html": "https://www.kdocs.cn/l/ciRyPhPePBK7",
-  "用户端-首页.html": "https://www.kdocs.cn/l/cr4CjdbfalbW",
-  "用户端-首页_移动端.html": "https://www.kdocs.cn/l/cr4CjdbfalbW",
-  "用户端-工程项目单列表.html": "https://www.kdocs.cn/l/cqmio7NopqUW",
-  "用户端-工程项目单列表_移动端.html": "https://www.kdocs.cn/l/cqmio7NopqUW",
-  "用户端-新建工程项目单.html": "https://www.kdocs.cn/l/cqgg2ShxNgsu",
-  "用户端-新建工程项目单_移动端.html": "https://www.kdocs.cn/l/cqgg2ShxNgsu",
-  "用户端-新建登录延期.html": "https://www.kdocs.cn/l/co4DvRtu9I1l",
-  "用户端-新建登录延期_移动端.html": "https://www.kdocs.cn/l/co4DvRtu9I1l",
-  "用户端-新建解除地址限制.html": "https://www.kdocs.cn/l/cv5Fm6amShJm",
-  "用户端-新建解除地址限制_移动端.html": "https://www.kdocs.cn/l/cv5Fm6amShJm",
-  "用户端-工程项目单详情.html": "https://www.kdocs.cn/l/cvEs1JBHG4Uf",
-  "用户端-工程项目单详情_移动端.html": "https://www.kdocs.cn/l/cvEs1JBHG4Uf",
-  "用户端-审批进度-工程登录.html": "https://www.kdocs.cn/l/cjoGUsN39DZH",
-  "用户端-审批进度-工程作废.html": "https://www.kdocs.cn/l/ceQJB8UVMbhp",
-  "用户端-审批进度-登录延期.html": "https://www.kdocs.cn/l/ckYqu8bcQO8Q",
-  "用户端-审批进度-解除地址限制.html": "https://www.kdocs.cn/l/ciqM2gzhxZSE",
-  "用户端-批价单列表.html": "https://www.kdocs.cn/l/cn10w52QqFLA",
-  "用户端-批价单列表_移动端.html": "https://www.kdocs.cn/l/cn10w52QqFLA",
-  "用户端-新建工程批价单.html": "https://www.kdocs.cn/l/caTzCSjPojMC",
-  "用户端-新建工程批价单_移动端.html": "https://www.kdocs.cn/l/caTzCSjPojMC",
-  "用户端-新建二次批价.html": "https://www.kdocs.cn/l/ch1DkGq9RmrU",
-  "用户端-新建二次批价_移动端.html": "https://www.kdocs.cn/l/ch1DkGq9RmrU",
-  "用户端-批价单提货延期申请.html": "https://www.kdocs.cn/l/cdMkFTbIV9nZ",
-  "用户端-批价单提货延期申请_移动端.html": "https://www.kdocs.cn/l/cdMkFTbIV9nZ",
-  "用户端-批价单-去提货.html": "https://www.kdocs.cn/l/cqiKuMNDqpaM",
-  "用户端-批价单-去提货_移动端.html": "https://www.kdocs.cn/l/cqiKuMNDqpaM",
-  "用户端-批价单详情.html": "https://www.kdocs.cn/l/caaMVTnE4PlH",
-  "用户端-批价单详情_移动端.html": "https://www.kdocs.cn/l/caaMVTnE4PlH",
-  "用户端-批价单-审批进度-工程批价.html": "https://www.kdocs.cn/l/cdDFLzDFXvZh",
-  "用户端-批价单-审批进度-工程批价_移动端.html": "https://www.kdocs.cn/l/cdDFLzDFXvZh",
-  "用户端-批价单-审批进度-二次批价.html": "https://www.kdocs.cn/l/citSrudphPfZ",
-  "用户端-批价单-审批进度-二次批价_移动端.html": "https://www.kdocs.cn/l/citSrudphPfZ",
-  "用户端-审批进度-提货延期.html": "https://www.kdocs.cn/l/cvhfWkDdUSVa",
-  "用户端-审批进度-批价单作废.html": "https://www.kdocs.cn/l/cvUEHa9sIzeu"
-});
-  const modes = Object.freeze({
-  "app": "https://www.kdocs.cn/l/cg6t2xAMWdLr",
-  "h5": "https://www.kdocs.cn/l/chnGIdPExp4O"
-});
+  const docMap={"@app":"SY071","@h5":"SY072","管理端-非跨区审批页_移动端.html":"SY001","管理端-非跨区审批页.html":"SY001","管理端-省内跨区审批页_移动端.html":"SY002","管理端-省内跨区审批页.html":"SY002","管理端-省外跨区审批页_移动端.html":"SY003","管理端-省外跨区审批页.html":"SY003","管理端-工程项目列表.html":"SY004","管理端-工程项目列表_移动端.html":"SY004","管理端-二次批价审批页_移动端.html":"SY005","管理端-二次批价审批页.html":"SY005","管理端-工程审批_批价单_移动端.html":"SY006","管理端-批价单审批页.html":"SY006","管理端-代建项目单_移动端.html":"SY007","管理端-代建项目单.html":"SY007","管理端-登录延期审批页_移动端.html":"SY008","管理端-登录延期审批页.html":"SY008","管理端-二次批价审批页_查看版_移动端.html":"SY009","管理端-二次批价审批页_查看版.html":"SY009","管理端-非跨区审批页_查看版_移动端.html":"SY010","管理端-非跨区审批页_查看版.html":"SY010","管理端-工程审批_移动端.html":"SY011","管理端-工程审批.html":"SY011","管理端-工程项目单详情_移动端.html":"SY012","管理端-工程项目单详情.html":"SY012","管理端-解除地址限制审批页_移动端.html":"SY013","管理端-解除地址限制审批页.html":"SY013","管理端-批价单-审批进度-二次批价_移动端.html":"SY014","管理端-批价单-审批进度-二次批价.html":"SY014","管理端-批价单-审批进度-工程批价_移动端.html":"SY015","管理端-批价单-审批进度-工程批价.html":"SY015","管理端-批价单代客申请_移动端.html":"SY016","管理端-批价单代客申请.html":"SY016","管理端-批价单列表_移动端.html":"SY017","管理端-批价单列表.html":"SY017","管理端-批价单申请作废_移动端.html":"SY018","管理端-批价单申请作废.html":"SY018","管理端-批价单审批页_查看版_移动端.html":"SY019","管理端-批价单审批页_查看版.html":"SY019","管理端-批价单详情_移动端.html":"SY020","管理端-批价单详情.html":"SY020","管理端-批价单作废审批页_移动端.html":"SY021","管理端-批价单作废审批页.html":"SY021","管理端-申请作废_移动端.html":"SY022","管理端-申请作废.html":"SY022","管理端-审批进度-工程登录_移动端.html":"SY023","管理端-审批进度-工程登录.html":"SY023","管理端-省内跨区审批页_查看版_移动端.html":"SY024","管理端-省内跨区审批页_查看版.html":"SY024","管理端-省外跨区审批页_查看版_移动端.html":"SY025","管理端-省外跨区审批页_查看版.html":"SY025","管理端-提货延期审批页_移动端.html":"SY026","管理端-提货延期审批页.html":"SY026","管理端-新建二次批价_移动端.html":"SY027","管理端-新建二次批价.html":"SY027","管理端-作废审批页_移动端.html":"SY028","管理端-作废审批页.html":"SY028","管理端-登录延期审批页_查看版.html":"SY029","管理端-返利通用配置.html":"SY030","管理端-工程参数配置.html":"SY031","管理端-关联项目单.html":"SY032","管理端-解除地址限制审批页_查看版.html":"SY033","管理端-批价单作废审批页_查看版.html":"SY034","管理端-审批进度-登录延期.html":"SY035","管理端-审批进度-工程作废.html":"SY036","管理端-审批进度-解除地址限制.html":"SY037","管理端-审批进度-批价单作废.html":"SY038","管理端-审批进度-提货延期.html":"SY039","管理端-提货延期审批页_查看版.html":"SY040","管理端-销司客户字典.html":"SY041","管理端-作废审批页_查看版.html":"SY042","用户端-工程项目单列表_移动端.html":"SY043","用户端-工程项目单列表.html":"SY043","用户端-工程项目单详情_移动端.html":"SY044","用户端-工程项目单详情.html":"SY044","用户端-批价单-去提货_移动端.html":"SY045","用户端-批价单-去提货.html":"SY045","用户端-批价单-审批进度-二次批价_移动端.html":"SY046","用户端-批价单-审批进度-二次批价.html":"SY046","用户端-批价单-审批进度-工程批价_移动端.html":"SY047","用户端-批价单-审批进度-工程批价.html":"SY047","用户端-批价单列表_移动端.html":"SY048","用户端-批价单列表.html":"SY048","用户端-批价单提货延期申请_移动端.html":"SY049","用户端-批价单提货延期申请.html":"SY049","用户端-批价单详情_移动端.html":"SY050","用户端-批价单详情.html":"SY050","用户端-审批进度-工程登录_移动端.html":"SY051","用户端-审批进度-工程登录.html":"SY051","用户端-首页_移动端.html":"SY052","用户端-首页.html":"SY052","用户端-提货商品详情_移动端.html":"SY053","用户端-提货商品详情.html":"SY053","用户端-新建登录延期_移动端.html":"SY054","用户端-新建登录延期.html":"SY054","用户端-新建二次批价_移动端.html":"SY055","用户端-新建二次批价.html":"SY055","用户端-新建工程批价单_移动端.html":"SY056","用户端-新建工程批价单.html":"SY056","用户端-新建工程项目单_移动端.html":"SY057","用户端-新建工程项目单.html":"SY057","用户端-新建解除地址限制_移动端.html":"SY058","用户端-新建解除地址限制.html":"SY058","用户端-商品详情-工程.html":"SY059","用户端-商品详情-工程批价单.html":"SY060","用户端-审批进度-登录延期.html":"SY061","用户端-审批进度-工程作废.html":"SY062","用户端-审批进度-解除地址限制.html":"SY063","用户端-审批进度-批价单作废.html":"SY064","用户端-审批进度-提货延期.html":"SY065"},prdRoot=new URL('PRD/',document.currentScript.src)
+  function htmlDoc(file){
+    const id=docMap[file?.split('/').pop()]
+    return id?new URL(id+'.html',prdRoot).href:''
+  }
+  const anchors={"管理端-工程项目列表.html":{"SY004-34":"label[for=\"listDate\"]","SY004-77":"#bidHeading"},"管理端-批价单审批页.html":{"SY006-37":"th[data-col=\"salesTag\"]"}}
+  const review=new URLSearchParams(location.search).get('prdReview')
+  if(review&&parent!==window){
+    const target=location.protocol==='file:'?'*':location.origin
+    const send=(kind,value)=>parent.postMessage({channel:'sy-review',review,kind,value},target)
+    const clean=s=>s.replace(/[\s*：:]/g,'').replace(/NEW$|[↑↓↕]$/,'')
+    const label=e=>clean((e.innerText||e.textContent||'').trim())
+    const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
+    let selected,old
+    function mark(e){
+      if(selected)selected.style.outline=old
+      selected=e;old=e.style.outline;e.style.outline='3px solid #ef8a23'
+    }
+    document.addEventListener('click',e=>{
+      for(let el=e.target;el&&el!==document.body;el=el.parentElement){
+        if(el.matches('input,select,textarea,option'))continue
+        let t=label(el)
+        if(t&&t.length<=40){send('pick',t);break}
+      }
+    },true)
+    addEventListener('message',e=>{
+      const m=e.data
+      if(e.source!==parent||e.origin!==(location.protocol==='file:'?'null':location.origin)||m?.channel!=='sy-review'||m.review!==review||m.kind!=='locate'||typeof m.value!=='string')return
+      let key=clean(m.value)
+      const file=decodeURIComponent(location.pathname.split('/').pop())
+      const selector=anchors[file]?.[m.key]
+      let found=selector?Array.from(document.querySelectorAll(selector)).filter(visible):Array.from(document.body.querySelectorAll('label,th,td,span,div,p,b,strong,button,a,dt,h1,h2,h3,h4,em,li')).filter(x=>visible(x)&&label(x)===key)
+      found=found.filter(x=>!found.some(y=>x!==y&&x.contains(y)))
+      if(found.length===1){mark(found[0]);found[0].scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}
+      send('located',found.length)
+    })
+    send('ready',true)
+  }
   window.CommercialWps = {
-    link(file) { return links[file?.split('/').pop()] || ''; },
-    mode(name) { return modes[name] || ''; },
-    menu(id) { return id === 'AX-046' ? 'https://www.kdocs.cn/l/csosl0U90oW6' : ''; },
+    link:htmlDoc,
+    mode(name){return name==='app'?htmlDoc('@app'):name==='h5'?htmlDoc('@h5'):''},
+    menu(id){return id==='AX-046'?htmlDoc('管理端-销司客户字典.html'):''},
+
+
   };
+
   if (new URLSearchParams(location.search).has('embed') || new URLSearchParams(location.search).has('systemEmbed')) return;
   const url = CommercialWps.link(decodeURIComponent(location.pathname.split('/').pop()));
   if (!url) return;
@@ -128,7 +56,7 @@
   button.target = '_blank';
   button.rel = 'noopener noreferrer';
   button.className = 'commercial-wps-link';
-  button.textContent = '查看 WPS PRD';
+  button.textContent = '查看 HTML PRD';
   const style = document.createElement('style');
   style.textContent = `
     .commercial-wps-tools{display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;grid-column:1/-1;padding:4px 12px;background:#f5f7fa;border-bottom:1px solid #e5eaf1}

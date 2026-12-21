@@ -578,6 +578,7 @@ const engineering0107 = (() => {
           <span class="dealer-meta-sep">|</span>
           <span class="dealer-meta-item" id="dealerDispOwner">业务负责人：--</span>
           <span class="dealer-meta-sep">|</span>
+          <span class="dealer-meta-item" id="dealerDispManager">业务经理：--</span>
           <span class="dealer-meta-item" id="dealerDispOwnerPhone">业务负责人电话：--</span>
         </div>
       </div>
@@ -1389,6 +1390,7 @@ function confirmDealer() {
   document.getElementById('dealerDispName').textContent       = selectedDealerData.name;
   document.getElementById('dealerDispAccount').textContent    = '主账号：' + selectedDealerData.account;
   document.getElementById('dealerDispOwner').textContent      = '业务负责人：' + selectedDealerData.owner;
+  document.getElementById('dealerDispManager').textContent = '业务经理：' + (selectedDealerData.manager.split('（')[0].trim() || '--');
   document.getElementById('dealerDispOwnerPhone').textContent = '业务负责人电话：' + selectedDealerData.ownerPhone;
   // 切换显示
   document.getElementById('dealerEmptyZone').style.display     = 'none';
