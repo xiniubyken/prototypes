@@ -74,11 +74,13 @@
 [hidden]{display:none!important}nav{gap:18px;flex-wrap:wrap}nav strong{color:#145fc8}nav a{margin-left:auto}nav small{margin:0}nav button{border:0}.bar{margin:14px 0}.layout{grid-template-columns:244px minmax(0,1fr)}section{position:sticky;top:12px;align-self:start}section button{font-size:15px}section button small{margin:5px 0 0;font-weight:400}article{padding:18px 20px}aside{line-height:1.8}.bar .tabs button{padding:6px 13px}.bar select{font-size:15px}.pill{background:#edf5ff;color:#175bc0;border-radius:5px;padding:4px 8px;font-size:13px}.preview{margin-top:10px}.panes{grid-template-columns:minmax(0,1fr) 188px}.demoCtl{margin-bottom:6px}.canvas iframe{position:absolute}h2{margin-top:20px}.matrix{margin-top:12px}.matrix td:first-child{min-width:200px;white-space:normal}#sceneQ{font-size:14px;padding:6px 10px;width:182px}.screen{position:fixed;inset:0;z-index:30;background:#edf2f8;display:flex;flex-direction:column}.screen iframe{width:100%;flex:1;border:0;min-height:0;background:white}.screen iframe.narrow{max-width:430px;align-self:center}.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:white;border-bottom:1px solid #dde5ef;padding:10px 16px;font-size:14px}.top button{padding:6px 10px}.top #focusNote{margin-left:auto}.top b{font-size:15px}#focusNote{color:#91510e}#popup{max-width:780px;width:94vw;max-height:85vh;overflow:auto}#part{line-height:1.9}#part p{padding:10px 0;border-bottom:1px solid #edf1f6}#part a{margin-right:18px}#archives td{white-space:normal;vertical-align:top}#archives td:first-child{min-width:105px}#archives td:nth-child(3){min-width:142px}#archives td:last-child{min-width:260px}#archives td{line-height:1.8}button.primary:hover{background:#105ec6;color:white}#archiveQuery{width:280px}#archives{margin-top:20px}#list .quiet{color:#77869b;border-top:1px solid #e2e9f2;margin-top:16px}.secondary{color:#456583;font-size:14px}.headActions{display:flex;align-items:center;gap:14px}.wideTitle{margin:12px 0}.offnote{padding:16px;color:#64748b}.cardTag{color:#bc2737;font-size:13px}.matrix button.link{font-size:14px}#panel .primary{font-size:14px}#tools{position:sticky;top:0;background:#fff;z-index:3}.layout{align-items:start}#screenTitle{max-width:45vw}#guide{padding:9px 16px;background:#fff6e2;color:#825315;font-size:14px}
 @media(max-width:930px){.layout{display:block}section{position:static}nav a{margin-left:0}.bar{gap:8px}.top #focusNote{margin:0}section button{width:auto}#list .quiet{margin:0;border:0}}@media(max-width:740px){.panes{display:block}.headActions{flex-wrap:wrap}section button{padding:8px}article{padding:12px}nav{gap:8px}.top{gap:5px}.top #screenTitle{max-width:100%}.bar .tabs button{padding:6px}nav span{display:inline}}
 </style>
-<style>main{padding-bottom:26px}.bar .flex strong{font-size:16px;letter-spacing:.2px}nav a{margin-left:auto}#tools #focusNote{color:#61738a}.preview .demoCtl{gap:9px}</style><header><nav><strong>商用工程</strong><span style="color:#a44804;font-weight:600">评审稿 · 12/21 22:10</span><button hidden style="display:none" class=link id=historyBtn disabled onclick="toggleHistory()">跨年查询</button><a id=toIndex hidden style="display:none"></a></nav></header><div id="deliveryNotice" hidden style="padding:10px 5%;background:#e8f5ee;color:#195539;font-size:14px"></div>
+<style>main{padding-bottom:26px}.bar .flex strong{font-size:16px;letter-spacing:.2px}nav a{margin-left:auto}#tools #focusNote{color:#61738a}.preview .demoCtl{gap:9px}
+.preview .demoCtl:has(.managerExample){gap:7px}.preview .demoCtl:has(.managerExample) button{padding:5px 9px}.preview .demoCtl #hint.managerExample{display:block;flex:1 0 100%;margin:1px 0 3px;color:#334e70;font-size:14px;line-height:1.65;white-space:normal}
+</style><header><nav><strong>商用工程</strong><span style="color:#a44804;font-weight:600">评审稿 · 12/22 16:56</span><button hidden style="display:none" class=link id=historyBtn disabled onclick="toggleHistory()">跨年查询</button><a id=toIndex href="index.html">打开完整系统 ↗</a></nav></header><div id="deliveryNotice" hidden style="padding:10px 5%;background:#e8f5ee;color:#195539;font-size:14px"></div>
 <script>
 (async()=>{
  if(!/^https?:$/.test(location.protocol))return
- const selected={"year":"2027","month":"1月-需求","ids":["SY-LOC","SY-FILE","SY-BID","SY-IND","SY-TYPE","SY-SALES"]},box=document.getElementById('deliveryNotice')
+ const selected={"year":"2027","month":"1月-需求","ids":["SY-LOC","SY-FILE","SY-BID","SY-IND","SY-TYPE","SY-SALES","SY-MANAGER"]},box=document.getElementById('deliveryNotice')
  const root=new URL('../../../../commercial/00_入口/',location.href)
  const get=async file=>{const r=await fetch(new URL(file,root),{cache:'no-store',redirect:'error'});if(!r.ok)throw Error();return r}
  const d=await(await get('交付范围.json')).json()
@@ -127,15 +129,15 @@
 <h3><button id="pointJump" aria-label="定位本次改动" onclick="selectNote(0,false)">1</button> 本次改动与验收</h3><div id="changeRows"></div>
 <div class="line"><h3>现行 PRD 规则</h3><a id="fullLink" target="_blank" rel="noopener">完整文档 ↗</a></div><div id="fieldRows"></div>
 </div><iframe id="fullText" title="场景对应 PRD" hidden></iframe></div></div>
-<style>#routePane{position:fixed;inset:0;background:#edf2f8;z-index:10000}#routePane[hidden],.routeLayer[hidden]{display:none}.routeLayer{display:flex;flex-direction:column;height:100%}.routeLayer>div{display:flex;align-items:center;background:white;padding:10px 16px;gap:18px;border-bottom:1px solid #dae1ec;font-weight:600}.routeLayer>p{margin:30px auto}.routeLayer iframe{border:0;flex:1;min-height:0;width:100%;background:white}.routeLayer iframe.narrow{max-width:430px;margin:auto}</style><div id="routePane" hidden></div><script src="迭代/目录.js?v=5ff0c98d-2b00-4671-b78c-9df962bd6df5"></script><script>
+<style>#routePane{position:fixed;inset:0;background:#edf2f8;z-index:10000}#routePane[hidden],.routeLayer[hidden]{display:none}.routeLayer{display:flex;flex-direction:column;height:100%}.routeLayer>div{display:flex;align-items:center;background:white;padding:10px 16px;gap:18px;border-bottom:1px solid #dae1ec;font-weight:600}.routeLayer>p{margin:30px auto}.routeLayer iframe{border:0;flex:1;min-height:0;width:100%;background:white}.routeLayer iframe.narrow{max-width:430px;margin:auto}</style><div id="routePane" hidden></div><script src="迭代/目录.js?v=b50ea652-fd5c-4099-8c97-9c8159108e03"></script><script>
 
 const $=x=>document.getElementById(x),el=$,esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),docText=x=>esc(x).replace(/&lt;br\s*\/?&gt;/gi,'<br>').replace(/^(<br>)+/,'')
 let r=0,d=0,q='',filter='',opened=-1,mobile=0,show=true,observer,req=0,which={value:''}
 const form=$('form'),pop=$('pop'),inside=$('inside'),cap=$('cap')
 
 
-window.packageFull=false;window.pageCache={};window.years={};window.frozenYears={};let frozen=null
-const loadScript=path=>{const src=path+'?v=5ff0c98d-2b00-4671-b78c-9df962bd6df5';return new Promise((resolve,reject)=>{let tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=()=>reject(new Error('未找到 '+src));document.head.append(tag)})}
+window.packageFull=true;window.pageCache={};window.years={};window.frozenYears={};let frozen=null
+const loadScript=path=>{const src=path+'?v=b50ea652-fd5c-4099-8c97-9c8159108e03';return new Promise((resolve,reject)=>{let tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=()=>reject(new Error('未找到 '+src));document.head.append(tag)})}
 let editions=null,baseItems=[]
 let names=[],state=[],codes=[],docs=[],data=[],issues=[],historyMode=false,epoch=0,activeYear='',v='',latest=catalog.find(y=>y.versions.length)?.year||catalog[0].year
 const year=$('year'),version=$('version'),historyBtn=$('historyBtn')
@@ -214,13 +216,22 @@ function pane(i,big=false){
 const platform=i?'移动端':'PC'
 const heading=big?'':'<div class=line><strong>'+platform+'</strong></div>'
 const trigger=big?'':'<button type="button" class="zoomCard" aria-label="放大'+platform+'示例" aria-haspopup="dialog" onclick="zoom('+i+')"></button>'
-return '<div class="pane '+(i?'mob':'')+'">'+heading+'<div class=canvas><iframe '+(big?'':'inert tabindex="-1" ')+'title="'+platform+(codes[r]==='SY-SALES'?'设备清单':'使用方信息卡片')+'" data-platform="'+i+'"></iframe>'+trigger+'</div></div>'
+return '<div class="pane '+(i?'mob':'')+'">'+heading+'<div class=canvas><iframe '+(big?'':'inert tabindex="-1" ')+'title="'+platform+(codes[r]==='SY-MANAGER'?'业务经理':codes[r]==='SY-SALES'?'设备清单':'使用方信息卡片')+'" data-platform="'+i+'"></iframe>'+trigger+'</div></div>'
+}
+const managerExamples={
+ '新建项目单':'选择业务线后，系统自动显示全部业务经理，申请人不能修改。',
+ '新建批价单':'批价单按自身业务线显示经理，申请人只能查看，名单可以与项目单不同。',
+ '登录审批':'业务线切换到冷链后，审批人可以从更新后的名单中选择经理。',
+ '工程批价（首次）':'首次批价时还未下单，审批人可调整经理，每个节点通过前至少选一人。',
+ '二次批价 · 可调整':'这张批价单的订单已全部取消，审批人可以重新选择业务经理。',
+ '二次批价 · 订单锁定':'这张批价单还有有效订单，王皓和宋佳龙仍在授权名单内，两人都不能更换。',
+ '二次批价 · 失效换人':'王皓仍被锁定，宋佳龙已调离，审批人可直接替换宋佳龙，无需先取消订单。'
 }
 function inlineDemo(){if(!docs[2*r])return '';
-let controls=codes[r]==='SY-SALES'?['未绑定','绑定成功','下一节点'].map(x=>'<button data-value="'+x+'" onclick="setValue(this.dataset.value)">'+x+'</button>').join(''):r===4?'<select aria-label="客户类型" onchange="setValue(this.value)"><option>客户</option><option>供应商</option><option>设计院</option><option>工程商</option><option selected>总包</option><option>其他</option></select>':r<2?(r?['是','否']:['国内','个人','国外']).map(x=>'<button data-value="'+x+'" onclick="setValue(this.dataset.value)">'+x+'</button>').join(''):r===2?'<input type=date onchange="setValue(this.value)">':'<select onchange="setValue(this.value)"><option>酒店/宾馆</option><option>零售采买</option></select>'
+let controls=['SY-MANAGER','SY-SALES'].includes(codes[r])?(codes[r]==='SY-MANAGER'?Object.keys(managerExamples):['未绑定','绑定成功','下一节点']).map(x=>'<button data-value="'+x+'" onclick="setValue(this.dataset.value)">'+x+'</button>').join(''):r===4?'<select aria-label="客户类型" onchange="setValue(this.value)"><option>客户</option><option>供应商</option><option>设计院</option><option>工程商</option><option selected>总包</option><option>其他</option></select>':r<2?(r?['是','否']:['国内','个人','国外']).map(x=>'<button data-value="'+x+'" onclick="setValue(this.dataset.value)">'+x+'</button>').join(''):r===2?'<input type=date onchange="setValue(this.value)">':'<select onchange="setValue(this.value)"><option>酒店/宾馆</option><option>零售采买</option></select>'
 return '<div class=preview><div class=demoCtl><b>'+names[r]+'</b>'+controls+'<small id=hint></small></div><div class="panes '+(d?'solo':'')+'">'+(d===2?'':pane(0))+(d===1?'':pane(1))+'</div></div>'
 }
-function zoom(i){cap.textContent=(i?'移动端':'PC')+(codes[r]==='SY-SALES'?(i?' · 商品弹层':' · 设备清单'):' · 使用方信息');inside.innerHTML=pane(i,true);pop.showModal();mount(inside)}
+function zoom(i){cap.textContent=(i?'移动端':'PC')+(codes[r]==='SY-MANAGER'?' · 业务经理':codes[r]==='SY-SALES'?(i?' · 商品弹层':' · 设备清单'):' · 使用方信息');inside.innerHTML=pane(i,true);pop.showModal();mount(inside)}
 if(!('closedBy' in pop))pop.addEventListener('click',e=>{
   if(e.target!==pop)return
   const rect=pop.getBoundingClientRect()
@@ -236,19 +247,29 @@ frame.style.height=h+'px';frame.style.transform='scale('+scale+')';frame.parentN
 function mount(parent){
 for(let frame of parent.querySelectorAll('iframe')){
 frame.onload=()=>{let doc=frame.contentDocument;if(!doc)return
+if(parent===inside)doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.open){e.preventDefault();pop.close()}})
 doc.addEventListener('change',e=>{if(e.target.dataset.sync==r)setValue(e.target.value)})
 setValue(values[r])}
 frame.srcdoc=docs[2*r+Number(frame.dataset.platform)]
 }setValue(values[r])
 }
-function setValue(v){if(codes[r]==='SY-SALES'&&!v)v='未绑定';values[r]=v
+function setValue(v){if(codes[r]==='SY-MANAGER'&&!v)v='新建项目单';if(codes[r]==='SY-SALES'&&!v)v='未绑定';values[r]=v
 let hint=document.getElementById('hint');if(!hint)return
 hint.textContent=[v==='国内'?'显示客户名称和采购单位的核对按钮。':'隐藏两处核对按钮，跳过天眼查。',v==='是'?'合同客户需工商核对。':'合同客户仍必填，跳过工商核对。','执行单位后新增必填日期。','新增「零售采买」，排在选项末尾。','原选项「总部」更名为「总包」，其余选项不变。'][r]
+if(codes[r]==='SY-MANAGER'){
+ panel.querySelector('aside').textContent=v.startsWith('新建')?'用户端　›　'+(v==='新建项目单'?'工程项目单':'批价单')+'　›　'+v+'　›　业务经理':'管理端　›　工程审批　›　'+(v==='登录审批'?'登录审批':v==='工程批价（首次）'?'价格审批　›　工程批价审批':'价格审批　›　二次批价审批')+'　›　业务经理'
+
+ hint.className='managerExample'
+ hint.setAttribute('aria-live','polite')
+ hint.textContent=managerExamples[v]||''
+ hint.hidden=!hint.textContent
+}
 if(codes[r]==='SY-SALES')hint.textContent=({'未绑定':'二次批价 · 虚拟商品没有真实 SKU。','绑定成功':'立即读取销售标签，保留【非】。','下一节点':'方案已取消标签，重新读取后显示「-」。'})[v]
 document.querySelectorAll('.demoCtl button').forEach(b=>b.classList.toggle('chosen',b.dataset.value===v))
 let ctrl=document.querySelector('.demoCtl input,.demoCtl select');if(ctrl){if(r===3&&![...ctrl.options].some(o=>o.value===v))ctrl.add(new Option(v,v),ctrl.options.length-1);ctrl.value=v}
 for(let f of document.querySelectorAll('.canvas iframe')){
 let doc=f.contentDocument;if(!doc?.getElementById('whole'))continue
+if(codes[r]==='SY-MANAGER')f.contentWindow.showManager?.(v)
 if(codes[r]==='SY-SALES'){
  for(const e of doc.querySelectorAll('[data-bound]'))e.textContent=v==='未绑定'?e.dataset.old:e.dataset.bound
  doc.getElementById('tag').textContent=v==='绑定成功'?'非标机':'-'
@@ -289,9 +310,10 @@ let i=rows(r)[0],j=d?d-1:match(r,i,0)?0:1
 panel.innerHTML='<div style="color:#9c4b00;font-size:13px;margin-bottom:10px">仅供评审，整页其他内容仅供参考</div><div class=line><h1>'+names[r]+'</h1><div class=headActions><button id=launch class=primary onclick="compare('+i+','+j+')">对照本次改动 →</button></div></div><div class=line><aside>'+(codes[r]==='SY-SALES'?'管理端　›　工程批价审批 / 二次批价审批　›　设备清单':'用户端　›　新建工程项目单　›　使用方信息')+''+(r===1?'　›　已签单':'')+'</aside><small><span class=cardTag>红框为改动项</span>'+(r<2?' · 橙框为联动项':'')+'</small></div>'+inlineDemo()+'<div class=line style="margin-top:17px"><h2 style="margin:0" id=scTitle></h2><input type=search id=sceneQ placeholder="搜索场景或验收内容" oninput="filter=this.value;table()"></div><div id=matrix class=matrix></div>'
 $('sceneQ').value=filter;table();mount(panel)
 }
+function managerScene(v){return v==='新建项目单'?1:v==='新建批价单'?18:v==='登录审批'?10:v==='工程批价（首次）'?22:23}
 function table(){
 let ids=rows(r).filter(i=>(data[i].role+data[i].title+checksFor(r,i).join(' ')).includes(filter.trim()))
-const start=$('launch');start.disabled=!ids.length;start.onclick=()=>{if(ids.length)compare(ids[0],d?d-1:match(r,ids[0],0)?0:1)};scTitle.textContent='涉及页面场景（'+ids.length+'）'
+const start=$('launch');start.disabled=!ids.length;start.onclick=()=>{const preferred=codes[r]==='SY-MANAGER'?managerScene(values[r]):ids[0];const scene=ids.includes(preferred)?preferred:ids[0];if(ids.length)compare(scene,d?d-1:match(r,scene,0)?0:1)};scTitle.textContent='涉及页面场景（'+ids.length+'）'
 const ends=[0,1].filter(j=>!d||d===j+1),labels=['PC','移动端']
 const head='<thead><tr><th>页面与场景</th><th>本次改动与验收</th>'+ends.map(j=>'<th>'+labels[j]+'</th>').join('')+'<th>文档</th></tr></thead>'
 const body=ids.map(i=>{
@@ -312,7 +334,8 @@ function prepareScene(source,url){
  const file=decodeURIComponent(u.pathname.split('/').pop())
  const attrs=' data-scene-file="'+esc(file)+'" data-scene-search="'+esc(u.search)+'"'
  const loader='<script src="'+esc(new URL(frozen?.navigation||'页面跳转.js',document.baseURI).href)+'"'+attrs+'><\/script>'
- return source.replace(/<\/body>/i,()=>loader+'</body>').replaceAll('history.back()', 'window.__iterationBack()').replace(/<head\b[^>]*>/i,h=>h+'<script>window.__iterationBack=()=>parent.postMessage({type:"iteration-back"},"*")<\/script>')
+ const prepared=/批价单详情(?:_移动端)?\.html$/.test(file)&&!frozen?source.replace(/<body\b[^>]*>/i,tag=>tag+loader):source.replace(/<\/body>/i,()=>loader+'</body>')
+ return prepared.replaceAll('history.back()', 'window.__iterationBack()').replace(/<head\b[^>]*>/i,h=>h+'<script>window.__iterationBack=()=>parent.postMessage({type:"iteration-back"},"*")<\/script>')
 }
 function popRoute(){
  routeTicket++
@@ -404,6 +427,21 @@ form.className=j?'narrow':''
 
 views.innerHTML=['PC','移动端'].map((t,h)=>match(k,i,h)?'<button class="'+(h===j?'on':'')+'" onclick="launch('+i+','+h+','+k+')">'+t+'</button>':'').join('')
 focusNote.textContent='载入中';guide.hidden=true
+if(codes[k]==='SY-MANAGER'){
+ const scene=new URL(url)
+ if([8,9,11,15,26,27,30,31,32,33].includes(i)){
+   for(const [name,value] of Object.entries({recordStatus:'通过',finished:'1',final:[27,32,33].includes(i)?'101,103':'101,102'}))scene.searchParams.set(name,value)
+ }
+ if(i===22||i===23){
+   const state=i===22?'首次':values[k]?.split(' · ')[1]||'可调整'
+   scene.searchParams.set('orders',state==='首次'?'无':state==='可调整'?'取消成功':'有效')
+   scene.searchParams.set('roster',state==='失效换人'?'101,103,104':'101,102,103,104')
+   scene.searchParams.set('previous','101,102')
+   scene.searchParams.set('recordId','manager-'+i+'-'+state)
+ }
+ if([5,6,28,29].includes(i))scene.searchParams.set('effective',i<7?'102':'101,103')
+ url=scene.href
+}
 let path=new URL(url),params=JSON.stringify(path.search),hash=JSON.stringify(path.hash)
 src=src.replaceAll('history.replaceState(', 'void(').replaceAll('new URLSearchParams(location.search)','new URLSearchParams('+params+')').replace('window.location&&window.location.hash',hash)
 form.onload=()=>{
@@ -438,7 +476,8 @@ if(opened>=1&&opened<=4){
 const industry=lookup('行业大类')?.parentElement.querySelector('select,button')
 target=[doc.getElementById('locality0107'),doc.querySelector('.filing-0107'),doc.getElementById('bidDate'),industry,lookup('客户类型')?.parentElement.querySelector('select,button')][req]
 }
-if(!target?.offsetHeight){
+if(codes[req]==='SY-MANAGER')target=doc.getElementById('businessManager')
+if(!target?.offsetHeight&&codes[req]!=='SY-MANAGER'){
 const label=lookup(names[req])||[...doc.querySelectorAll('div,span,td')].find(x=>x.offsetHeight&&x.childElementCount<2&&x.textContent.trim().startsWith(names[req])&&x.textContent.trim().length<22);target=label?.parentElement?.offsetHeight>0&&label.parentElement.offsetHeight<150?label.parentElement:label
 }
 if(target?.offsetHeight){
@@ -447,7 +486,7 @@ if(req<2)doc.querySelectorAll('.biz-check-wrap button').forEach(b=>{if((b.closes
 focusNote.textContent=req===4&&opened>0?'示例数据':'已定位';guide.hidden=true
 return target}
 focusNote.textContent='场景说明';guide.hidden=false
-guide.textContent=names[req]+' · '+brief(req,opened)+'。'+(opened===7?'打开「签单确认」后查看。':opened>=16?'请展开关联项目参考，查看使用方信息。':'当前画面未找到可见字段，请结合本次规则查看。')
+guide.textContent=names[req]+' · '+brief(req,opened)+'。'+(codes[req]==='SY-MANAGER'?'请核对业务线与本轮审批状态。':opened===7?'打开「签单确认」后查看。':opened>=16?'请展开关联项目参考，查看使用方信息。':'当前画面未找到可见字段，请结合本次规则查看。')
 }
 function locate(){
 show=true
@@ -462,8 +501,15 @@ if(!doc.querySelector('#searchGrid.expanded'))doc.querySelector('#expandBtn')?.c
 }
 if(opened===7&&!lookup('是否工商备案')){if(mobile)w.openMobileSign0107?.();else w.showSign?.()}
 if(codes[req]==='SY-SALES'){if(mobile){doc.querySelector('.tab')?.click();if(!doc.querySelector('#pdMask.show'))w.openBatchProductDetail?.(opened===23?1:0)}else if(doc.getElementById('drawerPanel')?.classList.contains('open'))w.toggleDrawer?.();const field=paint();field?.scrollIntoView({block:'center',inline:'center'});return}
-if(!mobile&&opened>=22&&w.toggleDrawer&&!doc.getElementById('drawerPanel')?.classList.contains('open'))w.toggleDrawer();
-if(opened>=16&&!lookup('客户属地')){
+if(codes[req]==='SY-MANAGER'){
+ if(opened<=4&&!mobile&&(!doc.querySelector('.biz-type-option.active')||doc.querySelector('.biz-type-option.active').textContent.includes('请选择')))doc.querySelectorAll('.biz-type-option')[1]?.click()
+ if([18,20].includes(opened)&&!doc.getElementById('businessManager')?.offsetHeight){
+   if(mobile){w.openProjectPicker?.();w.chooseProject?.(0);w.confirmProject?.()}
+   else{w.openProjectModal?.();doc.querySelector('tr[data-idx]')?.click();w.confirmProject?.()}
+ }
+ if(!doc.getElementById('businessManager')?.offsetHeight)w.requestAnimationFrame(()=>{if(doc===form.contentDocument&&show)paint()?.scrollIntoView({block:'center'})})
+}else if(!mobile&&opened>=22&&w.toggleDrawer&&!doc.getElementById('drawerPanel')?.classList.contains('open'))w.toggleDrawer();
+if(codes[req]!=='SY-MANAGER'&&opened>=16&&!lookup('客户属地')){
 if([18,20].includes(opened)){
 if(mobile&&w.PROJECTS&&w.selectProjectData){w.selectProjectData(w.PROJECTS[0]);w.switchTab?.('ref')}
 if(opened===20&&!mobile&&w.openProjectModal){w.openProjectModal();const tr=doc.querySelector('tr[data-idx]');if(tr){w.currentProjectRow=tr;w.confirmProject()}else w.closeProjectModal?.()}
@@ -515,6 +561,7 @@ let doc=data[i].prds[j]
 if(!doc)return null
 let term=names[k],fields=doc.rows.filter(x=>x[1]===term)
 if(!fields.length)fields=doc.rows.filter(x=>x[1].includes(term))
+if(codes[k]==='SY-MANAGER')fields=doc.rows.filter(x=>x[0]===doc.id+'-manager')
 if(doc.id==='SY012'&&codes[k]==='SY-FILE'&&[6,7].includes(i))fields=doc.rows.filter(a=>a[0]===(i===7?'SY012-145':'SY012-71'))
 let path=frozen?frozen.docs[doc.id]:'PRD/'+doc.id+'.html';if(!path)throw Error('缺少同期 PRD');return {doc,fields,path,link:path+(fields.length?'#'+fields[0][0]:'?q='+encodeURIComponent(term))}
 }
