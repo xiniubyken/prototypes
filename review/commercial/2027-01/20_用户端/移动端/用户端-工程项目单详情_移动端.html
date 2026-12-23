@@ -413,10 +413,11 @@ const engineering0107 = (() => {
     <button class="tab active" data-panel="detail" onclick="switchPanel('detail',this)">项目单详情</button>
     <button class="tab" data-panel="progress" onclick="switchPanel('progress',this)">审批进度</button>
     <button class="tab" data-panel="related" onclick="switchPanel('related',this)">关联批价单</button>
-  </nav>
+  <button class="tab" id="roTab" role="button" tabindex="0">关联订单详情</button></nav>
 
   <div class="content">
-    <section class="panel active" id="detailPanel">
+    <div id="roPanel" data-side="user" data-mobile="1" data-project="1" class="panel ro-root"></div>
+<section class="panel active" id="detailPanel">
       <div class="reject-box" id="rejectBox"></div>
 
       <section class="section">
@@ -1227,5 +1228,5 @@ function goBack(){ history.back(); }
  }
  
 </script>
-<div style="pointer-events:none;position:fixed;bottom:5px;right:8px;z-index:2147483646;background:#fff3d8;color:#964311;border-radius:4px;padding:2px 6px;font:12px sans-serif">评审稿</div></body>
+<script src="../../10_管理端/PC/关联订单.js"></script><div style="pointer-events:none;position:fixed;bottom:5px;right:8px;z-index:2147483646;background:#fff3d8;color:#964311;border-radius:4px;padding:2px 6px;font:12px sans-serif">评审稿</div></body>
 </html>

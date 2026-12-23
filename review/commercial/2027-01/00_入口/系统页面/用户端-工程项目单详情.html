@@ -429,12 +429,13 @@ const engineering0107 = (() => {
 <div class="tab on" onclick="st(this,'t1')">工程单详情</div>
 <div class="tab" onclick="st(this,'t2')">审批进度</div>
 <div class="tab" onclick="st(this,'t3')">关联批价单</div>
-</div>
+<div class="tab" id="roTab" role="button" tabindex="0">关联订单详情</div></div>
 
 <!-- 滚动内容（纯内容区，无tab栏） -->
 <div class="scroll">
 
 <!-- Tab1: 工程单详情 -->
+<div id="roPanel" data-side="user" data-mobile="0" data-project="1" class="tp pi ro-root"></div>
 <div class="tp on pi" id="t1">
 
 <!-- 1.1 驳回原因（仅已驳回，红色底条，与批价单详情一致） -->
@@ -1419,5 +1420,5 @@ var FoldRecord = (function() {
   for(const node of document.querySelectorAll('.sub-block,.info-sub-block'))if(node.textContent.includes('是否工商备案'))node.dataset.filing='true';
  
 </script>
-<div style="pointer-events:none;position:fixed;bottom:5px;right:8px;z-index:2147483646;background:#fff3d8;color:#964311;border-radius:4px;padding:2px 6px;font:12px sans-serif">评审稿</div></body>
+<script src="../../10_管理端/PC/关联订单.js"></script><div style="pointer-events:none;position:fixed;bottom:5px;right:8px;z-index:2147483646;background:#fff3d8;color:#964311;border-radius:4px;padding:2px 6px;font:12px sans-serif">评审稿</div></body>
 </html>
