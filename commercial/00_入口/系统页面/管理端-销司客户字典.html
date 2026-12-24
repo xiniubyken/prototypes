@@ -96,7 +96,7 @@
     const field = document.getElementById('newMode');
     const notice = document.getElementById('notice');
     let savedMode = true;
-    try { savedMode = localStorage.getItem(modeKey) !== 'off'; } catch {}
+    try { savedMode = localStorage.getItem("sy:commercial:"+modeKey) !== 'off'; } catch {}
 
     function render() { mode.textContent = savedMode ? '开启' : '关闭'; }
 
@@ -112,7 +112,7 @@
     editor.addEventListener('close', () => {
       if (editor.returnValue !== 'save') return;
       savedMode = field.checked;
-      try { localStorage.setItem(modeKey, savedMode ? 'on' : 'off'); } catch {}
+      try { localStorage.setItem("sy:commercial:"+modeKey, savedMode ? 'on' : 'off'); } catch {}
       render();
       notice.hidden = false;
       notice.textContent = '演示配置已保存';

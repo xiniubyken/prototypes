@@ -389,7 +389,7 @@ const engineering0107 = (() => {
   const params = new URLSearchParams(location.search);
   const key = 'commercial-engineering-0107';
   function storage() {
-    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    try { return JSON.parse(localStorage.getItem("sy:commercial:"+key) || '{}'); }
     catch { return {}; }
   }
   function get(number) {
@@ -400,7 +400,7 @@ const engineering0107 = (() => {
     if (!number || number === '提交后自动生成') return;
     try {
       const first = storage();
-      localStorage.setItem(key, JSON.stringify({...first,[number]:{...get(number),...values}}));
+      localStorage.setItem("sy:commercial:"+key, JSON.stringify({...first,[number]:{...get(number),...values}}));
     } catch {}
   }
   function projectNumber() {
@@ -425,12 +425,12 @@ const engineering0107 = (() => {
     const bucket=limit===50?'user-party':'filing-or-admin';
     const quotaKey = key + '-quota-' + account + '-' + bucket + '-' + formatDate(new Date());
     try {
-      const used = Number(localStorage.getItem(quotaKey) || 0);
+      const used = Number(localStorage.getItem("sy:commercial:"+quotaKey) || 0);
       if (used >= limit) {
         (typeof toast === 'function' ? toast : alert)('当天查询企业真实性校验超'+limit+'次，请隔天重新提交');
         return false;
       }
-      localStorage.setItem(quotaKey, String(used + 1));
+      localStorage.setItem("sy:commercial:"+quotaKey, String(used + 1));
     } catch {}
     return true;
   }
@@ -490,7 +490,7 @@ const engineering0107 = (() => {
 <div class="tabs">
 <div class="tab on" onclick="st(this,'t1')"><span class="detail-change-new">工程单详情</span></div>
 <div class="tab" onclick="st(this,'t2')">审批进度</div>
-<div class="tab" onclick="st(this,'t3')">关联批价单</div>
+<div class="tab" onclick="st(this,'t3')">关联批价单</div><div class="tab" id="roTab" role="button" tabindex="0">关联订单详情</div>
 </div>
 
 <div class="scroll">
@@ -561,7 +561,7 @@ const engineering0107 = (() => {
   <div id="pjCards"></div>
 </div>
 
-</div><!-- end scroll -->
+<div id="roPanel" data-side="admin" data-mobile="0" data-project="1" class="tp pi ro-root"></div></div><!-- end scroll -->
 
 <!-- ===== 1. 审批流程弹窗（照搬工程作废-完整版双Tab） ===== -->
 <div class="af-overlay" id="afOverlay" style="display:none;">
@@ -1161,6 +1161,14 @@ const C={
  }
 }};
 
+// 同一工程的第二张关联批价单，供已签单、已完结场景使用
+for(const status of ['已签单','已完结']){
+ const list=C[status].d.pl;
+ const contextNo=new URLSearchParams(location.search).get('no');
+ const sampleNo=['GC202606250005','GC202606250008'].includes(contextNo)?contextNo:'粤东GCDT202606250001';
+ list[0].id=sampleNo+'-PJ01';
+ list.push({id:sampleNo+'-PJ02',biz:'中央空调',status:'已完结',equip:Array.from({length:11},(_,i)=>({name:['嵌入式室内机','风管式室内机','壁挂式室内机','多联机室外机','新风处理机','全热交换器','四面出风机','座吊式室内机','低静压风管机','高静压风管机','多联机模块机'][i],cate:'商用空调',sku:'GMV-'+(100+i),id:String(20001+i),qty:1,price:2000,approvePrice:2000,estimate:2000,depositRate:30,onlinePrice:2000,buyQty:1,shipQty:1,remark:'—'}))});
+}
 /* 主状态切换 */
 function mc(v){
 curM=v;
@@ -1789,5 +1797,5 @@ var FoldRecord = (function() {
  refreshSignedReadback0107();
  document.addEventListener('click',()=>queueMicrotask(engineering0107.update));
 </script>
-</body>
+<script src="关联订单.js"></script></body>
 </html>

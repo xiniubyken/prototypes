@@ -415,7 +415,7 @@ function toast(msg){
 }
 const modeKey = 'commercial-demo-yuedong-new-mode';
 function refreshModeTabs(){
-  const hidden = localStorage.getItem(modeKey) === 'off' ? 'pj' : 'eng';
+  const hidden = localStorage.getItem("sy:commercial:"+modeKey) === 'off' ? 'pj' : 'eng';
   const sel = document.getElementById('tabSelect');
   const groups = Object.keys(TAB_TITLE).filter(key => key !== hidden);
   for (const button of document.querySelectorAll('#seg button[data-tab]')) button.hidden = button.dataset.tab === hidden;

@@ -1121,7 +1121,7 @@ renderTable();
   heading.replaceChildren(orderButton);
   let bidOrder=0;
   sampleRows.forEach((r,index)=>{
-    let saved={};try{saved=JSON.parse(localStorage.getItem('commercial-engineering-0107')||'{}')[r.projectNo]||{}}catch{}
+    let saved={};try{saved=JSON.parse(localStorage.getItem("sy:commercial:"+'commercial-engineering-0107')||'{}')[r.projectNo]||{}}catch{}
     if(saved.customerType)r.customerType=saved.customerType==='总部'?'总包':saved.customerType;
     r.bidDate=saved.bidDate||(index%5===0?null:'2027-02-'+String(1+(index*7)%27).padStart(2,'0'));
     if(saved.industry)r.industry=saved.industry;

@@ -55,7 +55,10 @@ addEventListener('message',e=>{
   frame.parentNode.append(next)
 })
 
+let pendingOrderRow
+function orderSection(){return /^#SY0(12|20|44|50)-order-/.test(location.hash)}
 function mode(pair){
+  pendingOrderRow=null
   while(trail.length>1)popPage()
   paired=!!(pair&&end.value)
   $('#layout').classList.toggle('paired',paired)
@@ -66,6 +69,12 @@ function mode(pair){
   $('#open').href=end.value
   if(!paired){frame.removeAttribute('src');return}
   let url=new URL(end.value,location.href)
+  if(orderSection()){
+    url.searchParams.set('tab','orders');url.searchParams.set('no','粤东GCDT202606250001')
+    if(/^#SY0(12|44)-/.test(location.hash))url.searchParams.set('status','已签单')
+    else {url.searchParams.set('no','粤东GCDT202606250001-PJ01');url.searchParams.set('status','已完结')}
+    $('#open').href=url.href
+  }
   token=crypto.randomUUID()
   url.searchParams.set('embed','1');url.searchParams.set('prdReview',token);url.searchParams.set('fromPage','1')
   frame.src=url.href
@@ -78,6 +87,7 @@ function locate(row){
   focusRow(row);choices.replaceChildren()
   if(!paired)return
   while(trail.length>1)popPage()
+  if(orderSection()&&new URL(frame.src).searchParams.get('tab')!=='orders'){mode(true);pendingOrderRow=row;return}
   statusEl.textContent='未连接时请重新打开原型对照'
   frame.contentWindow.postMessage({channel:'sy-review',review:token,kind:'locate',key:row.id,value:row.dataset.field},location.protocol==='file:'?'*':location.origin)
 }
@@ -91,6 +101,7 @@ addEventListener('message',e=>{
   let m=e.data
   if(!paired||e.source!==frame.contentWindow||e.origin!==(location.protocol==='file:'?'null':location.origin)||m?.channel!=='sy-review'||m.review!==token)return
   if(m.kind==='ready')statusEl.textContent=rows.length?'点击原型标签或规则表首列定位':'本页为查看版，字段规则请看正文中的审批 PRD'
+  if(m.kind==='ready'&&pendingOrderRow){let row=pendingOrderRow;pendingOrderRow=null;locate(row)}
   if(m.kind==='located')statusEl.textContent=m.value===1?'已定位原型字段':m.value?'同名位置有多处，请按卡片核对':'未找到可见同名字段，请先展开对应区域或弹层'
   if(m.kind!=='pick'||typeof m.value!=='string')return
   let found=rows.filter(r=>norm(r.dataset.field)===norm(m.value))

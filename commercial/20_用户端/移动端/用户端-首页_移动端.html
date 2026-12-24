@@ -415,7 +415,7 @@ function toast(msg){
 }
 const modeKey = 'commercial-demo-yuedong-new-mode';
 function refreshModeTabs(){
-  const isLegacyMode = localStorage.getItem(modeKey) === 'off';
+  const isLegacyMode = localStorage.getItem("sy:commercial:"+modeKey) === 'off';
   const hidden = isLegacyMode ? 'pj' : 'eng';
   const sel = document.getElementById('tabSelect');
   const groups = Object.keys(TAB_TITLE).filter(key => key !== hidden);

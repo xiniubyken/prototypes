@@ -262,17 +262,17 @@
   const secondPriceKey = 'commercial-demo-second-price';
   function secondPriceRecords(number) {
     try {
-      const records = JSON.parse(localStorage.getItem(secondPriceKey) || '[]');
+      const records = JSON.parse(localStorage.getItem("sy:commercial:"+secondPriceKey) || '[]');
       return Array.isArray(records) ? records.filter(record => record?.number === number && Number.isFinite(record.time)) : [];
     } catch { return []; }
   }
 
   function recordSecondPrice(number) {
     try {
-      const records = JSON.parse(localStorage.getItem(secondPriceKey) || '[]');
+      const records = JSON.parse(localStorage.getItem("sy:commercial:"+secondPriceKey) || '[]');
       if (!Array.isArray(records) || !number) return false;
       records.push({number, time:Date.now()});
-      localStorage.setItem(secondPriceKey, JSON.stringify(records));
+      localStorage.setItem("sy:commercial:"+secondPriceKey, JSON.stringify(records));
       return true;
     } catch { return false; }
   }
@@ -756,6 +756,16 @@
         const no=control.getAttribute('onclick')?.match(/(?:gotoApprovePage\('|审批流程 )([^']+)/)?.[1]
         if(no)context.no=no
       }
+      if (/审批进度-(工程登录|工程批价|二次批价)$/.test(destination)) {
+        const tr=control.closest('tr')
+        context.no=params.get('no')||document.querySelector('.dh-tc,#pjNo,#summaryId')?.textContent.trim()
+        if(tr){
+          context.recordStatus=tr.cells[2]?.textContent.trim()
+          context.recordId=tr.dataset.recordId||[tr.cells[1]?.textContent.trim(),tr.cells[4]?.textContent.trim(),tr.cells[0]?.textContent.trim()].join('-')
+          if(tr.dataset.finished)context.finished=tr.dataset.finished
+          if(tr.dataset.managerIds)context.final=tr.dataset.managerIds
+        }
+      }
       if (control.matches('.op-process')) context.flow = '1';
       if (mobile && page === '管理端-工程审批' && control.matches('.li, .act-view')) {
         const status = control.closest('.li')?.querySelector('.pill')?.textContent.trim();
@@ -788,3 +798,283 @@
   css.textContent='.change-0107{display:none!important}';
   document.head.append(css);
 })();
+
+// 商用工程 · 业务经理。按审批记录保存人员 ID，工程单与批价单分别生效。
+(function businessManagers(){
+  const script=document.currentScript, replay=script.dataset.sceneFile && location.href.startsWith('about:srcdoc')
+  const file=replay?script.dataset.sceneFile:decodeURIComponent(location.pathname.split('/').pop())
+  const q=new URLSearchParams(replay?script.dataset.sceneSearch:location.search)
+  const mobile=file.endsWith('_移动端.html'), page=file.replace(/^(管理端|用户端)-/,'').replace(/(_移动端)?\.html$/,'')
+  const keys={
+    代建项目单:'newP',新建工程项目单:'newP',批价单代客申请:'newQ',新建工程批价单:'newQ',新建二次批价:'newR',
+    非跨区审批页:'editP',省外跨区审批页:'editP',批价单审批页:'editQ',工程审批_批价单:'editQ',二次批价审批页:'editR',
+    工程项目单详情:'infoP',批价单详情:'infoQ','审批进度-工程登录':'viewP','批价单-审批进度-工程批价':'viewQ','批价单-审批进度-二次批价':'viewR'
+  }
+  let mode=keys[page.replace(/_查看版$/,'')]
+  if(!mode)return
+  if(/_查看版$/.test(page)||q.get('review')==='1')mode=mode.replace('edit','view')
+  const kind=mode.slice(-1), project=kind==='P', second=kind==='R', edit=mode.startsWith('edit'), info=mode.startsWith('info'), view=mode.startsWith('view')
+  const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s)), get=k=>q.get(k)||''
+  const no=get('no')||get('project')||$('#headerProjNo,#objNo,.obj-name,.dh-tc,#pjNo,#summaryId')?.textContent.trim().split(/[（(\s]/)[0]||'sample', doc='commercial.manager.2.'+(project?'project.':'quote.')+no
+
+  const read=k=>{try{return JSON.parse(localStorage.getItem("sy:commercial:"+k))}catch{return null}}
+  const write=(k,v)=>{try{localStorage.setItem("sy:commercial:"+k,JSON.stringify(v))}catch{}}
+  // 本地原型数据。授权、订单和整轮完结标识分别取值，禁止用某一节点通过推断完结。
+  const people={101:'王皓（V10888）',102:'宋佳龙（V10626）',103:'陈晨（V10217）',104:'李欣（V10536）'}
+  const display=ids=>ids.map(id=>people[id]).filter(Boolean).join(' / ')
+  const parse=s=>[...new Set(s.split(',').map(Number).filter(id=>people[id]))]
+  const sequence=()=>read(doc+'.history')||[]
+  const explicit=get('recordId')||get('approvalId')
+  const round=explicit||(edit?(read(doc+'.pending.'+kind)||kind+'-'+Date.now()):kind)
+  const key=doc+'.'+kind+'.'+round
+  if(edit&&!explicit)write(doc+'.pending.'+kind,round)
+  const previous=()=>get('previous')?parse(get('previous')):read(doc+'.effective')?.ids||[101,102]
+  const cfg=()=>read('commercial.manager.config')||{}
+  const dealer=()=>get('dealer')||$('#dealerDispName')?.textContent.trim()||$('#refDealerName')?.textContent.trim()||'默认商家'
+  function options(line){
+    if(!line)return []
+    const set=cfg()[dealer()]?.[line]
+    if(Array.isArray(set))return parse(set.join(','))
+    if(q.has('roster'))return parse(get('roster'))
+    if(/冷链|地产/.test(line))return [103,104]
+    if(/家装/.test(line))return [101,104]
+    if(/工装/.test(line))return [102,103]
+    return second?[101,103,104]:[101,102,103,104]
+  }
+  function hasOrder(){
+    if(!second)return false
+    const states=read(doc+'.orders')|| (q.has('orders')?get('orders').split(','):second?['有效']:[])
+    return states.some(s=>s&&!['已取消','取消成功','无'].includes(s))
+  }
+  let line='', merchant='', chosen=[], manual=false,locked=[], invalid=[],missing=false, error='', host, picker, started=false, last=''
+  const make=(tag,cls,text)=>{const x=document.createElement(tag);x.className=cls;if(text)x.textContent=text;return x}
+  function button(text,fn,cls='bm-action'){let b=make('button',cls,text);b.type='button';b.onclick=fn;return b}
+  function refresh(){
+    const ids=options(line), old=previous(), lock=hasOrder()
+    locked=lock?old.filter(x=>ids.includes(x)):[]
+    invalid=second?old.filter(x=>!ids.includes(x)):[]
+    const stale=chosen.filter(x=>!ids.includes(x))
+    if(manual&&stale.length)missing=true
+    if(lock||second){
+      chosen=[...new Set([...locked,...(manual?chosen:old).filter(x=>ids.includes(x))])]
+      if(lock&&!invalid.length)chosen=locked.slice()
+    }else chosen=manual?chosen.filter(x=>ids.includes(x)):ids.slice()
+    if(invalid.length&&(lock||!manual)&&!chosen.some(x=>!old.includes(x)))missing=true
+    if(lock&&!invalid.length&&locked.length)missing=false
+  }
+  function validate(){
+    refresh()
+    if(!line)return '请先选择业务线。'
+    if(!options(line).length)return '请先配置业务经理。'
+    if(missing||!chosen.length)return '请选择有效的业务经理。'
+    return ''
+  }
+  function openPicker(){
+    refresh();render()
+    const dlg=make('dialog','bm-dialog'), ids=options(line), checks=[]
+    picker=dlg
+    dlg.append(make('h3','','修改业务经理'))
+    if(!ids.length)dlg.append(make('p','bm-warn','暂无可选业务经理'))
+    for(const id of ids){
+      const label=make('label',''), check=make('input','')
+      check.type='checkbox';check.value=id;check.checked=chosen.includes(id);check.disabled=locked.includes(id)
+      checks.push(check);label.append(check,make('span','',people[id]))
+      if(check.disabled)label.append(make('small','','已锁定'))
+      dlg.append(label)
+    }
+    const msg=make('div','bm-warn'), actions=make('div','bm-actions')
+    msg.role='alert'
+    const ok=button('确定',()=>{
+      const next=checks.filter(c=>c.checked).map(c=>Number(c.value))
+      if(!next.length||hasOrder()&&invalid.length&&!next.some(x=>!previous().includes(x))){msg.textContent=invalid.length?'请至少选择一名接替人员':'请至少选择一名业务经理';return}
+      if(!next.every(x=>options(line).includes(x))){dlg.close();openPicker();return}
+      chosen=next;manual=true;missing=false;error='';refresh();dlg.close();render()
+    },'bm-primary')
+    ok.disabled=!ids.length
+    actions.append(button('取消',()=>dlg.close()),ok);dlg.append(msg,actions)
+    dlg.onclose=()=>{dlg.remove();picker=null}
+    document.body.append(dlg);dlg.showModal()
+  }
+  function finalIds(){
+    const current=read(key+'.final'), status=get('recordStatus')||get('status')
+    if(info)return read(doc+'.effective')?.ids||parse(get('effective'))
+    if(status&&!['通过','已通过','审批通过'].includes(status)||get('finished')==='0')return []
+    if(explicit&&current?.passed&&current.finished)return current.ids
+    return get('finished')==='1'&&['通过','已通过','审批通过'].includes(status)?parse(get('final')):[]
+  }
+  function render(){
+    if(!host)return
+    let ids=info||view?finalIds():!edit&&second?previous():chosen
+    let hide=view&&!ids.length||!info&&!view&&!edit&&!line
+    let tip=error, canEdit=edit&&(!hasOrder()||invalid.length||!locked.length)
+    if(!tip&&!view&&!info&&invalid.length&&missing){
+      tip=edit?display(invalid)+' 已失效':''
+    }
+    const sig=JSON.stringify([ids,hide,tip,canEdit,line,error,missing])
+    if(last===sig)return
+    last=sig;host.hidden=hide;host.replaceChildren()
+    if(hide)return
+    const label=make('span','bm-title','业务经理'), val=make('span','bm-value',display(ids)||(info?'—':!options(line).length?'未配置':missing?'待重选':'未配置'))
+    if(!edit&&!info&&!view&&second&&invalid.length){
+      val.textContent=ids.map(id=>people[id]+(invalid.includes(id)?'（已失效）':'')).join(' / ')
+    }
+    if(edit)label.append(make('span','bm-warn',' *'))
+    host.append(label,val)
+    if(canEdit)host.append(button('修改',openPicker))
+    else if(edit&&locked.length)host.append(make('small','bm-locked','已锁定'))
+    if(tip)host.append(make('div',error||missing||!options(line).length?'bm-tip bm-warn':'bm-tip',tip))
+  }
+  function findLabel(text){return all('.lab,.il,.form-label,.field-label,.k').find(e=>e.textContent.trim().replace(/[：*\s]/g,'')===text)}
+  function locate(){
+    if(info)return mobile?$('#basicKv,#basicInfo'):findLabel('业务线')?.closest('.ii')||$('.ii')
+    if(view)return mobile?$('.summary,.meta,.objbar,.doc-status-bar')||$('.nav'):$('.form-page-header,.doc-status-bar')
+    if(project){
+      const pick=$('#approvalBizLineRow,.biz-type-selector,#v_biz')
+      return pick?.closest('.row,.fi,.field-row,.approval-change-line')||pick?.parentElement||findLabel('业务线')?.parentElement
+    }
+    if(edit)return mobile?$('.objbar'):$('.form-page-header')
+    if(second)return mobile?$('.project-meta,.project-zone'):$('.project-selected-card,.form-page-header')
+    return mobile?$('.biz-row'):$('#quoteBizLineRow,.sales-type-selector')?.closest('#quoteBizLineRow')||$('.sales-type-selector')?.parentElement
+  }
+  function currentLine(){
+    let val=project?$('.biz-type-option.active,#v_biz,#bm-line'):(edit||second?$('.biz-tag,#pjDispBiz,.project-meta .tag'):$('.sales-type-tag.active,.biz-row .biz-value'))
+    let s=val?.tagName==='SELECT'?val.value:val?.textContent.trim()
+    if(!s&&(edit||second))s=get('line')||'中央空调'
+    return /请选择|^--/.test(s)?'':(s||'').replace(/^业务线：|业务线$/g,'')
+  }
+  function sync(){
+    const anchor=locate()
+    if(!anchor)return
+    if(edit&&project&&!$('.biz-type-selector,#bm-line')){
+      const el=$('#approvalBizLineValue')||anchor.querySelector('.val')
+      if(el){
+        const select=make('select','');select.id='bm-line';select.setAttribute('aria-label','业务线')
+        for(const l of ['中央空调','冷链'])select.add(new Option(l,l))
+        select.value=get('line')||el.textContent.trim()||'中央空调'
+        el.replaceChildren(select)
+      }
+    }
+    if(!host?.isConnected){
+      host=make('div','bm-row'+(mobile?' bm-mobile':'')+(info?' bm-info':''));host.id='businessManager';host.tabIndex=-1;host.setAttribute('aria-live','polite')
+      if(info&&mobile)anchor.append(host)
+      else anchor.after(host)
+      last=''
+    }
+    let next=currentLine()
+    if(!started||next!==line||merchant!==dealer()){
+      line=next;merchant=dealer();manual=false;missing=false;error='';chosen=[]
+      const draft=read(key+'.draft')
+      if(!started&&edit&&draft?.line===line&&draft.merchant===merchant){manual=draft.manual;chosen=draft.ids}
+      started=true
+      if(edit&&project){
+        all('.approval-biz-region-item').forEach((el,n)=>el.hidden=line==='冷链'&&n>1)
+        const row=all('.form-label,#basicWrap .lab').find(el=>el.textContent.trim()==='业务线')
+        const value=row?.parentElement.querySelector('.field-readonly,.val')
+        if(value&&value.textContent!==line)value.textContent=line||'—'
+      }
+    }
+    if(info)renderHistory()
+    if(view){
+      const status=get('recordStatus')||get('status')
+      const badge=$('#headerStatusBadge,#approvalPill,#ftState .pill,#docStatusTitle')
+      const label=finalIds().length?'已通过 · 已完结':status
+      if(badge&&label&&badge.textContent!==label){badge.textContent=label;if(finalIds().length)badge.style.color='#217650'}
+    }
+    refresh();render()
+  }
+  function renderHistory(){
+    const list=mobile?$('#progressCards,#progressList,.al-card') : $('#aptb')
+    if(!list)return
+    const target=list.matches('.al-card')?list.parentElement:list, history=sequence()
+    if(!history.length||target.querySelector('[data-bm-history]')?.dataset.bmHistory===history[0].round)return
+    target.querySelectorAll('[data-bm-history]').forEach(n=>n.remove())
+    for(const item of history.slice().reverse()){
+      const type={P:'工程登录',Q:'工程批价',R:'二次批价'}[item.kind]
+      const route=(file.startsWith('管理端')?'管理端':'用户端')+'-'+(project?'':'批价单-')+'审批进度-'+type
+      const open=e=>{e.preventDefault();e.stopPropagation();window.CommercialNavigation.go(route,{no,recordId:item.round,recordStatus:'通过',finished:'1'})}
+      const row=make(mobile?'div':'tr',mobile?'bm-history':'')
+      row.dataset.bmHistory=item.round
+      if(mobile)row.append(make('span','',type+' · 已通过'),make('small','',item.time),button('查看',open))
+      else {
+        for(const val of ['—',type,'通过',item.time,item.time])row.append(make('td','',val))
+        const cell=make('td','');cell.append(button('查看',open));row.append(cell)
+      }
+      target.prepend(row)
+    }
+  }
+  function guard(){
+    if(!edit)return
+    const name=mobile?(project?'submitOpinion':'submitReview'):'confirmApprove', original=window[name]
+    if(typeof original!=='function'||original.managerGuard)return
+    function checked(...args){
+      if(mobile&&(project?typeof currentOpinionMode!=='undefined'&&currentOpinionMode!=='approve':typeof reviewMode!=='undefined'&&reviewMode!=='pass'))return original.apply(this,args)
+      sync();error=validate()
+      if(error){
+        if(!mobile)window.closeApproveModal?.()
+        else if(project)window.closeOpinion?.()
+        else window.closeReview?.()
+        render();host?.scrollIntoView({block:'center'});host?.focus({preventScroll:true});return
+      }
+      if(kind==='Q'&&(mobile?typeof priceType!=='undefined'&&(!priceType||!accountingUnit):typeof currentSalesType!=='undefined'&&(!currentSalesType||!$('#accountingUnit')?.value)))return original.apply(this,args)
+      const result=original.apply(this,args)
+      const data={line,merchant,ids:chosen.slice(),manual,round,passed:true,finished:get('terminal')==='1'}
+      write(key+'.draft',data)
+      if(data.finished&&!read(key+'.final')){
+        write(key+'.final',data);write(doc+'.effective',data)
+        write(doc+'.history',[{round,kind,time:new Date().toLocaleString('zh-CN',{hour12:false})},...sequence()])
+        if(!explicit)write(doc+'.pending.'+kind,null)
+      }
+      return result
+    }
+    checked.managerGuard=true;window[name]=checked
+  }
+  function init(){
+    if(edit&&project){
+      const draft=read(key+'.draft')
+      if(draft?.line&&draft.merchant===dealer()){
+        const opt=all('.biz-type-option').find(e=>e.textContent.trim()===draft.line)
+        if(opt)opt.click()
+        else q.set('line',draft.line)
+      }
+    }
+    const css=make('style','')
+    css.textContent=`
+      .approval-change-tag:after,.detail-change-new:after,.quote-change-new:after,.quote-biz-change:after,.progress-change-new:after,.accounting-revision{display:none!important;content:none!important}
+      #businessManager[hidden]{display:none!important}
+      #businessManager{box-sizing:border-box;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;padding:12px 18px;background:#fff;color:#1f2937;font:14px/1.6 "Microsoft YaHei",sans-serif;grid-column:1/-1;flex-shrink:0;overflow-wrap:anywhere;min-width:0;white-space:normal;text-align:left}
+      #businessManager:focus{outline:2px solid #de8845;outline-offset:-2px}
+      #businessManager.bm-info{padding:4px 0;background:transparent}
+      #businessManager.bm-mobile{font-size:14px;padding:11px 15px;gap:5px 10px}
+      #businessManager.bm-mobile.bm-info{padding:8px 0}
+      .form-card-body #businessManager,.section-bd #businessManager,.cb #businessManager{padding:9px 0 0;background:transparent}
+      #businessManager .bm-title{color:#606b7c;font-weight:500;white-space:nowrap}
+      #businessManager .bm-value{flex:0 1 auto;max-width:100%}
+      #businessManager.bm-mobile .bm-value{flex:1;min-width:110px}
+      #businessManager .bm-locked{color:#6b778c;font-size:12px}
+      #businessManager .bm-tip{flex-basis:100%;color:#687588;font-size:12px}
+      #businessManager .bm-warn,.bm-dialog .bm-warn{color:#b44916}
+      #bm-line{color:#284b85;border:1px solid #bbcbe6;border-radius:5px;background:white;padding:5px 10px;font-size:14px}
+      #businessManager .bm-action,.bm-dialog button{font:14px/1.6 "Microsoft YaHei",sans-serif;cursor:pointer;border:0;background:transparent;color:#315fba;padding:2px 6px}
+      .bm-dialog{margin:auto;padding:21px 22px;border:none;border-radius:12px;box-sizing:border-box;width:min(416px,94vw);max-height:90vh;overflow:auto;color:#202b3e;background:white;box-shadow:0 12px 54px #13234530;font:14px/1.6 "Microsoft YaHei",sans-serif}
+      .bm-history{display:flex;align-items:center;justify-content:space-between;background:white;padding:15px 10px;gap:6px;border-bottom:1px solid #ebedf0}
+      .bm-history small{color:#687588}
+      [data-bm-history] button{background:transparent;color:#345997;border:none;cursor:pointer;font-size:14px}
+      .bm-dialog::backdrop{background:#111e365c}
+      .bm-dialog h3{font-size:17px;margin:0 0 5px}
+      .bm-dialog p{color:#647185;margin:5px 0 10px;font-size:13px}
+      .bm-dialog label{display:flex;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid #eef1f6;cursor:pointer}
+      .bm-dialog small{margin-left:auto;color:#74829b}
+      .bm-dialog input{appearance:auto;width:16px;height:16px;accent-color:#325da7}
+      .bm-dialog .bm-actions{display:flex;gap:14px;justify-content:flex-end;margin-top:20px}
+      .bm-dialog .bm-primary{background:#345997;color:white;border-radius:6px;padding:6px 21px}
+      .bm-dialog button:disabled{opacity:.5;cursor:default}`
+    document.head.append(css)
+    let queued=false
+    function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;sync();guard()})}}
+    new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden']})
+    for(const evt of ['change','focus','storage','pageshow','visibilitychange'])window.addEventListener(evt,schedule,true)
+    sync();guard()
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()
+})();
+

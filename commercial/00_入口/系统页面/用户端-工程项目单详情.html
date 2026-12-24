@@ -325,7 +325,7 @@ const engineering0107 = (() => {
   const params = new URLSearchParams(location.search);
   const key = 'commercial-engineering-0107';
   function storage() {
-    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    try { return JSON.parse(localStorage.getItem("sy:commercial:"+key) || '{}'); }
     catch { return {}; }
   }
   function get(number) {
@@ -336,7 +336,7 @@ const engineering0107 = (() => {
     if (!number || number === '提交后自动生成') return;
     try {
       const first = storage();
-      localStorage.setItem(key, JSON.stringify({...first,[number]:{...get(number),...values}}));
+      localStorage.setItem("sy:commercial:"+key, JSON.stringify({...first,[number]:{...get(number),...values}}));
     } catch {}
   }
   function projectNumber() {
@@ -361,12 +361,12 @@ const engineering0107 = (() => {
     const bucket=limit===50?'user-party':'filing-or-admin';
     const quotaKey = key + '-quota-' + account + '-' + bucket + '-' + formatDate(new Date());
     try {
-      const used = Number(localStorage.getItem(quotaKey) || 0);
+      const used = Number(localStorage.getItem("sy:commercial:"+quotaKey) || 0);
       if (used >= limit) {
         (typeof toast === 'function' ? toast : alert)('当天查询企业真实性校验超'+limit+'次，请隔天重新提交');
         return false;
       }
-      localStorage.setItem(quotaKey, String(used + 1));
+      localStorage.setItem("sy:commercial:"+quotaKey, String(used + 1));
     } catch {}
     return true;
   }
@@ -429,12 +429,13 @@ const engineering0107 = (() => {
 <div class="tab on" onclick="st(this,'t1')">工程单详情</div>
 <div class="tab" onclick="st(this,'t2')">审批进度</div>
 <div class="tab" onclick="st(this,'t3')">关联批价单</div>
-</div>
+<div class="tab" id="roTab" role="button" tabindex="0">关联订单详情</div></div>
 
 <!-- 滚动内容（纯内容区，无tab栏） -->
 <div class="scroll">
 
 <!-- Tab1: 工程单详情 -->
+<div id="roPanel" data-side="user" data-mobile="0" data-project="1" class="tp pi ro-root"></div>
 <div class="tp on pi" id="t1">
 
 <!-- 1.1 驳回原因（仅已驳回，红色底条，与批价单详情一致） -->
@@ -1419,5 +1420,5 @@ var FoldRecord = (function() {
   for(const node of document.querySelectorAll('.sub-block,.info-sub-block'))if(node.textContent.includes('是否工商备案'))node.dataset.filing='true';
  
 </script>
-</body>
+<script src="../../10_管理端/PC/关联订单.js"></script></body>
 </html>

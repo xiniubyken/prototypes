@@ -4,11 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>管理端-代客申请</title>
-<!--
-  管理端-代客申请（移动端工作稿）
-  设计稿目录：对应正式原型
-  对齐原则：设计稿控制视觉与交互，PC 控制业务与状态；先选经销商，再录入表单；新建/代客申请/状态分支要对齐 PC 的逻辑。
--->
+
 <style>
 :root{--blue:#0868d7;--bg:#f5f6f7;--text:#292929;--line:#ececec;--red:#ff5158;--safe-bottom:env(safe-area-inset-bottom)}
 *{box-sizing:border-box}
@@ -498,7 +494,7 @@ const engineering0107 = (() => {
   const params = new URLSearchParams(location.search);
   const key = 'commercial-engineering-0107';
   function storage() {
-    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    try { return JSON.parse(localStorage.getItem("sy:commercial:"+key) || '{}'); }
     catch { return {}; }
   }
   function get(number) {
@@ -509,7 +505,7 @@ const engineering0107 = (() => {
     if (!number || number === '提交后自动生成') return;
     try {
       const first = storage();
-      localStorage.setItem(key, JSON.stringify({...first,[number]:{...get(number),...values}}));
+      localStorage.setItem("sy:commercial:"+key, JSON.stringify({...first,[number]:{...get(number),...values}}));
     } catch {}
   }
   function projectNumber() {
@@ -534,12 +530,12 @@ const engineering0107 = (() => {
     const bucket=limit===50?'user-party':'filing-or-admin';
     const quotaKey = key + '-quota-' + account + '-' + bucket + '-' + formatDate(new Date());
     try {
-      const used = Number(localStorage.getItem(quotaKey) || 0);
+      const used = Number(localStorage.getItem("sy:commercial:"+quotaKey) || 0);
       if (used >= limit) {
         (typeof toast === 'function' ? toast : alert)('当天查询企业真实性校验超'+limit+'次，请隔天重新提交');
         return false;
       }
-      localStorage.setItem(quotaKey, String(used + 1));
+      localStorage.setItem("sy:commercial:"+quotaKey, String(used + 1));
     } catch {}
     return true;
   }

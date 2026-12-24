@@ -126,7 +126,7 @@
         addAction('新建批价单',()=>CommercialNavigation.go('用户端-新建工程批价单'));
         addAction('新建工程备货',()=>{field('message').textContent='新建工程备货页面暂未提供';});
       } else {
-        if (localStorage.getItem('commercial-demo-yuedong-new-mode') === 'off') addAction('新建工程',()=>{field('message').textContent='旧模式新建工程页面暂未提供';});
+        if (localStorage.getItem("sy:commercial:"+'commercial-demo-yuedong-new-mode') === 'off') addAction('新建工程',()=>{field('message').textContent='旧模式新建工程页面暂未提供';});
         addAction('新建周转机',()=>{field('message').textContent='新建周转机页面暂未提供';});
       }
     }

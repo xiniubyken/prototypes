@@ -231,10 +231,11 @@ button{font:inherit;cursor:pointer}
   <nav class="tabs">
     <button class="tab on" data-panel="detail" onclick="switchPanel('detail',this)">批价单详情</button>
     <button class="tab" data-panel="progress" onclick="switchPanel('progress',this)">审批进度</button>
-  </nav>
+  <button class="tab" id="roTab" role="button" tabindex="0">关联订单详情</button></nav>
 
   <div class="content">
-    <div class="panel on" id="detailPanel">
+    <div id="roPanel" data-side="admin" data-mobile="1" data-project="0" class="panel ro-root"></div>
+<div class="panel on" id="detailPanel">
       <div class="reject-card" id="rejectCard" style="display:none">
         <div class="rb" id="rejectBody"></div>
         <div class="rtt" id="rejectTime"></div>
@@ -509,7 +510,7 @@ function closeProd(e){
   document.getElementById('prodMask').classList.remove('on');
 }
 function copyNo(){
-  const txt='粤东GCDT202606250001-PJ001';
+  const txt=document.getElementById('pjNo').textContent;
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast('已复制批价单号'),()=>toast('原型占位：复制批价单号'));}else toast('原型占位：复制批价单号');
 }
 
@@ -684,5 +685,5 @@ initStateTools();renderAll();
 </script>
 
 <script defer src="../../WPS文档链接.js"></script>
-</body>
+<script src="../../../10_管理端/PC/关联订单.js"></script></body>
 </html>

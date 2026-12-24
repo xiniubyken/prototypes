@@ -290,7 +290,7 @@ select.ds-sel,select.ds-sub{padding:4px 8px;border:1px solid var(--border);borde
 <!-- Tab -->
 <div class="tabs">
   <div class="tab on" onclick="st(this,'t1')">批价单详情</div>
-  <div class="tab" onclick="st(this,'t2')">审批进度</div>
+  <div class="tab" onclick="st(this,'t2')">审批进度</div><div class="tab" id="roTab" role="button" tabindex="0">关联订单详情</div>
 </div>
 
 <div class="scroll">
@@ -367,7 +367,7 @@ select.ds-sel,select.ds-sub{padding:4px 8px;border:1px solid var(--border);borde
   <!-- 审批节点时间线 & 审批流程图已隐藏 -->
 </div><!-- end t2 -->
 
-</div><!-- end scroll -->
+<div id="roPanel" data-side="admin" data-mobile="0" data-project="0" class="tp pi ro-root"></div></div><!-- end scroll -->
 
 <!-- ===== 1. 审批流程弹窗 ===== -->
 <div class="af-overlay" id="afOverlay" style="display:none;">
@@ -919,7 +919,7 @@ function render(data){
   var mainStatus=curM.split('-')[0];
 
   /* ===== 头部 ===== */
-  document.getElementById('pjNo').textContent=d.pjNo;
+  document.getElementById('pjNo').textContent=new URLSearchParams(location.search).get('no')||d.pjNo;
   document.getElementById('pjName').textContent='（'+d.pjName+'）';
   document.getElementById('hbz').textContent=d.biz;
   document.getElementById('sb').textContent=d.status;
@@ -1429,5 +1429,5 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <script defer src="../../00_入口/WPS文档链接.js"></script>
-</body>
+<script src="关联订单.js"></script></body>
 </html>

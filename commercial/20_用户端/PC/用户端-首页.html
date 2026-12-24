@@ -237,7 +237,7 @@
     const query = new URLSearchParams(location.search);
     const closedOrders = new Set();
     try {
-      for (const key of JSON.parse(sessionStorage.getItem(closedKey) || '[]')) closedOrders.add(key);
+      for (const key of JSON.parse(sessionStorage.getItem("sy:commercial:"+closedKey) || '[]')) closedOrders.add(key);
     } catch {}
     for (const [type, orders] of Object.entries(records)) {
       for (const order of orders) {
@@ -270,7 +270,7 @@
           names.map((name,index) => '<span><strong>' + values[index] + '</strong>' + name + '</span>').join('') + '</div>';
         return group;
       }));
-      try { sessionStorage.setItem(preference, mode); } catch {}
+      try { sessionStorage.setItem("sy:commercial:"+preference, mode); } catch {}
     }
 
     function showFeedback(label, message, confirmAction) {
@@ -376,7 +376,7 @@
         addOperation(label, () => showFeedback(label, '确定' + label + '吗？此操作无法撤销。', () => {
           record.status = '已关闭';
           closedOrders.add(type + ':' + record.no);
-          try { sessionStorage.setItem(closedKey, JSON.stringify([...closedOrders])); } catch {}
+          try { sessionStorage.setItem("sy:commercial:"+closedKey, JSON.stringify([...closedOrders])); } catch {}
           renderProject();
         }));
       }
@@ -451,7 +451,7 @@
       renderEngineering();
     });
     let initialMode = query.get('tab');
-    try { initialMode ||= sessionStorage.getItem(preference); } catch {}
+    try { initialMode ||= sessionStorage.getItem("sy:commercial:"+preference); } catch {}
     setMode(initialMode);
     renderShortcuts('engineering');
     renderShortcuts('project');
