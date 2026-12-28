@@ -4,3 +4,5 @@
 p[data-prose]{cursor:pointer}.paired p[data-prose]:hover{background:#f2f9fa}
 
 #bar{background:white}#status{margin-left:8px}article tr.chosen th{font-weight:bold}article tr.chosen{box-shadow:inset 4px 0 #d89223}
+
+.branchGroup{display:flex;align-items:baseline;gap:.26em;margin:.34em 0;line-height:1.72;white-space:normal}.branchRows{flex:1;min-width:0}.branchRow{display:block;position:relative;padding-left:1.55em;overflow-wrap:anywhere}.branchRow+.branchRow{margin-top:.28em}.branchRow::before{content:attr(data-no);position:absolute;left:0;font-weight:500;color:#365d88}.checks>li+li{margin-top:.55em}

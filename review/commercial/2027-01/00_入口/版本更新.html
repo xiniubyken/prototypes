@@ -9,6 +9,7 @@
 .panes{display:grid;grid-template-columns:minmax(0,1fr) 194px;gap:16px;align-items:start}.solo{grid-template-columns:minmax(0,1fr)}.pane{min-width:0}.pane.mob{max-width:390px;width:100%;margin:auto}.canvas{position:relative;margin-top:6px;overflow:hidden;border-radius:5px;box-shadow:0 1px 6px #09214515}.canvas iframe{position:absolute;inset:0;transform-origin:0 0;background:#fff;border:none}.preview{display:block;padding:12px}.preview .demoCtl{margin:0 0 10px;gap:8px}.demoCtl small{color:#28598d}.demoCtl input,.demoCtl select{font-size:14px;padding:4px 9px;width:auto}#pop{width:1240px;max-width:96vw;max-height:94vh;padding:16px}#inside{margin:8px 0}#pop:has(.mob){width:442px}.preview .line{gap:3px}
 .preview .zoomCard{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;cursor:zoom-in}
 .preview .zoomCard:focus-visible{outline:2px solid #1669df;outline-offset:-3px}
+.branchGroup{display:flex;align-items:baseline;gap:.26em;margin:.34em 0;line-height:1.72;white-space:normal}.branchRows{flex:1;min-width:0}.branchRow{display:block;position:relative;padding-left:1.55em;overflow-wrap:anywhere}.branchRow+.branchRow{margin-top:.28em}.branchRow::before{content:attr(data-no);position:absolute;left:0;font-weight:500;color:#365d88}.checks>li+li{margin-top:.55em}
 .checks{margin:0;padding-left:1.5em;line-height:1.75;font-size:14px;white-space:normal}
 .checks li::marker{color:#657c9e;font-variant-numeric:tabular-nums}
 #matrix th,#matrix td{padding:12px 10px;text-align:center}
@@ -98,7 +99,7 @@
 </style>
 <style>main{padding-bottom:26px}.bar .flex strong{font-size:16px;letter-spacing:.2px}nav a{margin-left:auto}#tools #focusNote{color:#61738a}.preview .demoCtl{gap:9px}
 .preview .demoCtl:has(.managerExample){gap:7px}.preview .demoCtl:has(.managerExample) button{padding:5px 9px}.preview .demoCtl #hint.managerExample{display:block;flex:1 0 100%;margin:1px 0 3px;color:#334e70;font-size:14px;line-height:1.65;white-space:normal}
-</style><header><nav><strong>商用工程</strong><span style="color:#a44804;font-weight:600">评审稿 · 12/28 09:36</span><button hidden style="display:none" class=link id=historyBtn disabled onclick="toggleHistory()">跨年查询</button><a id=toIndex href="index.html">打开完整系统 ↗</a></nav></header><div id="deliveryNotice" hidden style="padding:10px 5%;background:#e8f5ee;color:#195539;font-size:14px"></div>
+</style><header><nav><strong>商用工程</strong><span style="color:#a44804;font-weight:600">评审稿 · 12/28 10:54</span><button hidden style="display:none" class=link id=historyBtn disabled onclick="toggleHistory()">跨年查询</button><a id=toIndex href="index.html">打开完整系统 ↗</a></nav></header><div id="deliveryNotice" hidden style="padding:10px 5%;background:#e8f5ee;color:#195539;font-size:14px"></div>
 <script>
 (async()=>{
  if(!/^https?:$/.test(location.protocol))return
@@ -151,7 +152,7 @@
 <h3><button id="pointJump" aria-label="定位本次改动" onclick="selectNote(0,false)">1</button> 本次改动与验收</h3><div id="changeRows"></div>
 <div class="line"><h3>现行 PRD 规则</h3><a id="fullLink" target="_blank" rel="noopener">完整文档 ↗</a></div><div id="fieldRows"></div>
 </div><iframe id="fullText" title="场景对应 PRD" hidden></iframe></div></div>
-<style>#routePane{position:fixed;inset:0;background:#edf2f8;z-index:10000}#routePane[hidden],.routeLayer[hidden]{display:none}.routeLayer{display:flex;flex-direction:column;height:100%}.routeLayer>div{display:flex;align-items:center;background:white;padding:10px 16px;gap:18px;border-bottom:1px solid #dae1ec;font-weight:600}.routeLayer>p{margin:30px auto}.routeLayer iframe{border:0;flex:1;min-height:0;width:100%;background:white}.routeLayer iframe.narrow{max-width:430px;margin:auto}</style><div id="routePane" hidden></div><script src="迭代/目录.js?v=4f75dea3-422d-4f25-8b63-b71f7bcd7b3e"></script><script>
+<style>#routePane{position:fixed;inset:0;background:#edf2f8;z-index:10000}#routePane[hidden],.routeLayer[hidden]{display:none}.routeLayer{display:flex;flex-direction:column;height:100%}.routeLayer>div{display:flex;align-items:center;background:white;padding:10px 16px;gap:18px;border-bottom:1px solid #dae1ec;font-weight:600}.routeLayer>p{margin:30px auto}.routeLayer iframe{border:0;flex:1;min-height:0;width:100%;background:white}.routeLayer iframe.narrow{max-width:430px;margin:auto}</style><div id="routePane" hidden></div><script src="迭代/目录.js?v=bb2d1b81-a5d2-4616-983b-37c057ebc1f6"></script><script>
 
 const $=x=>document.getElementById(x),el=$,esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),docText=x=>esc(x).replace(/&lt;br\s*\/?&gt;/gi,'<br>').replace(/^(<br>)+/,'')
 let r=0,d=0,q='',filter='',opened=-1,mobile=0,show=true,observer,req=0,which={value:''}
@@ -159,7 +160,7 @@ const form=$('form'),pop=$('pop'),inside=$('inside'),cap=$('cap')
 
 
 window.packageFull=true;window.pageCache={};window.years={};window.frozenYears={};let frozen=null
-const loadScript=path=>{const src=path+'?v=4f75dea3-422d-4f25-8b63-b71f7bcd7b3e';return new Promise((resolve,reject)=>{let tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=()=>reject(new Error('未找到 '+src));document.head.append(tag)})}
+const loadScript=path=>{const src=path+'?v=bb2d1b81-a5d2-4616-983b-37c057ebc1f6';return new Promise((resolve,reject)=>{let tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=()=>reject(new Error('未找到 '+src));document.head.append(tag)})}
 let editions=null,baseItems=[]
 let names=[],state=[],codes=[],docs=[],data=[],issues=[],historyMode=false,epoch=0,activeYear='',v='',latest=catalog.find(y=>y.versions.length)?.year||catalog[0].year
 const year=$('year'),version=$('version'),historyBtn=$('historyBtn')
@@ -228,8 +229,29 @@ function jumpTo(idx){const a=searchRows[idx];openYear(a[0],a[3],a[1])}
 function match(k,i,j){return !!data[i]?.links[j]&&data[i].changes[k]?.v[j]===v}
 function brief(k,i){return data[i].changes[k].desc}
 function checksFor(k,i){return data[i].changes[k].checks||[brief(k,i)]}
+const formatBranches=(()=>{const starts=["历史缺值显示","历史缺值时","历史缺失时","可连续多选线外账号","无值显示","无关联时","无生效记录","新的审批","更换商家","复制新建","选中业务线外","无账号","单选时","取消不选中","每个节点通过前","纯文本不能","改选项目后","手机【关联编号】","查看关联时","打开关联信息时","已有的关联编号","审批时，点","快速查询按","其他已有","历史修改记录","确认后加入选择","取消则本次","无可新增账号","未超限且","首页禁用","末页禁用","超过 10 条","展开后从","原经理移出","名单内账号","达到上限","默认名单超过","无值时","未绑定时","手机打开【","点【登录顺序","每行显示各自","1 至 3 条","零金额显示","确认只解除","解除整组后","终审通过","未搜索时","搜索时选中","点击后调用天眼查","手机点【更多","已购买、已失效","审批未通过","登录审批未通过","审批通过后","通过后显示实际","未关联且","未关联或","未通过时显示","通过后，第","组内第","其余显示实际","手机在基本信息","手机点击卡片","手机可更换","跨公司时","少选时","保留勾选","建组后","GC0026 仍","已通过的 XM","调序或解除","列表和添加窗口","加单后可","未手动指定","取消保留原组","确认后保留","移出指定单","取消确认会","没有加单","单独移出的","审批中、已驳回","其他恢复为","审批页与快速","只有登录审批","新旧单可以","新旧模式可","旧工程单和","缺少真实 SKU","移动端列表卡片","隐藏后仍","取消选择则","未配置可","无生效记录","未完结、驳回","默认带出","按姓名或账号","按业务线内","显示「已选","业务线未配置","不可按审批人","超过 10 人","缺选、","已确认的业务线外","驳回不校验","切换后同步","新增线外","合计超过","业务线内外合计","定金单、分批提货订单、提货单任一","商品表展示","订单金额在","无订单时","超过 10 行","明细与合计","移动端每单","超过 3 条","点击小卡","进入管理端对应","进入用户端对应","移动端点击","PC 端仅","移动端仅","未命中时","校验失败提示","审批未通过时","未完结、驳回或","无金额权限","无权限时"];function parts(s,detail=false){
+ if(!s||/[①-⑳]|<|https?:|[\x60*]|!\[/.test(s))return
+ const number=s.match(/^\s*\d+、/)?.[0]||''
+ const t=s.slice(number.length)
+ const rows=[]
+ let from=0,depth=0
+ for(let i=0;i<t.length;i++){
+  if('「“【（'.includes(t[i]))depth++
+  if('」”】）'.includes(t[i]))depth--
+  if(depth||!/[。，；]/.test(t[i])||!(detail&&t[i]==="。"&&i+1<t.length)&&!starts.some(a=>t.startsWith(a,i+1)))continue
+  rows.push(t.slice(from,i+1));from=i+1
+ }
+ rows.push(t.slice(from))
+ if(rows.length<2||rows.length>20||rows.some(x=>x.trim().length<3))return
+ return {number,rows}
+};return function format(s,escape,detail=false){
+ const group=parts(s,detail)
+ if(!group)return escape(s)
+ const {number,rows}=group
+ return '<span class="branchGroup">'+escape(number)+'<span class="branchRows" role="list">'+rows.map((x,i)=>'<span class="branchRow" role="listitem" data-no="'+String.fromCharCode(9312+i)+'">'+escape(x)+'</span>').join('')+'</span></span>'
+}})()
 function checklist(k,i){
-return '<ol class="checks">'+checksFor(k,i).map(text=>'<li>'+esc(text)+'</li>').join('')+'</ol>'
+return '<ol class="checks">'+checksFor(k,i).map(text=>'<li>'+formatBranches(text,esc,true)+'</li>').join('')+'</ol>'
 }
 let loadId=0
 
@@ -381,7 +403,7 @@ function renderRankScope(){
  '<p>工程单号（如 GC0011）标识一张工程单，关联编号（如 GL0018）标识一组工程单。按工程单号读取【关联项目单列表】最新保存的登录顺序。调序、移出、解除或重新关联后，再次查询或打开页面时刷新。</p>'+
  '<p><strong>验收示例</strong>　GC0011 从第 2 调到第 1 后，已通过登录审批的单从「2－候补登录」变为「1－登录成功」。解除整组后，原编号清空，各单恢复第一登录。审批状态保持不变。</p>'+
  '<table><thead><tr><th>页面</th><th>端型</th><th>登录顺序取值与验收</th></tr></thead><tbody>'+
- list.map(([role,page,device,scope,check])=>'<tr><td><small>'+esc(role)+'</small><strong>'+esc(page)+'</strong><span class="rankKind '+(scope==='仅显示登录顺序'?'rankOnly':'')+'">'+esc(scope)+'</span></td><td>'+esc(d?d===1?'PC':'移动端':device)+'</td><td>'+esc(check)+'</td></tr>').join('')+'</tbody></table>'
+ list.map(([role,page,device,scope,check])=>'<tr><td><small>'+esc(role)+'</small><strong>'+esc(page)+'</strong><span class="rankKind '+(scope==='仅显示登录顺序'?'rankOnly':'')+'">'+esc(scope)+'</span></td><td>'+esc(d?d===1?'PC':'移动端':device)+'</td><td>'+formatBranches(check,esc,true)+'</td></tr>').join('')+'</tbody></table>'
  return list.length
 }
 function table(){
