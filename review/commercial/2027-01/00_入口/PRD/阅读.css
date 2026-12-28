@@ -5,4 +5,10 @@ p[data-prose]{cursor:pointer}.paired p[data-prose]:hover{background:#f2f9fa}
 
 #bar{background:white}#status{margin-left:8px}article tr.chosen th{font-weight:bold}article tr.chosen{box-shadow:inset 4px 0 #d89223}
 
+.ruleHeading{display:block;color:#204b72;font-size:1em;font-weight:650;line-height:1.55;margin:.85em 0 .32em;overflow-wrap:anywhere}
+.ruleHeading:first-child{margin-top:0}
+.branchGroup:has(+br+.ruleHeading)+br{display:none}
+.ruleHeading+.branchGroup{margin:.25em 0 .68em}
+@media print{.ruleHeading{break-after:avoid}}
+
 .branchGroup{display:flex;align-items:baseline;gap:.26em;margin:.34em 0;line-height:1.72;white-space:normal}.branchRows{flex:1;min-width:0}.branchRow{display:block;position:relative;padding-left:1.55em;overflow-wrap:anywhere}.branchRow+.branchRow{margin-top:.28em}.branchRow::before{content:attr(data-no);position:absolute;left:0;font-weight:500;color:#365d88}.checks>li+li{margin-top:.55em}

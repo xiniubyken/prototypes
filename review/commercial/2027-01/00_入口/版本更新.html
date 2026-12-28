@@ -99,7 +99,7 @@
 </style>
 <style>main{padding-bottom:26px}.bar .flex strong{font-size:16px;letter-spacing:.2px}nav a{margin-left:auto}#tools #focusNote{color:#61738a}.preview .demoCtl{gap:9px}
 .preview .demoCtl:has(.managerExample){gap:7px}.preview .demoCtl:has(.managerExample) button{padding:5px 9px}.preview .demoCtl #hint.managerExample{display:block;flex:1 0 100%;margin:1px 0 3px;color:#334e70;font-size:14px;line-height:1.65;white-space:normal}
-</style><header><nav><strong>商用工程</strong><span style="color:#a44804;font-weight:600">评审稿 · 12/28 10:54</span><button hidden style="display:none" class=link id=historyBtn disabled onclick="toggleHistory()">跨年查询</button><a id=toIndex href="index.html">打开完整系统 ↗</a></nav></header><div id="deliveryNotice" hidden style="padding:10px 5%;background:#e8f5ee;color:#195539;font-size:14px"></div>
+</style><header><nav><strong>商用工程</strong><span style="color:#a44804;font-weight:600">评审稿 · 12/28 11:30</span><button hidden style="display:none" class=link id=historyBtn disabled onclick="toggleHistory()">跨年查询</button><a id=toIndex href="index.html">打开完整系统 ↗</a></nav></header><div id="deliveryNotice" hidden style="padding:10px 5%;background:#e8f5ee;color:#195539;font-size:14px"></div>
 <script>
 (async()=>{
  if(!/^https?:$/.test(location.protocol))return
@@ -152,7 +152,7 @@
 <h3><button id="pointJump" aria-label="定位本次改动" onclick="selectNote(0,false)">1</button> 本次改动与验收</h3><div id="changeRows"></div>
 <div class="line"><h3>现行 PRD 规则</h3><a id="fullLink" target="_blank" rel="noopener">完整文档 ↗</a></div><div id="fieldRows"></div>
 </div><iframe id="fullText" title="场景对应 PRD" hidden></iframe></div></div>
-<style>#routePane{position:fixed;inset:0;background:#edf2f8;z-index:10000}#routePane[hidden],.routeLayer[hidden]{display:none}.routeLayer{display:flex;flex-direction:column;height:100%}.routeLayer>div{display:flex;align-items:center;background:white;padding:10px 16px;gap:18px;border-bottom:1px solid #dae1ec;font-weight:600}.routeLayer>p{margin:30px auto}.routeLayer iframe{border:0;flex:1;min-height:0;width:100%;background:white}.routeLayer iframe.narrow{max-width:430px;margin:auto}</style><div id="routePane" hidden></div><script src="迭代/目录.js?v=bb2d1b81-a5d2-4616-983b-37c057ebc1f6"></script><script>
+<style>#routePane{position:fixed;inset:0;background:#edf2f8;z-index:10000}#routePane[hidden],.routeLayer[hidden]{display:none}.routeLayer{display:flex;flex-direction:column;height:100%}.routeLayer>div{display:flex;align-items:center;background:white;padding:10px 16px;gap:18px;border-bottom:1px solid #dae1ec;font-weight:600}.routeLayer>p{margin:30px auto}.routeLayer iframe{border:0;flex:1;min-height:0;width:100%;background:white}.routeLayer iframe.narrow{max-width:430px;margin:auto}</style><div id="routePane" hidden></div><script src="迭代/目录.js?v=a4bfe715-5a46-47d4-95ff-b09f5010cebe"></script><script>
 
 const $=x=>document.getElementById(x),el=$,esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),docText=x=>esc(x).replace(/&lt;br\s*\/?&gt;/gi,'<br>').replace(/^(<br>)+/,'')
 let r=0,d=0,q='',filter='',opened=-1,mobile=0,show=true,observer,req=0,which={value:''}
@@ -160,7 +160,7 @@ const form=$('form'),pop=$('pop'),inside=$('inside'),cap=$('cap')
 
 
 window.packageFull=true;window.pageCache={};window.years={};window.frozenYears={};let frozen=null
-const loadScript=path=>{const src=path+'?v=bb2d1b81-a5d2-4616-983b-37c057ebc1f6';return new Promise((resolve,reject)=>{let tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=()=>reject(new Error('未找到 '+src));document.head.append(tag)})}
+const loadScript=path=>{const src=path+'?v=a4bfe715-5a46-47d4-95ff-b09f5010cebe';return new Promise((resolve,reject)=>{let tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=()=>reject(new Error('未找到 '+src));document.head.append(tag)})}
 let editions=null,baseItems=[]
 let names=[],state=[],codes=[],docs=[],data=[],issues=[],historyMode=false,epoch=0,activeYear='',v='',latest=catalog.find(y=>y.versions.length)?.year||catalog[0].year
 const year=$('year'),version=$('version'),historyBtn=$('historyBtn')
