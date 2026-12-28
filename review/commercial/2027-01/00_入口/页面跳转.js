@@ -799,7 +799,7 @@
   document.head.append(css);
 })();
 
-// 商用工程 · 业务经理。按审批记录保存人员 ID，工程单与批价单分别生效。
+// 商用工程 · 业务经理。按审批记录保存账户 ID，工程单与批价单分别生效。
 (function businessManagers(){
   const script=document.currentScript, replay=script.dataset.sceneFile && location.href.startsWith('about:srcdoc')
   const file=replay?script.dataset.sceneFile:decodeURIComponent(location.pathname.split('/').pop())
@@ -820,22 +820,28 @@
   const read=k=>{try{return JSON.parse(localStorage.getItem("sy:review/commercial/2027-01:"+k))}catch{return null}}
   const write=(k,v)=>{try{localStorage.setItem("sy:review/commercial/2027-01:"+k,JSON.stringify(v))}catch{}}
   // 本地原型数据。授权、订单和整轮完结标识分别取值，禁止用某一节点通过推断完结。
-  const people={101:'王皓（V10888）',102:'宋佳龙（V10626）',103:'陈晨（V10217）',104:'李欣（V10536）'}
-  const display=ids=>ids.map(id=>people[id]).filter(Boolean).join(' / ')
-  const parse=s=>[...new Set(s.split(',').map(Number).filter(id=>people[id]))]
+  // 原型按工程单归属取注册目录，不读审批人所属组织。
+  const company=get('projectCompany')||read(doc+'.projectCompany')||document.querySelector('meta[name=project-company]')?.content||'粤东'
+  const directory={粤东:{101:'王皓（V10888）',102:'宋佳龙（V10626）',103:'陈晨（V10217）',104:'李欣（V10536）',105:'李明（V10990）',106:'周宁（V10991）',107:'林涛（V10992）',108:'张敏（V10993）',109:'黄颖（V10994）',110:'吴杰（V10995）',111:'刘芳（V10996）',112:'徐洋（V10997）',113:'赵琳（V11801）',114:'许晨（V11802）',115:'孙浩（V11803）',116:'丁宁（V11804）',117:'梁静（V11805）',118:'马超（V11806）'},粤西:{201:'李明（V20990）',202:'陈浩（V20100）'}}
+  const people=Object.hasOwn(directory,company)?directory[company]:{}
+  const registered=id=>Object.hasOwn(people,id)
+  const accountNames=Object.assign({},...Object.values(directory))
+  const display=ids=>ids.map(id=>(view||info?accountNames:people)[id]).filter(Boolean).join(' / ')
+  const parse=s=>[...new Set(s.split(',').map(Number).filter(id=>(view||info?accountNames:people)[id]))]
   const sequence=()=>read(doc+'.history')||[]
   const explicit=get('recordId')||get('approvalId')
   const round=explicit||(edit?(read(doc+'.pending.'+kind)||kind+'-'+Date.now()):kind)
   const key=doc+'.'+kind+'.'+round
   if(edit&&!explicit)write(doc+'.pending.'+kind,round)
-  const previous=()=>get('previous')?parse(get('previous')):read(doc+'.effective')?.ids||[101,102]
+  const previous=()=>q.has('previous')?get('previous').split(',').map(v=>v.trim()).filter(Boolean).map(Number):read(doc+'.effective')?.ids||(company==='粤西'?[201]:[101,102])
   const cfg=()=>read('commercial.manager.config')||{}
   const dealer=()=>get('dealer')||$('#dealerDispName')?.textContent.trim()||$('#refDealerName')?.textContent.trim()||'默认商家'
   function options(line){
     if(!line)return []
     const set=cfg()[dealer()]?.[line]
-    if(Array.isArray(set))return parse(set.join(','))
     if(q.has('roster'))return parse(get('roster'))
+    if(Array.isArray(set))return parse(set.join(','))
+    if(company!=='粤东')return company==='粤西'?[201]:[]
     if(/冷链|地产/.test(line))return [103,104]
     if(/家装/.test(line))return [101,104]
     if(/工装/.test(line))return [102,103]
@@ -843,57 +849,76 @@
   }
   function hasOrder(){
     if(!second)return false
-    const states=read(doc+'.orders')|| (q.has('orders')?get('orders').split(','):second?['有效']:[])
-    return states.some(s=>s&&!['已取消','取消成功','无'].includes(s))
+    const rows=q.has('buyQty')?get('buyQty').split(','):read(doc+'.orders')||[]
+    return rows.some(row=>Number(row?.buyQty??row)>0)
   }
-  let line='', merchant='', chosen=[], manual=false,locked=[], invalid=[],missing=false, error='', host, picker, started=false, last=''
+  let line='', merchant='', chosen=[], manual=false,locked=[],missing=false, error='', host, picker, started=false, last=''
   const make=(tag,cls,text)=>{const x=document.createElement(tag);x.className=cls;if(text)x.textContent=text;return x}
   function button(text,fn,cls='bm-action'){let b=make('button',cls,text);b.type='button';b.onclick=fn;return b}
   function refresh(){
-    const ids=options(line), old=previous(), lock=hasOrder()
-    locked=lock?old.filter(x=>ids.includes(x)):[]
-    invalid=second?old.filter(x=>!ids.includes(x)):[]
-    const stale=chosen.filter(x=>!ids.includes(x))
-    if(manual&&stale.length)missing=true
-    if(lock||second){
-      chosen=[...new Set([...locked,...(manual?chosen:old).filter(x=>ids.includes(x))])]
-      if(lock&&!invalid.length)chosen=locked.slice()
-    }else chosen=manual?chosen.filter(x=>ids.includes(x)):ids.slice()
-    if(invalid.length&&(lock||!manual)&&!chosen.some(x=>!old.includes(x)))missing=true
-    if(lock&&!invalid.length&&locked.length)missing=false
+    const old=previous()
+    locked=hasOrder()?old.slice():[]
+    if(hasOrder()){chosen=locked.slice();manual=false}
+    else if(!manual)chosen=second?old.slice():options(line)
+    missing=chosen.some(id=>!registered(id))
   }
   function validate(){
     refresh()
     if(!line)return '请先选择业务线。'
-    if(!options(line).length)return '请先配置业务经理。'
-    if(missing||!chosen.length)return '请选择有效的业务经理。'
+    if(hasOrder()&&(missing||!chosen.length))return '原业务经理账号缺失或不属于工程单所属销司，已锁定，无法通过审批。'
+    if(chosen.length>10)return '业务经理最多选择10人。'
+    if(missing||!chosen.length)return '请至少选择一个工程单所属销司的注册账号。'
     return ''
   }
   function openPicker(){
     refresh();render()
-    const dlg=make('dialog','bm-dialog'), ids=options(line), checks=[]
+    if(hasOrder())return
+    const dlg=make('dialog','bm-dialog'), draft=new Set(chosen.filter(registered)), openedLine=line
     picker=dlg
-    dlg.append(make('h3','','修改业务经理'))
-    if(!ids.length)dlg.append(make('p','bm-warn','暂无可选业务经理'))
-    for(const id of ids){
-      const label=make('label',''), check=make('input','')
-      check.type='checkbox';check.value=id;check.checked=chosen.includes(id);check.disabled=locked.includes(id)
-      checks.push(check);label.append(check,make('span','',people[id]))
-      if(check.disabled)label.append(make('small','','已锁定'))
-      dlg.append(label)
-    }
-    const msg=make('div','bm-warn'), actions=make('div','bm-actions')
+    const search=make('input','bm-search'), list=make('div','bm-list'), summary=make('p',''), tools=make('div','bm-picker-tools'), clear=button('清空已选',()=>{draft.clear();draw()}), msg=make('div','bm-warn'), actions=make('div','bm-actions')
+    search.type='search';search.placeholder='搜索姓名或账号';search.setAttribute('aria-label','搜索注册账号')
     msg.role='alert'
+    const selectAll=button('全选',()=>{},'bm-all');selectAll.style.marginLeft='auto';tools.append(summary,selectAll,clear);dlg.append(make('h3','','选择业务经理'),search,tools,list,msg,actions)
+    function update(){summary.textContent='已选 '+draft.size+'/10 人';clear.disabled=!draft.size;selectAll.disabled=!list.querySelector('input:not(:checked)')}
+    function draw(){
+      list.replaceChildren();update()
+      const term=search.value.trim().toUpperCase(),inside=options(line)
+      const ids=term?Object.keys(people).map(Number).filter(id=>people[id].includes(term)):[...new Set([...inside,...draft])]
+      msg.textContent=ids.length?'':term?'未找到账号':''
+      selectAll.onclick=()=>{
+        const add=ids.filter(id=>!draft.has(id))
+        if(!add.length)return
+        if(draft.size+add.length>10){msg.textContent='全选后共 '+(draft.size+add.length)+' 人，最多选择10人';return}
+        const outside=add.filter(id=>!inside.includes(id))
+        if(outside.length&&!window.confirm('以下 '+outside.length+' 人不属于当前业务线，确定加入吗？\n'+outside.map(id=>people[id]).join('\n')))return
+        add.forEach(id=>draft.add(id));draw()
+      }
+      let lastGroup=''
+      for(const id of ids.sort((a,b)=>Number(inside.includes(b))-Number(inside.includes(a)))){
+        const group=inside.includes(id)?line+' · 业务线内':'业务线外'
+        if(group!==lastGroup){list.append(make('div','bm-group',group));lastGroup=group}
+        const label=make('label',''),check=make('input','')
+        check.type='checkbox';check.value=id;check.checked=draft.has(id)
+        label.append(check,make('span','',people[id]))
+
+        check.onchange=()=>{
+          if(check.checked&&draft.size>=10&&!draft.has(id)){msg.textContent='最多选择10人';check.checked=false;return}if(check.checked&&!options(line).includes(id)&&!window.confirm(people[id]+' 不属于当前业务线，确定选择该账号吗？')){check.checked=false;return}
+          if(check.checked)draft.add(id);else draft.delete(id)
+          msg.textContent='';update()
+        }
+        list.append(label)
+      }
+      update()
+    }
+    search.oninput=draw
     const ok=button('确定',()=>{
-      const next=checks.filter(c=>c.checked).map(c=>Number(c.value))
-      if(!next.length||hasOrder()&&invalid.length&&!next.some(x=>!previous().includes(x))){msg.textContent=invalid.length?'请至少选择一名接替人员':'请至少选择一名业务经理';return}
-      if(!next.every(x=>options(line).includes(x))){dlg.close();openPicker();return}
-      chosen=next;manual=true;missing=false;error='';refresh();dlg.close();render()
+      if(hasOrder()||line!==openedLine){dlg.close();sync();return}
+      if(!draft.size||draft.size>10||![...draft].every(registered)){msg.textContent=draft.size>10?'最多选择10人':'请至少选择一个注册账号';return}
+      chosen=[...draft];manual=true;error='';refresh();dlg.close();render()
     },'bm-primary')
-    ok.disabled=!ids.length
-    actions.append(button('取消',()=>dlg.close()),ok);dlg.append(msg,actions)
+    actions.append(button('取消',()=>dlg.close()),ok)
     dlg.onclose=()=>{dlg.remove();picker=null}
-    document.body.append(dlg);dlg.showModal()
+    document.body.append(dlg);draw();dlg.showModal();search.focus()
   }
   function finalIds(){
     const current=read(key+'.final'), status=get('recordStatus')||get('status')
@@ -906,22 +931,27 @@
     if(!host)return
     let ids=info||view?finalIds():!edit&&second?previous():chosen
     let hide=view&&!ids.length||!info&&!view&&!edit&&!line
-    let tip=error, canEdit=edit&&(!hasOrder()||invalid.length||!locked.length)
-    if(!tip&&!view&&!info&&invalid.length&&missing){
-      tip=edit?display(invalid)+' 已失效':''
-    }
+    let tip=error, canEdit=edit&&!hasOrder()
+    if(!tip&&!info&&!view&&!edit&&line&&!ids.length)tip='可提交申请，审批通过前须选定工程单所属销司的注册账号。'
+    if(!tip&&edit&&ids.length>10)tip='业务经理最多选择10人。'
+    if(!tip&&second&&!view&&missing)tip='原业务经理中有账号未注册或不属于工程单所属销司。'
     const sig=JSON.stringify([ids,hide,tip,canEdit,line,error,missing])
     if(last===sig)return
     last=sig;host.hidden=hide;host.replaceChildren()
     if(hide)return
-    const label=make('span','bm-title','业务经理'), val=make('span','bm-value',display(ids)||(info?'—':!options(line).length?'未配置':missing?'待重选':'未配置'))
-    if(!edit&&!info&&!view&&second&&invalid.length){
-      val.textContent=ids.map(id=>people[id]+(invalid.includes(id)?'（已失效）':'')).join(' / ')
+    const label=make('span','bm-title','业务经理'), val=make('span','bm-value',(second&&missing&&!view?ids.map(id=>people[id]||'账号异常').join(' / '):display(ids))||(info?'—':!options(line).length?'未配置':missing?'待重选':'未配置'))
+    if(edit&&ids.length&&!missing){
+      val.replaceChildren()
+      ids.forEach((id,n)=>{
+        if(n)val.append(' / ')
+        val.append(people[id])
+        if(!options(line).includes(id))val.append(make('small','bm-out','业务线外'))
+      })
     }
     if(edit)label.append(make('span','bm-warn',' *'))
     host.append(label,val)
     if(canEdit)host.append(button('修改',openPicker))
-    else if(edit&&locked.length)host.append(make('small','bm-locked','已锁定'))
+    else if(edit&&hasOrder())host.append(make('small','bm-locked','已购买，业务经理已锁定'))
     if(tip)host.append(make('div',error||missing||!options(line).length?'bm-tip bm-warn':'bm-tip',tip))
   }
   function findLabel(text){return all('.lab,.il,.form-label,.field-label,.k').find(e=>e.textContent.trim().replace(/[：*\s]/g,'')===text)}
@@ -964,7 +994,7 @@
     if(!started||next!==line||merchant!==dealer()){
       line=next;merchant=dealer();manual=false;missing=false;error='';chosen=[]
       const draft=read(key+'.draft')
-      if(!started&&edit&&draft?.line===line&&draft.merchant===merchant){manual=draft.manual;chosen=draft.ids}
+      if(!started&&edit&&draft?.line===line&&draft.merchant===merchant){manual=true;chosen=draft.ids}
       started=true
       if(edit&&project){
         all('.approval-biz-region-item').forEach((el,n)=>el.hidden=line==='冷链'&&n>1)
@@ -980,6 +1010,7 @@
       const label=finalIds().length?'已通过 · 已完结':status
       if(badge&&label&&badge.textContent!==label){badge.textContent=label;if(finalIds().length)badge.style.color='#217650'}
     }
+    if(picker?.open&&hasOrder())picker.close()
     refresh();render()
   }
   function renderHistory(){
@@ -1017,7 +1048,8 @@
       }
       if(kind==='Q'&&(mobile?typeof priceType!=='undefined'&&(!priceType||!accountingUnit):typeof currentSalesType!=='undefined'&&(!currentSalesType||!$('#accountingUnit')?.value)))return original.apply(this,args)
       const result=original.apply(this,args)
-      const data={line,merchant,ids:chosen.slice(),manual,round,passed:true,finished:get('terminal')==='1'}
+      const data={line,merchant,ids:chosen.slice(),round,passed:true,finished:get('terminal')==='1'}
+      write(doc+'.projectCompany',company)
       write(key+'.draft',data)
       if(data.finished&&!read(key+'.final')){
         write(key+'.final',data);write(doc+'.effective',data)
@@ -1065,6 +1097,9 @@
       .bm-dialog label{display:flex;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid #eef1f6;cursor:pointer}
       .bm-dialog small{margin-left:auto;color:#74829b}
       .bm-dialog input{appearance:auto;width:16px;height:16px;accent-color:#325da7}
+      .bm-dialog .bm-group{font-size:13px;color:#586e89;background:#f4f7fb;padding:5px 8px;border-radius:4px}#businessManager .bm-out{display:inline-block;font:12px/1.6 sans-serif;background:#fff4df;color:#935509;padding:0 5px;margin-left:4px;border-radius:4px;white-space:nowrap}
+      .bm-dialog .bm-picker-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#61728a;font-size:13px}.bm-dialog .bm-picker-tools button{font-size:12px;color:#315fba;padding:2px 5px}.bm-dialog input.bm-search{box-sizing:border-box;width:100%;height:40px;border:1px solid #b8c9e1;border-radius:6px;padding:0 10px;font:inherit;margin:4px 0 8px}
+      .bm-dialog .bm-list{max-height:38vh;overflow:auto}
       .bm-dialog .bm-actions{display:flex;gap:14px;justify-content:flex-end;margin-top:20px}
       .bm-dialog .bm-primary{background:#345997;color:white;border-radius:6px;padding:6px 21px}
       .bm-dialog button:disabled{opacity:.5;cursor:default}`

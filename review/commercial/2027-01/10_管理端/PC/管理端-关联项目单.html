@@ -264,7 +264,7 @@ a:hover{text-decoration:underline;}
 .fr-hdr-remark{flex:1}
 
 </style>
-</head>
+<style>#tableBody .op-cell{white-space:nowrap}#tableBody .nested-table{min-width:1290px}#tableBody .tree-parent td:nth-child(6){max-width:185px;text-overflow:ellipsis;overflow:hidden}#modalQuickSearch .modal-body{overflow:auto}#modalQuickSearch .qs-table{min-width:1230px}.modal-mask.show{padding-top:5vh}.modal-dialog{max-height:90vh;overflow:auto}#modalCreateRelation .modal-table td:first-child{white-space:nowrap}#pageToast{z-index:12000!important}</style><style>#tableBody .nested-table .rel-hit td{background:#e6f3ff!important;color:#104e99!important}#tableBody .rel-hit td:nth-child(3){font-weight:700;box-shadow:inset 3px 0 #2372c8}.search-item input::placeholder,.qs-item input::placeholder,.textarea-note::placeholder{color:#adb7c5}.search-item input:focus::placeholder,.qs-item input:focus::placeholder,.textarea-note:focus::placeholder{color:transparent}</style></head>
 <body>
 
 <!-- ===== 主内容 ===== -->
@@ -282,25 +282,12 @@ a:hover{text-decoration:underline;}
     <div class="search-item">
       <span class="label">项目单号：</span><input type="text" placeholder="请输入" maxlength="100">
     </div>
-    <div class="search-item">
-      <span class="label">工程状态：</span>
-      <select>
-        <option value="">全部</option>
-        <option>审批中</option>
-        <option>已驳回</option>
-        <option>跟进中</option>
-        <option>已中标</option>
-        <option>已签单</option>
-        <option>已流标</option>
-        <option>已关闭</option>
-        <option>已完成</option>
-      </select>
-    </div>
+    
     <div class="search-item">
       <span class="label">跨区：</span>
       <select>
         <option value="">全部</option>
-        <option>非跨区</option>
+        <option>非跨区</option><option>省内跨区</option>
         <option>省外跨区</option>
       </select>
     </div>
@@ -319,7 +306,7 @@ a:hover{text-decoration:underline;}
     </div>
     <div class="search-item">
       <span class="label">登录时间：</span>
-      <div class="date-range"><input type="text" placeholder="开始日期"><span class="dash">~</span><input type="text" placeholder="结束日期"></div>
+      <div class="date-range"><input type="date" aria-label="开始日期"><span class="dash">~</span><input type="date" aria-label="结束日期"></div>
     </div>
     <div class="search-item">
       <span class="label">经销商名称：</span><input type="text" placeholder="请输入" maxlength="100">
@@ -368,508 +355,11 @@ a:hover{text-decoration:underline;}
           <th style="width:160px;">操作</th>
         </tr>
       </thead>
-      <tbody id="tableBody">
-
-        <!-- ════════════════════════════════════════════════ -->
-        <!-- 折叠表格：外层 = 关联项目单列表               -->
-        <!--         展开后 = 内层嵌套表格（带表头）         -->
-        <!-- ════════════════════════════════════════════════ -->
-
-        <!-- ========= 父行1：GL01202111300001 ========= -->
-        <tr class="tree-parent" data-pid="p1">
-          <td style="text-align:center;">
-            <span class="tree-toggle" onclick="toggleTree('p1')">+</span>
-          </td>
-          <td>GL01202111300001</td>
-          <td>粤东GCDT202506250001</td>
-          <td>家绘部顺康正环环境编号</td>
-          <td>珠海格力电器股份有限公司</td>
-          <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="因为我是马化腾，因为我是马化腾，因为我是马化腾，因为我是马化腾。">因为我是马化腾，因为我是马化腾，因为我是马化腾，因为我是马化腾。</td>
-          <td>马华腾</td>
-          <td>2022-11-11 11:11:11</td>
-          <td>马华腾</td>
-          <td>2022-11-11 11:11:11</td>
-          <td class="op-cell">
-            <a class="op-view" onclick="showDetail('p1')">查看</a>
-            <a class="op-edit" onclick="showEdit('p1')">编辑</a>
-            <a class="op-del" onclick="showDeleteConfirm('p1')">删除</a>
-          </td>
-        </tr>
-        <!-- 展开行1：内层嵌套表格（该关联下的工程明细） -->
-        <tr class="expand-row" id="expand_p1">
-          <td colspan="11" class="expand-cell">
-            <div class="nested-table-wrap">
-              <table class="nested-table">
-                <thead>
-                  <tr>
-                    <th style="text-align:left;">序号</th>
-                    <th style="text-align:left;">登录顺序</th>
-                    <th style="text-align:left;">项目单号</th>
-                    <th style="text-align:left;">经销商名称</th>
-                    <th style="text-align:left;">项目名称</th>
-                    <th style="text-align:left;">采购单位</th>
-                    <th style="text-align:left;">项目地址</th>
-                    <th style="text-align:left;">总套数</th>
-                    <th style="text-align:left;">发货数量</th>
-                    <th style="text-align:left;">登录时间</th>
-                    <th style="text-align:left;">跨区</th>
-                    <th style="text-align:left;">工程状态</th>
-                    <th style="text-align:left;">工程类型</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style="text-align:left;">1</td>
-                    <td><span class="seq-badge"><span class="seq-num active">1</span><span class="seq-text success">登录成功</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250001</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">希望小学A项目</td>
-                    <td style="text-align:left;">采编单位是希望小学A项目</td>
-                    <td style="text-align:left;">广东省珠海市香洲区吉大水湾头...</td>
-                    <td style="text-align:left;">1000</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2021-12-12 12:02:12</td>
-                    <td style="text-align:left;">非跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#E3F2FD;color:#1565C0;">审批中</span></td>
-                    <td style="text-align:left;">销服招投标工程</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left;">2</td>
-                    <td><span class="seq-badge"><span class="seq-num pending">2</span><span class="seq-text waiting">候补登录</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250002</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">希望小学C项目</td>
-                    <td style="text-align:left;">采编单位是希望小学A项目</td>
-                    <td style="text-align:left;">广东省珠海市香洲区吉大水湾头...</td>
-                    <td style="text-align:left;">1000</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2021-12-12 12:22:22</td>
-                    <td style="text-align:left;">南内跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#C8E6C9;color:#2E7D32;">已中标</span></td>
-                    <td style="text-align:left;">销服招投标工程</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left;">3</td>
-                    <td><span class="seq-badge"><span class="seq-num pending">3</span><span class="seq-text waiting">候补登录</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250003</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">希望小学C项目</td>
-                    <td style="text-align:left;">采编单位是希望小学A项目</td>
-                    <td style="text-align:left;">广东省珠海市香洲区吉大水湾头...</td>
-                    <td style="text-align:left;">1000</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2021-12-12 13:23:21</td>
-                    <td style="text-align:left;">省外跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#E8F5E9;color:#2E7D32;">已签单</span></td>
-                    <td style="text-align:left;">销服招投标工程</td>
-                    <td style="text-align:left;">2.0</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </td>
-        </tr>
-
-        <!-- ========= 父行2：GL01202111300002 ========= -->
-        <tr class="tree-parent" data-pid="p2">
-          <td style="text-align:center;">
-            <span class="tree-toggle" onclick="toggleTree('p2')">+</span>
-          </td>
-          <td>GL01202111300002</td>
-          <td>粤东GCDT202506250002</td>
-          <td>家绘部顺康正环环境编号</td>
-          <td>广州格力销售有限公司</td>
-          <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="广州天河城中央空调改造项目">广州天河城中央空调改造项目</td>
-          <td>张三丰</td>
-          <td>2025-06-25 14:30:00</td>
-          <td>张三丰</td>
-          <td>2025-06-20 09:15:22</td>
-          <td class="op-cell">
-            <a class="op-view" onclick="showDetail('p2')">查看</a>
-            <!-- 编辑/删除隐藏：SUM(发货数量)=200 > 0 -->
-          </td>
-        </tr>
-        <tr class="expand-row" id="expand_p2">
-          <td colspan="11" class="expand-cell">
-            <div class="nested-table-wrap">
-              <table class="nested-table">
-                <thead>
-                  <tr>
-                    <th style="text-align:left;">序号</th>
-                    <th style="text-align:left;">登录顺序</th>
-                    <th style="text-align:left;">项目单号</th>
-                    <th style="text-align:left;">经销商名称</th>
-                    <th style="text-align:left;">项目名称</th>
-                    <th style="text-align:left;">采购单位</th>
-                    <th style="text-align:left;">项目地址</th>
-                    <th style="text-align:left;">总套数</th>
-                    <th style="text-align:left;">发货数量</th>
-                    <th style="text-align:left;">登录时间</th>
-                    <th style="text-align:left;">跨区</th>
-                    <th style="text-align:left;">工程状态</th>
-                    <th style="text-align:left;">工程类型</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style="text-align:left;">1</td>
-                    <td><span class="seq-badge"><span class="seq-num active">1</span><span class="seq-text success">登录成功</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250002</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">希望小学C项目</td>
-                    <td style="text-align:left;">采编单位是希望小学A项目</td>
-                    <td style="text-align:left;">广东省广州市天河区黄埔大道西100号</td>
-                    <td style="text-align:left;">800</td>
-                    <td style="text-align:left;">200</td>
-                    <td style="text-align:left;">2021-12-13 09:15:30</td>
-                    <td style="text-align:left;">非跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#C8E6C9;color:#2E7D32;">已中标</span></td>
-                    <td style="text-align:left;">额外标特工程</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left;">2</td>
-                    <td><span class="seq-badge"><span class="seq-num pending">2</span><span class="seq-text waiting">候补登录</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250005</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">广州天河城中央空调改造项目</td>
-                    <td style="text-align:left;">广州天河城有限公司</td>
-                    <td style="text-align:left;">广东省广州市天河区天河路208号...</td>
-                    <td style="text-align:left;">360</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2021-12-15 10:20:00</td>
-                    <td style="text-align:left;">省内跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#E3F2FD;color:#1565C0;">审批中</span></td>
-                    <td style="text-align:left;">额外标特工程</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left;">3</td>
-                    <td><span class="seq-badge"><span class="seq-num pending">3</span><span class="seq-text waiting">候补登录</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250008</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">佛山南海医院中央空调新建</td>
-                    <td style="text-align:left;">佛山市南海区人民医院</td>
-                    <td style="text-align:left;">广东省佛山市南海区桂城街道...</td>
-                    <td style="text-align:left;">300</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2021-12-16 14:30:00</td>
-                    <td style="text-align:left;">省外跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#E8F5E9;color:#2E7D32;">已签单</span></td>
-                    <td style="text-align:left;">销服招投标工程</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </td>
-        </tr>
-
-        <!-- ========= 父行3：GL01202111300003 ========= -->
-        <tr class="tree-parent" data-pid="p3">
-          <td style="text-align:center;">
-            <span class="tree-toggle" onclick="toggleTree('p3')">+</span>
-          </td>
-          <td>GL01202111300003</td>
-          <td>粤东GCDT202506250003</td>
-          <td>家绘部顺康正环环境编号</td>
-          <td>珠海格力电器股份有限公司</td>
-          <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="深圳福田区写字楼多联机工程">深圳福田区写字楼多联机工程</td>
-          <td>李四光</td>
-          <td>2025-06-26 10:00:00</td>
-          <td>李四光</td>
-          <td>2025-06-22 16:40:00</td>
-          <td class="op-cell">
-            <a class="op-view" onclick="showDetail('p3')">查看</a>
-            <a class="op-edit" onclick="showEdit('p3')">编辑</a>
-            <a class="op-del" onclick="showDeleteConfirm('p3')">删除</a>
-          </td>
-        </tr>
-        <tr class="expand-row" id="expand_p3">
-          <td colspan="11" class="expand-cell">
-            <div class="nested-table-wrap">
-              <table class="nested-table">
-                <thead>
-                  <tr>
-                    <th style="text-align:left;">序号</th>
-                    <th style="text-align:left;">登录顺序</th>
-                    <th style="text-align:left;">项目单号</th>
-                    <th style="text-align:left;">经销商名称</th>
-                    <th style="text-align:left;">项目名称</th>
-                    <th style="text-align:left;">采购单位</th>
-                    <th style="text-align:left;">项目地址</th>
-                    <th style="text-align:left;">总套数</th>
-                    <th style="text-align:left;">发货数量</th>
-                    <th style="text-align:left;">登录时间</th>
-                    <th style="text-align:left;">跨区</th>
-                    <th style="text-align:left;">工程状态</th>
-                    <th style="text-align:left;">工程类型</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style="text-align:left;">1</td>
-                    <td><span class="seq-badge"><span class="seq-num active">1</span><span class="seq-text success">登录成功</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250003</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">深圳福田区写字楼多联机工程</td>
-                    <td style="text-align:left;">深圳市XX置业有限公司</td>
-                    <td style="text-align:left;">广东省深圳市福田区福华路...</td>
-                    <td style="text-align:left;">500</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2025-06-22 09:30:00</td>
-                    <td style="text-align:left;">非跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#E3F2FD;color:#1565C0;">审批中</span></td>
-                    <td style="text-align:left;">销服招投标工程</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left;">2</td>
-                    <td><span class="seq-badge"><span class="seq-num pending">2</span><span class="seq-text waiting">候补登录</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250006</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">东莞松山湖园区冷水机组改造</td>
-                    <td style="text-align:left;">东莞市XX科技发展有限公司</td>
-                    <td style="text-align:left;">广东省东莞市松山湖科技产业园区...</td>
-                    <td style="text-align:left;">200</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2025-06-24 08:45:00</td>
-                    <td style="text-align:left;">非跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#C8E6C9;color:#2E7D32;">已中标</span></td>
-                    <td style="text-align:left;">额外标特工程</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left;">3</td>
-                    <td><span class="seq-badge"><span class="seq-num pending">3</span><span class="seq-text waiting">候补登录</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250009</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">深圳前海大厦新风系统安装</td>
-                    <td style="text-align:left;">深圳市前海开发投资控股有限公司</td>
-                    <td style="text-align:left;">广东省深圳市南山区前海深港合作区...</td>
-                    <td style="text-align:left;">800</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2025-06-25 11:00:00</td>
-                    <td style="text-align:left;">省外跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#E8F5E9;color:#2E7D32;">已签单</span></td>
-                    <td style="text-align:left;">销服招投标工程</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </td>
-        </tr>
-
-        <!-- ========= 父行4：GL01202111300004 ========= -->
-        <tr class="tree-parent" data-pid="p4">
-          <td style="text-align:center;">
-            <span class="tree-toggle" onclick="toggleTree('p4')">+</span>
-          </td>
-          <td>GL01202111300004</td>
-          <td>粤东GCDT202506250004</td>
-          <td>家绘部顺康正环环境编号</td>
-          <td>广州格力销售有限公司</td>
-          <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="东莞松山湖园区冷水机组改造">东莞松山湖园区冷水机组改造</td>
-          <td>王五明</td>
-          <td>2025-06-27 11:20:00</td>
-          <td>王五明</td>
-          <td>2025-06-23 14:10:00</td>
-          <td class="op-cell">
-            <a class="op-view" onclick="showDetail('p4')">查看</a>
-            <a class="op-edit" onclick="showEdit('p4')">编辑</a>
-            <a class="op-del" onclick="showDeleteConfirm('p4')">删除</a>
-          </td>
-        </tr>
-        <tr class="expand-row" id="expand_p4">
-          <td colspan="11" class="expand-cell">
-            <div class="nested-table-wrap">
-              <table class="nested-table">
-                <thead>
-                  <tr>
-                    <th style="text-align:left;">序号</th>
-                    <th style="text-align:left;">登录顺序</th>
-                    <th style="text-align:left;">项目单号</th>
-                    <th style="text-align:left;">经销商名称</th>
-                    <th style="text-align:left;">项目名称</th>
-                    <th style="text-align:left;">采购单位</th>
-                    <th style="text-align:left;">项目地址</th>
-                    <th style="text-align:left;">总套数</th>
-                    <th style="text-align:left;">发货数量</th>
-                    <th style="text-align:left;">登录时间</th>
-                    <th style="text-align:left;">跨区</th>
-                    <th style="text-align:left;">工程状态</th>
-                    <th style="text-align:left;">工程类型</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style="text-align:left;">1</td>
-                    <td><span class="seq-badge"><span class="seq-num active">1</span><span class="seq-text success">登录成功</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250004</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">东莞松山湖园区冷水机组改造</td>
-                    <td style="text-align:left;">东莞市XX科技发展有限公司</td>
-                    <td style="text-align:left;">广东省东莞市松山湖科技产业园区...</td>
-                    <td style="text-align:left;">200</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2025-06-23 08:45:00</td>
-                    <td style="text-align:left;">非跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#C8E6C9;color:#2E7D32;">已中标</span></td>
-                    <td style="text-align:left;">额外标特工程</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left;">2</td>
-                    <td><span class="seq-badge"><span class="seq-num pending">2</span><span class="seq-text waiting">候补登录</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250006</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">东莞松山湖园区冷水机组二期</td>
-                    <td style="text-align:left;">东莞市XX科技发展有限公司</td>
-                    <td style="text-align:left;">广东省东莞市松山湖科技产业园区...</td>
-                    <td style="text-align:left;">150</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2025-06-24 15:20:00</td>
-                    <td style="text-align:left;">非跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#E8F5E9;color:#2E7D32;">已签单</span></td>
-                    <td style="text-align:left;">额外标特工程</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left;">3</td>
-                    <td><span class="seq-badge"><span class="seq-num pending">3</span><span class="seq-text waiting">候补登录</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250010</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">珠海横琴总部大厦中央空调工程</td>
-                    <td style="text-align:left;">珠海格力电器股份有限公司</td>
-                    <td style="text-align:left;">广东省珠海市横琴新区金融岛...</td>
-                    <td style="text-align:left;">500</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2025-06-26 09:30:00</td>
-                    <td style="text-align:left;">非跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#E3F2FD;color:#1565C0;">审批中</span></td>
-                    <td style="text-align:left;">销服招投标工程</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </td>
-        </tr>
-
-        <!-- ========= 父行5：GL01202111300005 ========= -->
-        <tr class="tree-parent" data-pid="p5">
-          <td style="text-align:center;">
-            <span class="tree-toggle" onclick="toggleTree('p5')">+</span>
-          </td>
-          <td>GL01202111300005</td>
-          <td>粤东GCDT202506250005</td>
-          <td>家绘部顺康正环环境编号</td>
-          <td>广州格力销售有限公司</td>
-          <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;" title="佛山南海医院中央空调新建">佛山南海医院中央空调新建</td>
-          <td>赵六安</td>
-          <td>2025-06-28 09:00:00</td>
-          <td>赵六安</td>
-          <td>2025-06-25 17:55:00</td>
-          <td class="op-cell">
-            <a class="op-view" onclick="showDetail('p5')">查看</a>
-            <!-- 编辑/删除隐藏：SUM(发货数量)=80 > 0 -->
-          </td>
-        </tr>
-        <tr class="expand-row" id="expand_p5">
-          <td colspan="11" class="expand-cell">
-            <div class="nested-table-wrap">
-              <table class="nested-table">
-                <thead>
-                  <tr>
-                    <th style="text-align:left;">序号</th>
-                    <th style="text-align:left;">登录顺序</th>
-                    <th style="text-align:left;">项目单号</th>
-                    <th style="text-align:left;">经销商名称</th>
-                    <th style="text-align:left;">项目名称</th>
-                    <th style="text-align:left;">采购单位</th>
-                    <th style="text-align:left;">项目地址</th>
-                    <th style="text-align:left;">总套数</th>
-                    <th style="text-align:left;">发货数量</th>
-                    <th style="text-align:left;">登录时间</th>
-                    <th style="text-align:left;">跨区</th>
-                    <th style="text-align:left;">工程状态</th>
-                    <th style="text-align:left;">工程类型</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style="text-align:left;">1</td>
-                    <td><span class="seq-badge"><span class="seq-num active">1</span><span class="seq-text success">登录成功</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250005</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">佛山南海医院中央空调新建</td>
-                    <td style="text-align:left;">佛山市南海区人民医院</td>
-                    <td style="text-align:left;">广东省佛山市南海区桂城街道...</td>
-                    <td style="text-align:left;">300</td>
-                    <td style="text-align:left;">80</td>
-                    <td style="text-align:left;">2025-06-25 10:10:00</td>
-                    <td style="text-align:left;">省外跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#E8F5E9;color:#2E7D32;">已签单</span></td>
-                    <td style="text-align:left;">销服招投标工程</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left;">2</td>
-                    <td><span class="seq-badge"><span class="seq-num pending">2</span><span class="seq-text waiting">候补登录</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250007</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">佛山南海医院手术室净化</td>
-                    <td style="text-align:left;">佛山市南海区人民医院</td>
-                    <td style="text-align:left;">广东省佛山市南海区桂城街道...</td>
-                    <td style="text-align:left;">120</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2025-06-26 13:30:00</td>
-                    <td style="text-align:left;">非跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#E3F2FD;color:#1565C0;">审批中</span></td>
-                    <td style="text-align:left;">销服招投标工程</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left;">3</td>
-                    <td><span class="seq-badge"><span class="seq-num pending">3</span><span class="seq-text waiting">候补登录</span></span></td>
-                    <td style="text-align:left;">粤东GCDT202506250011</td>
-                    <td style="text-align:left;">家绘部顺康正环环境编号</td>
-                    <td style="text-align:left;">佛山南海医院发热门诊空调工程</td>
-                    <td style="text-align:left;">佛山市南海区人民医院</td>
-                    <td style="text-align:left;">广东省佛山市南海区桂城街道...</td>
-                    <td style="text-align:left;">80</td>
-                    <td style="text-align:left;">0</td>
-                    <td style="text-align:left;">2025-06-27 15:40:00</td>
-                    <td style="text-align:left;">非跨区</td>
-                    <td style="text-align:left;"><span class="status-tag" style="background:#FFF3E0;color:#E65100;">跟进中</span></td>
-                    <td style="text-align:left;">额外标特工程</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </td>
-        </tr>
-
-      </tbody>
+      <tbody id="tableBody"></tbody>
     </table>
   </div>
 
-  <!-- 分页 -->
-  <div class="pagination">
-    <div class="page-info">
-      共<span style="color:var(--text);font-weight:600;">400</span>条记录 &nbsp; 第<span style="color:var(--text);font-weight:600;">1</span>/共<span style="color:var(--text);">80</span>页
-    </div>
-    <div class="page-ctrl">
-      <button class="page-btn disabled">&lt;</button>
-      <button class="page-btn active">1</button>
-      <button class="page-btn">2</button>
-      <button class="page-btn">3</button>
-      <button class="page-btn">4</button>
-      <button class="page-btn">5</button>
-      <button class="page-btn">6</button>
-      <button class="page-btn">7</button>
-      <button class="page-btn">8</button>
-      <button class="page-btn">9</button>
-      <button class="page-btn">&gt;</button>
-      <div class="page-size">
-        <select><option>10条/页</option><option>20条/页</option><option>50条/页</option></select>
-      </div>
-      <div class="page-jump">
-        跳至<input type="number" value="5" min="1"> 页
-      </div>
-    </div>
-  </div>
-</div><!-- /table-card -->
+  <div class="pagination"></div></div><!-- /table-card -->
 
 </div><!-- /content-inner -->
 </div><!-- /main-wrap -->
@@ -912,7 +402,7 @@ a:hover{text-decoration:underline;}
 
       <!-- 备注行 -->
       <div class="form-row" style="align-items:flex-start;">
-        <span class="form-label" style="padding-top:8px;"><span class="required" id="noteRequiredStar">*</span> 备注：</span>
+        <span class="form-label" style="padding-top:8px;"> 备注：</span>
         <textarea class="textarea-note" placeholder="请输入" maxlength="50" oninput="validateNote(this)"></textarea>
       </div>
     </div>
@@ -929,7 +419,7 @@ a:hover{text-decoration:underline;}
   <div class="modal-dialog" style="width:420px;">
     <div class="modal-body" style="padding:32px 24px;text-align:center;">
       <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#FFF8E1;color:#F9A825;font-size:24px;margin-bottom:16px;">⚠</span>
-      <p style="font-size:15px;color:var(--text);margin-bottom:24px;">确定 关联项目单 吗？</p>
+      <p style="font-size:15px;color:var(--text);margin-bottom:24px;">确定解除整组关联吗？</p>
       <div style="display:flex;justify-content:center;gap:12px;">
         <button class="btn-cancel" onclick="closeModal('modalDeleteConfirm')" style="padding:7px 32px;">取 消</button>
         <button class="btn-confirm" onclick="doDelete()" style="padding:7px 32px;">确 认</button>
@@ -944,9 +434,9 @@ a:hover{text-decoration:underline;}
     <div class="modal-body" style="padding:32px 24px;text-align:center;">
       <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#FFF8E1;color:#F9A825;font-size:24px;margin-bottom:16px;">⚠</span>
       <p style="font-size:15px;color:var(--text);font-weight:600;margin-bottom:12px;">确定 提交关联项目单 吗？</p>
-      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:24px;text-align:left;padding:0 8px;">新增工程单关联，会导致登录顺序重置，<br>点击"确认"按钮后更新数据！</p>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:24px;text-align:left;padding:0 8px;">确认后按登录时间从早到晚重新排序。取消将放弃本次修改。</p>
       <div style="display:flex;justify-content:center;gap:12px;">
-        <button class="btn-cancel" onclick="closeModal('modalRelationConfirm')" style="padding:7px 32px;">取 消</button>
+        <button class="btn-cancel" onclick="cancelRank()" style="padding:7px 32px;">取 消</button>
         <button class="btn-confirm" onclick="doFinalConfirmRelation()" style="padding:7px 32px;">确 认</button>
       </div>
     </div>
@@ -1077,17 +567,7 @@ a:hover{text-decoration:underline;}
           <div class="qs-item"><label>项目单号：</label><input type="text" placeholder="请输入" /></div>
           <div class="qs-item"><label>项目名称：</label><input type="text" placeholder="请输入" /></div>
           <div class="qs-item"><label>采购单位：</label><input type="text" placeholder="请输入" /></div>
-          <div class="qs-item">
-            <label>工程状态：</label>
-            <select>
-              <option value="">全部状态</option>
-              <option>审批中</option>
-              <option>已中标</option>
-              <option>已签单</option>
-              <option>跟进中</option>
-              <option>已驳回</option>
-            </select>
-          </div>
+          
           <div class="qs-item"><label>联系方式：</label><input type="text" placeholder="搜索手机或座机电话" /></div>
         </div>
         <div class="qs-search-row qs-search-row-2">
@@ -1095,9 +575,9 @@ a:hover{text-decoration:underline;}
           <div class="qs-item">
             <label>登录时间：</label>
             <div class="date-range-inline">
-              <input type="date" value="2019-02-21" />
+              <input type="date"  />
               <span>–</span>
-              <input type="date" value="2019-02-21" />
+              <input type="date"  />
             </div>
           </div>
           <div class="qs-item">
@@ -1133,146 +613,13 @@ a:hover{text-decoration:underline;}
             <th>工程状态</th>
           </tr>
         </thead>
-        <tbody id="qsTableBody">
-          <tr>
-            <td><input type="checkbox" checked /></td>
-            <td>粤东GCDT202506250001</td>
-            <td>珠海格力电器股份有限公司</td>
-            <td>珠海横琴总部大厦中央空调工程</td>
-            <td>珠海格力电器股份有限公司</td>
-            <td>500</td>
-            <td>非跨区</td>
-            <td>广东省珠海市横琴新区金融岛...</td>
-            <td>张大伟</td>
-            <td>13800138001</td>
-            <td>2025-06-15 09:30:00</td>
-            <td><span class="status-tag" style="background:#E3F2FD;color:#1565C0;">审批中</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202505180002</td>
-            <td>广州格力销售有限公司</td>
-            <td>广州天河城中央空调改造项目</td>
-            <td>广州天河城有限公司</td>
-            <td>360</td>
-            <td>省内跨区</td>
-            <td>广东省广州市天河区天河路208号...</td>
-            <td>陈小明</td>
-            <td>13928192819</td>
-            <td>2025-05-20 14:20:00</td>
-            <td><span class="status-tag" style="background:#C8E6C9;color:#2E7D32;">已中标</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202504120003</td>
-            <td>深圳格力销售有限公司</td>
-            <td>深圳前海大厦新风系统安装</td>
-            <td>深圳市前海开发投资控股有限公司</td>
-            <td>800</td>
-            <td>省外跨区</td>
-            <td>广东省深圳市南山区前海深港合作区...</td>
-            <td>李华</td>
-            <td>13612345678</td>
-            <td>2025-04-15 11:00:00</td>
-            <td><span class="status-tag" style="background:#E8F5E9;color:#2E7D32;">已签单</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202506080004</td>
-            <td>东莞格力销售有限公司</td>
-            <td>东莞松山湖科技园区多联机工程</td>
-            <td>东莞市XX科技发展有限公司</td>
-            <td>280</td>
-            <td>非跨区</td>
-            <td>广东省东莞市松山湖科技产业园区...</td>
-            <td>王磊</td>
-            <td>13700001111</td>
-            <td>2025-06-10 16:45:00</td>
-            <td><span class="status-tag" style="background:#FFF3E0;color:#E65100;">跟进中</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202503250005</td>
-            <td>佛山格力销售有限公司</td>
-            <td>佛山南海人民医院净化空调工程</td>
-            <td>佛山市南海区人民医院</td>
-            <td>420</td>
-            <td>省内跨区</td>
-            <td>广东省佛山市南海区桂城街道...</td>
-            <td>刘伟</td>
-            <td>13579246801</td>
-            <td>2025-03-28 08:15:00</td>
-            <td><span class="status-tag" style="background:#C8E6C9;color:#2E7D32;">已中标</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202506220006</td>
-            <td>珠海格力电器股份有限公司</td>
-            <td>珠海金湾机场候机楼空调改造</td>
-            <td>珠海机场管理有限公司</td>
-            <td>1000</td>
-            <td>省外跨区</td>
-            <td>广东省珠海市金湾区机场路...</td>
-            <td>赵强</td>
-            <td>15975324680</td>
-            <td>2025-06-25 13:30:00</td>
-            <td><span class="status-tag" style="background:#E3F2FD;color:#1565C0;">审批中</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202501100007</td>
-            <td>广州格力销售有限公司</td>
-            <td>广州国际会展中心冷水机组项目</td>
-            <td>广州市会展服务中心有限公司</td>
-            <td>2000</td>
-            <td>非跨区</td>
-            <td>广东省广州市海珠区阅江中路...</td>
-            <td>孙涛</td>
-            <td>18600001111</td>
-            <td>2025-01-15 10:00:00</td>
-            <td><span class="status-tag" style="background:#E8F5E9;color:#2E7D32;">已签单</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202506300008</td>
-            <td>深圳格力销售有限公司</td>
-            <td>深圳大疆创新基地中央空调工程</td>
-            <td>大疆创新科技有限公司</td>
-            <td>650</td>
-            <td>省内跨区</td>
-            <td>广东省深圳市南山区科技园...</td>
-            <td>周文</td>
-            <td>13888889999</td>
-            <td>2025-06-30 09:00:00</td>
-            <td><span class="status-tag" style="background:#FFEBEE;color:#D32F2F;">已驳回</span></td>
-          </tr>
-        </tbody>
+        <tbody id="qsTableBody"></tbody>
       </table>
 
       <!-- 分页 + 底部操作 -->
       <div class="qs-footer">
-        <div class="qs-total">共<span id="qsTotal">201</span>条</div>
-        <div class="pagination">
-          <div class="page-ctrl">
-            <button class="page-btn disabled">&lt;</button>
-            <button class="page-btn active">1</button>
-            <button class="page-btn">2</button>
-            <button class="page-btn">3</button>
-            <button class="page-btn">4</button>
-            <button class="page-btn disabled">···</button>
-            <button class="page-btn">21</button>
-            <button class="page-btn">&gt;</button>
-            <div class="page-size">
-              <select><option>10条/页</option></select>
-            </div>
-            <div class="page-jump">
-              跳至<input type="number" value="1" min="1" max="21" /> 页
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- 底部按钮 -->
+        <div class="qs-total">共<span id="qsTotal">0</span>条，已选<span id="qsSelCount">0</span>条</div>
+        </div></div><!-- 底部按钮 -->
     <div class="modal-footer">
       <button class="btn-confirm" onclick="doConfirmQsSelect()">确 定</button>
       <button class="btn-cancel" onclick="closeModal('modalQuickSearch')">取 消</button>
@@ -1301,72 +648,6 @@ function toggleTree(pid) {
 }
 
 /* ===== 查询 ===== */
-function doSearch() {
-  showToast('查询中...', 'info');
-}
-
-/* ===== 重置 ===== */
-function doReset() {
-  document.querySelectorAll('.search-card input[type="text"]').forEach(function(el){
-    el.value = '';
-  });
-  document.querySelectorAll('.search-card select').forEach(function(el){
-    el.selectedIndex = 0;
-  });
-  showToast('已重置，显示新建关联', 'info');
-}
-
-/* 关联弹窗模式：'create' 新建 / 'edit' 编辑 */
-var relationModalMode = 'create';
-
-/* ===== 关联弹窗：打开（新建） ===== */
-function doCreateRelation() {
-  relationModalMode = 'create';
-  document.getElementById('relationModalTitle').textContent = '新建关联';
-  /* 清空表格 */
-  document.getElementById('relationTableBody').innerHTML = '';
-  /* 清空备注 */
-  document.querySelector('.textarea-note').value = '';
-  document.getElementById('noteRequiredStar').style.display = 'inline';
-  document.getElementById('modalCreateRelation').classList.add('show');
-}
-
-/* ===== 关联弹窗：打开（编辑） ===== */
-function showEdit(pid) {
-  relationModalMode = 'edit';
-  document.getElementById('relationModalTitle').textContent = '编辑关联单';
-  document.getElementById('noteRequiredStar').style.display = 'none';
-  /* 填充初始示例数据 */
-  var tbody = document.getElementById('relationTableBody');
-  tbody.innerHTML =
-    '<tr data-idx="1">' +
-      '<td>—</td>' +
-      '<td><span class="seq-badge"><span class="seq-num active">1</span><span class="seq-text success">登录成功</span></span></td>' +
-      '<td>粤东GCDT202506250001</td><td>希望小学A项目</td><td>家绘部顺康正环环境编号</td><td>审批中</td><td>2025-06-20 09:15:22</td>' +
-    '</tr>' +
-    '<tr data-idx="2">' +
-      '<td><span class="op-set-first" onclick="setFirstLogin(this,2)">设为第一登录</span><span class="op-del-modal" onclick="deleteRow(this,2)">删除</span></td>' +
-      '<td><span class="seq-badge"><span class="seq-num pending">2</span><span class="seq-text waiting">候补登录</span></span></td>' +
-      '<td>粤东GCDT202506250002</td><td>广州天河城中央空调改造项目</td><td>家绘部顺康正环环境编号</td><td>已中标</td><td>2025-06-20 10:30:00</td>' +
-    '</tr>' +
-    '<tr data-idx="3">' +
-      '<td><span class="op-set-first" onclick="setFirstLogin(this,3)">设为第一登录</span><span class="op-del-modal" onclick="deleteRow(this,3)">删除</span></td>' +
-      '<td><span class="seq-badge"><span class="seq-num pending">3</span><span class="seq-text waiting">候补登录</span></span></td>' +
-      '<td>粤东GCDT202506250003</td><td>深圳福田区写字楼多联机工程</td><td>家绘部顺康正环环境编号</td><td>审批中</td><td>2025-06-22 16:40:00</td>' +
-    '</tr>';
-  /* 填充备注 */
-  document.querySelector('.textarea-note').value = '备注：关联说明（编辑示例）';
-  document.getElementById('modalCreateRelation').classList.add('show');
-}
-/* ===== 关闭弹窗 ===== */
-function closeModal(id) {
-  document.getElementById(id).classList.remove('show');
-}
-
-/* ===== 查看：打开登录顺序·查看详情弹窗 ===== */
-function showDetail(pid) {
-  document.getElementById('lodModal').style.display = 'flex';
-}
 function hideLoginOrderDetail() {
   document.getElementById('lodModal').style.display = 'none';
 }
@@ -1389,152 +670,6 @@ var FoldRecord = (function() {
 
 /* ===== 删除：打开确认弹窗 ===== */
 var deleteTargetId = null;
-function showDeleteConfirm(pid) {
-  deleteTargetId = pid;
-  document.getElementById('modalDeleteConfirm').classList.add('show');
-}
-/* ===== 确认删除 ===== */
-function doDelete() {
-  if(deleteTargetId) {
-    showToast('关联项目单已删除', 'success');
-  }
-  closeModal('modalDeleteConfirm');
-  deleteTargetId = null;
-}
-
-/* ===== 选择关联工程单弹窗：打开 ===== */
-function openQuickSearch() {
-  document.getElementById('modalQuickSearch').classList.add('show');
-}
-/* ===== 选择关联工程单弹窗：全选/取消全选 ===== */
-function toggleQsAll(checkbox) {
-  var cbs = document.querySelectorAll('#qsTableBody input[type="checkbox"]');
-  for(var i=0;i<cbs.length;i++) cbs[i].checked = checkbox.checked;
-}
-/* ===== 选择关联工程单弹窗：查询 ===== */
-function doQsSearch() {
-  showToast('查询中...', 'info');
-}
-/* ===== 选择关联工程单弹窗：重置 ===== */
-function doQsReset() {
-  var card = document.querySelector('.qs-search-card');
-  if(!card) return;
-  card.querySelectorAll('input[type="text"]').forEach(function(el){el.value='';});
-  card.querySelectorAll('input[type="number"]').forEach(function(el){el.value='';});
-  card.querySelectorAll('select').forEach(function(el){el.selectedIndex=0;});
-  showToast('已重置', 'success');
-}
-/* ===== 选择关联工程单弹窗：确定（将选中项添加到关联列表） ===== */
-function doConfirmQsSelect() {
-  var checked = document.querySelectorAll('#qsTableBody input[type="checkbox"]:checked');
-  if(!checked.length) { showToast('请至少选择一个工程单', 'error'); return; }
-  var tbody = document.getElementById('relationTableBody');
-  /* 获取当前行数作为起始序号 */
-  var startIdx = tbody.querySelectorAll('tr').length + 1;
-  var added = 0;
-  checked.forEach(function(cb){
-    var tr = cb.closest('tr');
-    var cells = tr.cells;
-    var projectNo = cells[1].textContent.trim();
-    var dealerName = cells[2].textContent.trim();
-    var projectName = cells[3].textContent.trim();
-    var loginTime = cells[10].textContent.trim();
-    var statusHtml = cells[11].innerHTML.trim();
-    var idx = startIdx + added;
-    /* 第1行无删除按钮，其余行有操作 */
-    var opHtml = (idx === 1)
-      ? '<td>—</td>'
-      : '<td><span class="op-set-first" onclick="setFirstLogin(this,'+idx+')">设为第一登录</span><span class="op-del-modal" onclick="deleteRow(this,'+idx+')">删除</span></td>';
-    var seqHtml = (idx === 1)
-      ? '<span class="seq-badge"><span class="seq-num active">1</span><span class="seq-text success">登录成功</span></span>'
-      : '<span class="seq-badge"><span class="seq-num pending">'+idx+'</span><span class="seq-text waiting">候补登录</span></span>';
-    var row = document.createElement('tr');
-    row.setAttribute('data-idx', idx);
-    row.innerHTML = opHtml + '<td>' + seqHtml + '</td><td>' + projectNo + '</td><td>' + projectName + '</td><td>' + dealerName + '</td><td>' + statusHtml + '</td><td>' + loginTime + '</td>';
-    tbody.appendChild(row);
-    added++;
-  });
-  showToast('已添加 ' + added + ' 个工程单', 'success');
-  closeModal('modalQuickSearch');
-}
-
-/* ===== 新建关联弹窗：删除列表中的工程单行 ===== */
-/* 规则：
- *   删除后，若被删行状态为"登录审批中/登录被驳回" → 其登录顺序清空
- *   否则 → 剩余行按登录时间排序重新编号，第1行变为"登录成功(1)"，其余为"候补登录"
- */
-function deleteRow(el, idx) {
-  var tbody = document.getElementById('relationTableBody');
-  var rows = tbody.querySelectorAll('tr');
-  if(rows.length <= 1) { showToast('至少保留一条工程单', 'error'); return; }
-  /* 找到当前行并移除 */
-  var tr = el.closest('tr');
-  tr.remove();
-  /* 剩余行按登录时间升序排列 */
-  var remainRows = Array.from(tbody.querySelectorAll('tr'));
-  remainRows.sort(function(a, b){
-    var timeA = a.cells[6].textContent.trim();
-    var timeB = b.cells[6].textContent.trim();
-    return timeA.localeCompare(timeB);
-  });
-  tbody.innerHTML = '';
-  remainRows.forEach(function(r){ tbody.appendChild(r); });
-  /* 重新渲染剩余行的序号 */
-  refreshLoginOrder();
-  showToast('已删除该工程单', 'success');
-}
-
-/* ===== 新建关联弹窗：设为第一登录 ===== */
-/* 规则：点击的行变为顺序1(登录成功)，其余行按登录时间升序排列 */
-function setFirstLogin(el, currentIdx) {
-  var tbody = document.getElementById('relationTableBody');
-  var rows = Array.from(tbody.querySelectorAll('tr'));
-  if(currentIdx === 1) { showToast('当前已是第一登录', 'info'); return; }
-  /* 将目标行提取出来 */
-  var targetRow = el.closest('tr');
-  var otherRows = rows.filter(function(r){ return r !== targetRow; });
-  /* 其余行按登录时间(cells[6])升序排列 */
-  otherRows.sort(function(a, b){
-    var timeA = a.cells[6].textContent.trim();
-    var timeB = b.cells[6].textContent.trim();
-    return timeA.localeCompare(timeB);
-  });
-  /* 先插入目标行(第1)，再依次插入排好序的其余行 */
-  tbody.innerHTML = '';
-  tbody.appendChild(targetRow);
-  otherRows.forEach(function(r){ tbody.appendChild(r); });
-  /* 重新渲染所有行序号 */
-  refreshLoginOrder();
-  showToast('已设为第一登录，其余按登录时间排序', 'success');
-}
-
-/* ===== 重新渲染所有行的登录顺序徽章 + 操作列 ===== */
-function refreshLoginOrder() {
-  var tbody = document.getElementById('relationTableBody');
-  var rows = tbody.querySelectorAll('tr');
-  rows.forEach(function(row, i) {
-    var num = i + 1;
-    var opCell = row.cells[0]; /* 操作列 */
-    var badgeCell = row.cells[1]; /* 登录序列 */
-    if(num === 1) {
-      /* 登录成功：操作列显示"—"，无删除、无设为第一 */
-      opCell.innerHTML = '—';
-      badgeCell.innerHTML =
-        '<span class="seq-badge"><span class="seq-num active">1</span><span class="seq-text success">登录成功</span></span>';
-    } else {
-      /* 候补登录：显示"设为第一登录"+"删除" */
-      opCell.innerHTML =
-        '<span class="op-set-first" onclick="setFirstLogin(this,' + num + ')">设为第一登录</span>' +
-        '<span class="op-del-modal" onclick="deleteRow(this,' + num + ')">删除</span>';
-      badgeCell.innerHTML =
-        '<span class="seq-badge"><span class="seq-num pending">' + num + '</span><span class="seq-text waiting">候补登录</span></span>';
-    }
-    row.setAttribute('data-idx', num);
-  });
-}
-
-/* ===== 备注输入校验 ===== */
-/* 规则：50字符上限、不允许纯空格/制表符/换行 */
 function validateNote(el) {
   var val = el.value;
   /* 超出50字符截断 */
@@ -1549,30 +684,6 @@ function validateNote(el) {
   }
 }
 /* ===== 关联弹窗：确定（区分新建/编辑） ===== */
-function doConfirmRelation() {
-  if(relationModalMode === 'create') {
-    var note = document.querySelector('.textarea-note').value.trim();
-    if(!note) {
-      showToast('请填写备注信息', 'error');
-      return;
-    }
-    /* 新建模式：先弹二次确认 */
-    document.getElementById('modalRelationConfirm').classList.add('show');
-  } else {
-    /* 编辑模式：直接提交 */
-    showToast('编辑关联单成功', 'success');
-    closeModal('modalCreateRelation');
-  }
-}
-
-/* ===== 关联弹窗：二次确认后最终提交 ===== */
-function doFinalConfirmRelation() {
-  closeModal('modalRelationConfirm');
-  showToast('新建关联成功', 'success');
-  closeModal('modalCreateRelation');
-}
-
-/* ===== 操作按钮 ===== */
 function showToast(msg, type) {
   var existing = document.getElementById('pageToast');
   if(existing) existing.remove();
@@ -1592,5 +703,6 @@ function showToast(msg, type) {
 
 <script src="../../00_入口/页面跳转.js"></script>
 <script defer src="../../00_入口/WPS文档链接.js"></script>
+<script src="关联项目单.js"></script>
 <div style="pointer-events:none;position:fixed;bottom:5px;right:8px;z-index:2147483646;background:#fff3d8;color:#964311;border-radius:4px;padding:2px 6px;font:12px sans-serif">评审稿</div></body>
 </html>

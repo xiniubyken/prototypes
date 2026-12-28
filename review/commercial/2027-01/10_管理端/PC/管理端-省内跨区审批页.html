@@ -729,7 +729,7 @@ const engineering0107 = (() => {
 })();
 
 </script>
-</head>
+<style>.qp-footer .pagination-bar,.rel-qs-footer .rel-page-ctrl{display:none!important}#qpToast{z-index:999999!important}#qpTableBody td,#relQsTableBody td{white-space:normal;overflow-wrap:anywhere}#qpTableBody td:nth-child(8){overflow:visible}</style></head>
 <body>
 
 <div class="page-root" id="pageRoot">
@@ -1092,11 +1092,8 @@ const engineering0107 = (() => {
       <div class="form-item span2">
         <label class="form-label">登录顺序</label>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span class="lo-badge">
-            <span class="lo-num">1</span>
-            <span class="lo-txt">登录成功</span>
-          </span>
-          <span class="lo-view-btn" onclick="showLoginOrderDetail()">查看</span>
+          <span class="lo-badge">-</span>
+          <span class="lo-view-btn" style="display:none" onclick="showLoginOrderDetail()">查看</span>
         </div>
       </div>
     </div>
@@ -1619,7 +1616,7 @@ const engineering0107 = (() => {
 <!-- Tab1: 关联工程信息 -->
 <div class="lod-tp on" id="lodTp1">
 <table class="lod-table">
-<thead><tr><th>登录书签</th><th>工程单号</th><th>经销商名称</th><th>工程状态</th><th>登录时间</th><th>业务经理</th></tr></thead>
+<thead><tr><th>登录顺序</th><th>工程单号</th><th>经销商名称</th><th>工程状态</th><th>登录时间</th><th>业务经理</th></tr></thead>
 <tbody>
 <tr>
 <td><span class="ls-badge"><span class="ls-num ok">1</span><span class="ls-txt ok">登录成功</span></span></td>
@@ -2018,143 +2015,8 @@ function spRenderStateFileList(key) {
 })();
 
 // ==================== 快速查询工程单（查询列表 + 查看入口） ====================
-function openQuickProjectModal(){
-  document.getElementById('qpModal').classList.add('show');
-}
-function closeQuickProjectModal(){
-  document.getElementById('qpModal').classList.remove('show');
-}
-/* 查看：跳转工程单详情（演示文案） */
-function qrViewDetail(no){
-  qpToast('跳转至工程单详情：' + no + '（演示）', 'info');
-}
-/* 查询 */
-function qpSearch(){
-  qpToast('查询中...', 'info');
-}
-/* 重置 */
-function qpReset(){
-  var card = document.querySelector('.qp-search-card');
-  if(!card) return;
-  card.querySelectorAll('input[type="text"]').forEach(function(el){el.value='';});
-  card.querySelectorAll('input[type="number"]').forEach(function(el){el.value='';});
-  card.querySelectorAll('select').forEach(function(el){el.selectedIndex=0;});
-  qpToast('已重置', 'success');
-}
-
-// ==================== 新建关联工程 → 直接进入「选择关联工程单」 ====================
-/* 打开「选择关联工程单」弹窗，并把「快速查询工程单」的搜索条件带入 */
-function relOpenQuickSearch(){
-  relCarrySearchConditions();
-  relUpdateSelCount();
-  document.getElementById('relModalQuickSearch').classList.add('show');
-}
-/* 带入搜索条件：按字段标签把快速查询页的输入值复制到本弹窗 */
-function relCarrySearchConditions(){
-  var src = document.querySelector('.qp-search-card');
-  var dst = document.querySelector('.rel-qs-search-card');
-  if(!src || !dst) return;
-  var carried = 0;
-  dst.querySelectorAll('.rel-qs-item').forEach(function(item){
-    var lb = item.querySelector('label');
-    if(!lb) return;
-    var key = lb.textContent.replace(/[：:]/g, '').trim();
-    var srcItem = null;
-    src.querySelectorAll('.qp-item').forEach(function(si){
-      var sl = si.querySelector('label');
-      if(sl && sl.textContent.replace(/[：:]/g, '').trim() === key) srcItem = si;
-    });
-    if(!srcItem) return;
-    var sIn = srcItem.querySelectorAll('input,select');
-    var dIn = item.querySelectorAll('input,select');
-    for(var i=0;i<sIn.length && i<dIn.length;i++){
-      var v = sIn[i].value;
-      if(v){ dIn[i].value = v; carried++; }
-    }
-  });
-  return carried;
-}
-/* 关闭弹窗 */
-function relCloseModal(id){
-  var el = document.getElementById(id);
-  if(el) el.classList.remove('show');
-}
-/* 全选/取消全选 */
-function relToggleAll(checkbox){
-  var cbs = document.querySelectorAll('#relQsTableBody input[type="checkbox"]');
-  for(var i=0;i<cbs.length;i++) cbs[i].checked = checkbox.checked;
-  relUpdateSelCount();
-}
-/* 已选条数刷新 */
-function relUpdateSelCount(){
-  var n = document.querySelectorAll('#relQsTableBody input[type="checkbox"]:checked').length;
-  var el = document.getElementById('relQsSelCount');
-  if(el) el.textContent = n;
-}
-/* 查询 */
-function relQsSearch(){
-  relUpdateSelCount();
-  qpToast('查询中...', 'info');
-}
-/* 重置 */
-function relQsReset(){
-  var card = document.querySelector('.rel-qs-search-card');
-  if(!card) return;
-  card.querySelectorAll('input[type="text"]').forEach(function(el){el.value='';});
-  card.querySelectorAll('input[type="number"]').forEach(function(el){el.value='';});
-  card.querySelectorAll('select').forEach(function(el){el.selectedIndex=0;});
-  qpToast('已重置', 'success');
-}
-/* 生成新的关联编号：GL + yyyyMMdd + 4位流水 */
-function relNewRelationNo(){
-  var d = new Date();
-  var p = function(n){ return (n<10?'0':'') + n; };
-  var seq = String((window.__relSeq = (window.__relSeq || 0) + 1)).padStart(4, '0');
-  return 'GL' + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + seq;
-}
-/* 确定：对所选工程单新建组合【关联项目单】，并刷新快速查询列表 */
-function relConfirmQsSelect(){
-  var checked = document.querySelectorAll('#relQsTableBody input[type="checkbox"]:checked');
-  if(!checked.length){ qpToast('请至少选择一个工程单', 'error'); return; }
-
-  var picked = [];
-  checked.forEach(function(cb){
-    var cells = cb.closest('tr').cells;
-    picked.push({
-      no: cells[1].textContent.trim(),
-      dealer: cells[2].textContent.trim(),
-      project: cells[3].textContent.trim(),
-      statusHtml: cells[11].innerHTML.trim(),
-      loginTime: cells[10].textContent.trim()
-    });
-  });
-  /* 登录顺序按登录时间升序确定 */
-  picked.sort(function(a, b){ return a.loginTime.localeCompare(b.loginTime); });
-
-  var relationNo = relNewRelationNo();
-  /* 刷新「快速查询工程单」列表：回填关联编号 + 登录顺序 */
-  var qpRows = document.querySelectorAll('#qpTableBody tr');
-  qpRows.forEach(function(row){
-    var no = row.cells[0].textContent.trim();
-    var hit = -1;
-    for(var i=0;i<picked.length;i++){ if(picked[i].no === no) hit = i; }
-    /* 第11列(索引10)=关联编号，第8列(索引7)=登录顺序 */
-    if(hit >= 0){
-      row.cells[10].textContent = relationNo;
-      row.cells[7].innerHTML = (hit === 0)
-        ? '<span class="rel-seq"><span class="rel-seq-num active">1</span><span class="rel-seq-txt success">登录成功</span></span>'
-        : '<span class="rel-seq"><span class="rel-seq-num pending">'+(hit+1)+'</span><span class="rel-seq-txt waiting">候补登录</span></span>';
-    } else {
-      row.cells[10].textContent = '-';
-      row.cells[7].textContent = '-';
-    }
-  });
-
-  relCloseModal('relModalQuickSearch');
-  qpToast('已新建关联项目单 ' + relationNo + '（含 ' + picked.length + ' 个工程单），列表已刷新', 'success');
-}
-
-/* ===== 轻提示 ===== */
+function closeQuickProjectModal(){document.getElementById('qpModal').classList.remove('show')}
+function qrViewDetail(no){location.href='管理端-工程项目单详情.html?no='+encodeURIComponent(no)}
 function qpToast(msg, type){
   var existing = document.getElementById('qpToast');
   if(existing) existing.remove();
@@ -2307,7 +2169,7 @@ else qpFillCellTitles();
               <option>已签单</option>
               <option>跟进中</option>
               <option>已驳回</option>
-            </select>
+            <option>价格审批中</option><option>待提货</option><option>提货中</option><option>工程已失效</option></select>
           </div>
           <div class="qp-item"><label>联系方式：</label><input type="text" placeholder="搜索手机或座机电话" /></div>
           <div class="qp-item"><label>项目地址：</label><input type="text" placeholder="请输入" /></div>
@@ -2371,136 +2233,7 @@ else qpFillCellTitles();
             <th style="width:56px;">操作</th>
           </tr>
         </thead>
-        <tbody id="qpTableBody">
-          <tr>
-            <td>粤东GCDT202506250001</td>
-            <td>珠海格力电器股份有限公司</td>
-            <td>珠海横琴总部大厦中央空调工程</td>
-            <td>珠海格力电器股份有限公司</td>
-            <td>500</td>
-            <td>非跨区</td>
-            <td>广东省珠海市横琴新区金融岛...</td>
-            <td><span class="rel-seq"><span class="rel-seq-num active">1</span><span class="rel-seq-txt success">登录成功</span></span></td>
-            <td>张大伟</td>
-            <td>13800138001</td>
-            <td>GL01202111300001</td>
-            <td>2025-06-15 09:30:00</td>
-            <td><span class="status-tag" style="background:#E3F2FD;color:#1565C0;">审批中</span></td>
-            <td><a class="qp-link" onclick="qrViewDetail('粤东GCDT202506250001')">查看</a></td>
-          </tr>
-          <tr>
-            <td>粤东GCDT202505180002</td>
-            <td>广州格力销售有限公司</td>
-            <td>广州天河城中央空调改造项目</td>
-            <td>广州天河城有限公司</td>
-            <td>360</td>
-            <td>省内跨区</td>
-            <td>广东省广州市天河区天河路208号...</td>
-            <td><span class="rel-seq"><span class="rel-seq-num pending">2</span><span class="rel-seq-txt waiting">候补登录</span></span></td>
-            <td>陈小明</td>
-            <td>13928192819</td>
-            <td>GL01202111300001</td>
-            <td>2025-05-20 14:20:00</td>
-            <td><span class="status-tag" style="background:#C8E6C9;color:#2E7D32;">已中标</span></td>
-            <td><a class="qp-link" onclick="qrViewDetail('粤东GCDT202505180002')">查看</a></td>
-          </tr>
-          <tr>
-            <td>粤东GCDT202504120003</td>
-            <td>深圳格力销售有限公司</td>
-            <td>深圳前海大厦新风系统安装</td>
-            <td>深圳市前海开发投资控股有限公司</td>
-            <td>800</td>
-            <td>省外跨区</td>
-            <td>广东省深圳市南山区前海深港合作区...</td>
-            <td>-</td>
-            <td>李华</td>
-            <td>13612345678</td>
-            <td>-</td>
-            <td>2025-04-15 11:00:00</td>
-            <td><span class="status-tag" style="background:#E8F5E9;color:#2E7D32;">已签单</span></td>
-            <td><a class="qp-link" onclick="qrViewDetail('粤东GCDT202504120003')">查看</a></td>
-          </tr>
-          <tr>
-            <td>粤东GCDT202506080004</td>
-            <td>东莞格力销售有限公司</td>
-            <td>东莞松山湖科技园区多联机工程</td>
-            <td>东莞市XX科技发展有限公司</td>
-            <td>280</td>
-            <td>非跨区</td>
-            <td>广东省东莞市松山湖科技产业园区...</td>
-            <td>-</td>
-            <td>王磊</td>
-            <td>13700001111</td>
-            <td>-</td>
-            <td>2025-06-10 16:45:00</td>
-            <td><span class="status-tag" style="background:#FFF3E0;color:#E65100;">跟进中</span></td>
-            <td><a class="qp-link" onclick="qrViewDetail('粤东GCDT202506080004')">查看</a></td>
-          </tr>
-          <tr>
-            <td>粤东GCDT202503250005</td>
-            <td>佛山格力销售有限公司</td>
-            <td>佛山南海人民医院净化空调工程</td>
-            <td>佛山市南海区人民医院</td>
-            <td>420</td>
-            <td>省内跨区</td>
-            <td>广东省佛山市南海区桂城街道...</td>
-            <td><span class="rel-seq"><span class="rel-seq-num pending">3</span><span class="rel-seq-txt waiting">候补登录</span></span></td>
-            <td>刘伟</td>
-            <td>13579246801</td>
-            <td>GL02202407180001</td>
-            <td>2025-03-28 08:15:00</td>
-            <td><span class="status-tag" style="background:#C8E6C9;color:#2E7D32;">已中标</span></td>
-            <td><a class="qp-link" onclick="qrViewDetail('粤东GCDT202503250005')">查看</a></td>
-          </tr>
-          <tr>
-            <td>粤东GCDT202506220006</td>
-            <td>珠海格力电器股份有限公司</td>
-            <td>珠海金湾机场候机楼空调改造</td>
-            <td>珠海机场管理有限公司</td>
-            <td>1000</td>
-            <td>省外跨区</td>
-            <td>广东省珠海市金湾区机场路...</td>
-            <td><span class="rel-seq"><span class="rel-seq-num active">1</span><span class="rel-seq-txt success">登录成功</span></span></td>
-            <td>赵强</td>
-            <td>15975324680</td>
-            <td>GL02202407180001</td>
-            <td>2025-06-25 13:30:00</td>
-            <td><span class="status-tag" style="background:#E3F2FD;color:#1565C0;">审批中</span></td>
-            <td><a class="qp-link" onclick="qrViewDetail('粤东GCDT202506220006')">查看</a></td>
-          </tr>
-          <tr>
-            <td>粤东GCDT202501100007</td>
-            <td>广州格力销售有限公司</td>
-            <td>广州国际会展中心冷水机组项目</td>
-            <td>广州市会展服务中心有限公司</td>
-            <td>2000</td>
-            <td>非跨区</td>
-            <td>广东省广州市海珠区阅江中路...</td>
-            <td>-</td>
-            <td>孙涛</td>
-            <td>18600001111</td>
-            <td>-</td>
-            <td>2025-01-15 10:00:00</td>
-            <td><span class="status-tag" style="background:#E8F5E9;color:#2E7D32;">已签单</span></td>
-            <td><a class="qp-link" onclick="qrViewDetail('粤东GCDT202501100007')">查看</a></td>
-          </tr>
-          <tr>
-            <td>粤东GCDT202506300008</td>
-            <td>深圳格力销售有限公司</td>
-            <td>深圳大疆创新基地中央空调工程</td>
-            <td>大疆创新科技有限公司</td>
-            <td>650</td>
-            <td>省内跨区</td>
-            <td>广东省深圳市南山区科技园...</td>
-            <td><span class="rel-seq"><span class="rel-seq-num pending">2</span><span class="rel-seq-txt waiting">候补登录</span></span></td>
-            <td>周文</td>
-            <td>13888889999</td>
-            <td>GL02202407180001</td>
-            <td>2025-06-30 09:00:00</td>
-            <td><span class="status-tag" style="background:#FFEBEE;color:#D32F2F;">已驳回</span></td>
-            <td><a class="qp-link" onclick="qrViewDetail('粤东GCDT202506300008')">查看</a></td>
-          </tr>
-        </tbody>
+        <tbody id="qpTableBody"></tbody>
       </table>
       </div>
 
@@ -2550,7 +2283,7 @@ else qpFillCellTitles();
               <option>已签单</option>
               <option>跟进中</option>
               <option>已驳回</option>
-            </select>
+            <option>价格审批中</option><option>待提货</option><option>提货中</option><option>工程已失效</option></select>
           </div>
           <div class="rel-qs-item"><label>联系方式：</label><input type="text" placeholder="搜索手机或座机电话" /></div>
           <div class="rel-qs-item"><label>项目地址：</label><input type="text" placeholder="请输入" /></div>
@@ -2610,120 +2343,7 @@ else qpFillCellTitles();
             <th>工程状态</th>
           </tr>
         </thead>
-        <tbody id="relQsTableBody">
-          <tr>
-            <td><input type="checkbox" checked /></td>
-            <td>粤东GCDT202506250001</td>
-            <td>珠海格力电器股份有限公司</td>
-            <td>珠海横琴总部大厦中央空调工程</td>
-            <td>珠海格力电器股份有限公司</td>
-            <td>500</td>
-            <td>非跨区</td>
-            <td>广东省珠海市横琴新区金融岛...</td>
-            <td>张大伟</td>
-            <td>13800138001</td>
-            <td>2025-06-15 09:30:00</td>
-            <td><span class="status-tag" style="background:#E3F2FD;color:#1565C0;">审批中</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202505180002</td>
-            <td>广州格力销售有限公司</td>
-            <td>广州天河城中央空调改造项目</td>
-            <td>广州天河城有限公司</td>
-            <td>360</td>
-            <td>省内跨区</td>
-            <td>广东省广州市天河区天河路208号...</td>
-            <td>陈小明</td>
-            <td>13928192819</td>
-            <td>2025-05-20 14:20:00</td>
-            <td><span class="status-tag" style="background:#C8E6C9;color:#2E7D32;">已中标</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202504120003</td>
-            <td>深圳格力销售有限公司</td>
-            <td>深圳前海大厦新风系统安装</td>
-            <td>深圳市前海开发投资控股有限公司</td>
-            <td>800</td>
-            <td>省外跨区</td>
-            <td>广东省深圳市南山区前海深港合作区...</td>
-            <td>李华</td>
-            <td>13612345678</td>
-            <td>2025-04-15 11:00:00</td>
-            <td><span class="status-tag" style="background:#E8F5E9;color:#2E7D32;">已签单</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202506080004</td>
-            <td>东莞格力销售有限公司</td>
-            <td>东莞松山湖科技园区多联机工程</td>
-            <td>东莞市XX科技发展有限公司</td>
-            <td>280</td>
-            <td>非跨区</td>
-            <td>广东省东莞市松山湖科技产业园区...</td>
-            <td>王磊</td>
-            <td>13700001111</td>
-            <td>2025-06-10 16:45:00</td>
-            <td><span class="status-tag" style="background:#FFF3E0;color:#E65100;">跟进中</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202503250005</td>
-            <td>佛山格力销售有限公司</td>
-            <td>佛山南海人民医院净化空调工程</td>
-            <td>佛山市南海区人民医院</td>
-            <td>420</td>
-            <td>省内跨区</td>
-            <td>广东省佛山市南海区桂城街道...</td>
-            <td>刘伟</td>
-            <td>13579246801</td>
-            <td>2025-03-28 08:15:00</td>
-            <td><span class="status-tag" style="background:#C8E6C9;color:#2E7D32;">已中标</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202506220006</td>
-            <td>珠海格力电器股份有限公司</td>
-            <td>珠海金湾机场候机楼空调改造</td>
-            <td>珠海机场管理有限公司</td>
-            <td>1000</td>
-            <td>省外跨区</td>
-            <td>广东省珠海市金湾区机场路...</td>
-            <td>赵强</td>
-            <td>15975324680</td>
-            <td>2025-06-25 13:30:00</td>
-            <td><span class="status-tag" style="background:#E3F2FD;color:#1565C0;">审批中</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202501100007</td>
-            <td>广州格力销售有限公司</td>
-            <td>广州国际会展中心冷水机组项目</td>
-            <td>广州市会展服务中心有限公司</td>
-            <td>2000</td>
-            <td>非跨区</td>
-            <td>广东省广州市海珠区阅江中路...</td>
-            <td>孙涛</td>
-            <td>18600001111</td>
-            <td>2025-01-15 10:00:00</td>
-            <td><span class="status-tag" style="background:#E8F5E9;color:#2E7D32;">已签单</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox" /></td>
-            <td>粤东GCDT202506300008</td>
-            <td>深圳格力销售有限公司</td>
-            <td>深圳大疆创新基地中央空调工程</td>
-            <td>大疆创新科技有限公司</td>
-            <td>650</td>
-            <td>省内跨区</td>
-            <td>广东省深圳市南山区科技园...</td>
-            <td>周文</td>
-            <td>13888889999</td>
-            <td>2025-06-30 09:00:00</td>
-            <td><span class="status-tag" style="background:#FFEBEE;color:#D32F2F;">已驳回</span></td>
-          </tr>
-        </tbody>
+        <tbody id="relQsTableBody"></tbody>
       </table>
       </div>
 
@@ -2833,5 +2453,6 @@ function spDoBizCheck(){
  refreshApproval0107();
 
 </script>
+<script src="关联项目单.js"></script>
 <div style="pointer-events:none;position:fixed;bottom:5px;right:8px;z-index:2147483646;background:#fff3d8;color:#964311;border-radius:4px;padding:2px 6px;font:12px sans-serif">评审稿</div></body>
 </html>

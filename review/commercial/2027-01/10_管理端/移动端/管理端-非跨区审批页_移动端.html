@@ -1255,7 +1255,22 @@ const engineering0107 = (() => {
 })();
 
 </script>
-</head>
+<meta name="project-company" content="粤东">
+<style>
+#qpScreen .screen{height:100dvh}
+#qpScreen [hidden]{display:none!important}
+#qpScreen .screen-bottom{position:static;transform:none;flex:none}
+#qpList{padding-bottom:14px}
+#qpList .qp-card{display:block}
+#qpList label.qp-card{cursor:pointer}
+#qpList label:has(:checked){box-shadow:inset 0 0 0 2px var(--blue);background:#f2f7ff}
+#qpList input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+#relActions button{flex:1}
+#relCount{font-size:14px;color:var(--blue);min-width:84px}
+#qpKeyword::placeholder{color:#aab2bf}
+#qpKeyword:focus::placeholder{color:transparent}
+#toast{z-index:9999}
+</style></head>
 <body>
 <div class="demo-tools" style="display:none">
   <label>审批状态
@@ -1635,7 +1650,7 @@ const engineering0107 = (() => {
 <div class="screen-mask" id="qpScreen">
   <div class="screen">
     <header class="nav">
-      <button class="back" aria-label="返回" onclick="closeQuickProjectScreen()"><i></i></button>
+      <button class="back" aria-label="返回上一步" onclick="closeQuickProjectScreen()"><i></i></button>
       <div class="nav-title">查询工程单</div>
     </header>
     <div class="screen-search">
@@ -1648,6 +1663,14 @@ const engineering0107 = (() => {
       </div>
     </div>
     <div class="screen-scroll" id="qpList"></div>
+    <div class="screen-bottom">
+      <button id="relCreate" class="wide-btn blue" style="width:100%">新建关联工程</button>
+      <div class="screen-bottom-bar" id="relActions" hidden>
+        <span id="relCount" aria-live="polite"></span>
+        <button class="wide-btn ghost" id="relCancel">取消</button>
+        <button class="wide-btn blue" id="relSave">确定</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1701,7 +1724,7 @@ const engineering0107 = (() => {
 
 <div class="login-page" id="loginPage">
   <header class="nav">
-    <button class="back" aria-label="返回" onclick="closeLogin()"><i></i></button>
+    <button class="back" aria-label="返回登录审批" onclick="closeLogin()"><i></i></button>
     <div class="nav-title">登录顺序</div>
   </header>
   <div class="login-body">
@@ -2038,16 +2061,6 @@ function setApprovalState(v){
 function toggleSignFieldsOnLoad(){toggleProjectState(document.getElementById('projectState').value)}
 function openLogin(){document.getElementById('loginPage').classList.add('show');loginTab('assoc',document.getElementById('loginTab1'))}
 function closeLogin(){document.getElementById('loginPage').classList.remove('show')}
-function loginTab(tab,btn){
-  document.querySelectorAll('#loginPage .login-tabs button').forEach(x=>x.classList.remove('on'));
-  btn.classList.add('on');
-  const assocHTML=`<div class="login-top"><div class="assoc">关联编号：GL02202407180001</div></div><div class="login-card"><div class="login-card-hd"><div class="login-card-name"><span class="ls-badge"><span class="ls-num ok">1</span><span class="ls-txt ok">登录成功</span></span> GC01202401010001</div></div><div class="login-card-bd"><div class="login-line">经销商名称： 深圳前海经销商</div><div class="login-line">工程状态： 待提货</div><div class="login-line">登录时间： 2026-08-10 12:30:20</div><div class="login-line">业务经理： 张三三</div></div></div><div class="login-card"><div class="login-card-hd"><div class="login-card-name"><span class="ls-badge"><span class="ls-num sub">2</span><span class="ls-txt sub">候补登录</span></span> GC01202401010001</div></div><div class="login-card-bd"><div class="login-line">经销商名称： 深圳前海经销商</div><div class="login-line">工程状态： 待提货</div><div class="login-line">登录时间： 2026-08-10 12:30:20</div><div class="login-line">业务经理： 张三三</div></div></div><div class="login-card"><div class="login-card-hd"><div class="login-card-name"><span class="ls-badge"><span class="ls-num sub">3</span><span class="ls-txt sub">候补登录</span></span> GC01202401010001</div></div><div class="login-card-bd"><div class="login-line">经销商名称： 深圳前海经销商</div><div class="login-line">工程状态： 待提货</div><div class="login-line">登录时间： 2026-08-10 12:30:20</div><div class="login-line">业务经理： 张三三</div></div></div>`;
-  const recordHTML=`<div class="login-card" style="margin-top:12px"><div class="login-card-hd"><div class="login-card-name">李思思</div><div class="login-card-time">2026-08-10 12:30:20 <span class="login-card-toggle on">⌃</span></div></div><div class="login-card-bd"><div class="login-line">备注信息备注信息备注信息备注信息备注信息备注信息备注信息显示完整</div><div class="login-box"><div class="login-label">原顺序：</div><div class="login-order"><span class="ls-badge"><span class="ls-num ok">1</span><span class="ls-txt ok">登录成功</span></span><span>GC01202401010001</span></div><div class="login-order"><span class="ls-badge"><span class="ls-num sub">2</span><span class="ls-txt sub">候补登录</span></span><span>GC01202401010001</span></div><div class="login-order"><span class="ls-badge"><span class="ls-num sub">3</span><span class="ls-txt sub">候补登录</span></span><span>GC01202401010001</span></div></div><div class="login-box"><div class="login-label">修改后顺序：</div><div class="login-order"><span class="ls-badge"><span class="ls-num ok">1</span><span class="ls-txt ok">登录成功</span></span><span>GC01202401010001</span></div><div class="login-order"><span class="ls-badge"><span class="ls-num sub">2</span><span class="ls-txt sub">候补登录</span></span><span>GC01202401010001</span></div><div class="login-order"><span class="ls-badge"><span class="ls-num sub">3</span><span class="ls-txt sub">候补登录</span></span><span>GC01202401010001</span></div></div></div></div><div class="login-card"><div class="login-card-hd"><div class="login-card-name">张三三</div><div class="login-card-time">2026-08-10 12:30:20 <span class="login-card-toggle">⌄</span></div></div></div><div class="login-card"><div class="login-card-hd"><div class="login-card-name">张三三</div><div class="login-card-time">2026-08-10 12:30:20 <span class="login-card-toggle">⌄</span></div></div></div>`;
-  document.getElementById('loginAssoc').innerHTML=assocHTML;
-  document.getElementById('loginRecord').innerHTML=recordHTML;
-  document.getElementById('loginAssoc').classList.toggle('on',tab==='assoc');
-  document.getElementById('loginRecord').classList.toggle('on',tab==='record');
-}
 function openActionMenu(){document.getElementById('actionMask').classList.add('show')}
 function closeActionMenu(){document.getElementById('actionMask').classList.remove('show')}
 function openApprovalFlow(){
@@ -2075,47 +2088,6 @@ renderAll();
 toggleSignFieldsOnLoad();
 
 /* ===== 快速查看工程单 · 查询工程单页（数据与字段对齐 PC 端「快速查询工程单」列表） ===== */
-const QP_PROJECTS=[
-  {name:'珠海横琴总部大厦中央空调工程',no:'粤东GCDT202506250001',dealer:'珠海格力电器股份有限公司',buyer:'珠海格力电器股份有限公司',sets:500,cross:'非跨区',addr:'广东省珠海市横琴新区金融岛...',seq:'1 登录成功',owner:'张大伟',phone:'13800138001',time:'2025-06-15 09:30:00',st:'in',stTxt:'审批中'},
-  {name:'广州天河城中央空调改造项目',no:'粤东GCDT202505180002',dealer:'广州格力销售有限公司',buyer:'广州天河城有限公司',sets:360,cross:'省内跨区',addr:'广东省广州市天河区天河路208号...',seq:'2 候补登录',owner:'陈小明',phone:'13928192819',time:'2025-05-20 14:20:00',st:'win',stTxt:'已中标'},
-  {name:'深圳前海大厦新风系统安装',no:'粤东GCDT202504120003',dealer:'深圳格力销售有限公司',buyer:'深圳市前海开发投资控股有限公司',sets:800,cross:'省外跨区',addr:'广东省深圳市南山区前海深港合作区...',seq:'-',owner:'李华',phone:'13612345678',time:'2025-04-15 11:00:00',st:'signed',stTxt:'已签单'},
-  {name:'东莞松山湖科技园区多联机工程',no:'粤东GCDT202506080004',dealer:'东莞格力销售有限公司',buyer:'东莞市XX科技发展有限公司',sets:280,cross:'非跨区',addr:'广东省东莞市松山湖科技产业园区...',seq:'-',owner:'王磊',phone:'13700001111',time:'2025-06-10 16:45:00',st:'follow',stTxt:'跟进中'},
-  {name:'佛山南海人民医院净化空调工程',no:'粤东GCDT202503250005',dealer:'佛山格力销售有限公司',buyer:'佛山市南海区人民医院',sets:420,cross:'省内跨区',addr:'广东省佛山市南海区桂城街道...',seq:'3 候补登录',owner:'刘伟',phone:'13579246801',time:'2025-03-28 08:15:00',st:'win',stTxt:'已中标'},
-  {name:'珠海金湾机场候机楼空调改造',no:'粤东GCDT202506220006',dealer:'珠海格力电器股份有限公司',buyer:'珠海机场管理有限公司',sets:1000,cross:'省外跨区',addr:'广东省珠海市金湾区机场路...',seq:'1 登录成功',owner:'赵强',phone:'15975324680',time:'2025-06-25 13:30:00',st:'in',stTxt:'审批中'},
-  {name:'广州国际会展中心冷水机组项目',no:'粤东GCDT202501100007',dealer:'广州格力销售有限公司',buyer:'广州市会展服务中心有限公司',sets:2000,cross:'非跨区',addr:'广东省广州市海珠区阅江中路...',seq:'-',owner:'孙涛',phone:'18600001111',time:'2025-01-15 10:00:00',st:'signed',stTxt:'已签单'},
-  {name:'深圳大疆创新基地中央空调工程',no:'粤东GCDT202506300008',dealer:'深圳格力销售有限公司',buyer:'大疆创新科技有限公司',sets:650,cross:'省内跨区',addr:'广东省深圳市南山区科技园...',seq:'2 候补登录',owner:'周文',phone:'13888889999',time:'2025-06-30 09:00:00',st:'reject',stTxt:'已驳回'}
-];
-function qpLine(k,v){return '<div class="login-line">'+k+'： '+v+'</div>'}
-function qpRender(){
-  const box=document.getElementById('qpList');
-  const kw=(document.getElementById('qpKeyword').value||'').trim().toLowerCase();
-  const list=QP_PROJECTS.filter(p=>!kw||[p.no,p.name,p.dealer,p.buyer,p.addr,p.owner,p.phone].join(' ').toLowerCase().includes(kw));
-  if(!list.length){box.innerHTML='<div class="qp-empty">暂无匹配的工程单</div>';return}
-  box.innerHTML=list.map(p=>
-    '<div class="qp-card" onclick="toast(\'跳转工程单详情页：'+p.no+'（演示）\')">'
-    +'<div class="login-card-hd"><div class="login-card-name">'+p.name+'</div>'
-    +'<span class="pill '+p.st+'">'+p.stTxt+'</span></div>'
-    +'<div class="login-card-bd">'
-    +qpLine('项目单号',p.no)+qpLine('经销商名称',p.dealer)+qpLine('采购单位',p.buyer)
-    +qpLine('总套数',p.sets)+qpLine('跨区',p.cross)+qpLine('项目地址',p.addr)
-    +qpLine('登录顺序',p.seq)+qpLine('业务负责人',p.owner)+qpLine('使用方联系方式',p.phone)
-    +qpLine('登录时间',p.time)
-    +'</div></div>').join('');
-}
-function openQuickProjectScreen(){
-  closeActionMenu();
-  document.getElementById('qpKeyword').value='';
-  qpRender();
-  document.getElementById('qpScreen').classList.add('show');
-}
-function closeQuickProjectScreen(){
-  document.getElementById('qpScreen').classList.remove('show');
-}
-function qpSearch(){
-  qpRender();
-  const n=document.getElementById('qpList').querySelectorAll('.qp-card').length;
-  toast(n?('查询到 '+n+' 条工程单'):'暂无匹配的工程单');
-}
 </script>
 <script>
 function toggleApprovalRegions(){
@@ -2201,7 +2173,7 @@ document.querySelectorAll('.form-item,.row,.rg-item').forEach(function(row){var 
  refreshApproval0107();
 
 </script>
-<div style="pointer-events:none;position:fixed;bottom:5px;right:8px;z-index:2147483646;background:#fff3d8;color:#964311;border-radius:4px;padding:2px 6px;font:12px sans-serif">评审稿</div></body>
+<script src="../PC/关联项目单.js"></script><div style="pointer-events:none;position:fixed;bottom:5px;right:8px;z-index:2147483646;background:#fff3d8;color:#964311;border-radius:4px;padding:2px 6px;font:12px sans-serif">评审稿</div></body>
 </html>
 
 
